@@ -1,15 +1,22 @@
-// Textes de la page, par langue. Entre crochets dans `said` : les mots à dévorer, dans l'ordre de `words`.
+// Textes de la page, par langue. `scenes` : les phrases de la démonstration. Entre crochets dans `said` : les mots à dévorer, dans l'ordre de `words`.
 const TEXTES = {
 fr: {
   source: "Code source", tag: "Il dévore le jargon, vous comprenez la réunion.",
   lede: "Jargonoth écoute le son de votre ordinateur pendant une visio ou une vidéo, et explique en direct les mots qui vous échappent.",
   download: "Télécharger pour Windows", free: "Gratuit et open source", notice: "",
   hint: "Il a faim. Cliquez sur un mot.",
-  said: "« Le [COPIL] a dépriorisé l'[idempotence], donc on a débité les clients deux fois, mais l'[EBITDA] est excellent. »", askLabel: "Vous pourriez demander",
-  words: [
-    { title: "COPIL", what: "Comité de pilotage : le groupe qui fixe les priorités et le budget d'un projet.", why: "Il s'est réuni. C'est souvent là que les ennuis commencent.", ask: "Qui a voté pour, qu'on lui transmette les réclamations ?" },
-    { title: "Idempotence", what: "Propriété d'une opération qu'on peut relancer dix fois sans changer le résultat.", why: "Sans elle, un client qui reclique sur « Payer » paie deux fois.", ask: "On rembourse avant ou après l'appel de leur avocat ?" },
-    { title: "EBITDA", what: "Ce que l'activité rapporte avant les intérêts, les impôts et l'usure du matériel.", why: "Il est excellent parce que les clients ont payé deux fois.", ask: "Et une fois tout le monde remboursé, il donne quoi ?" },
+  askLabel: "Vous pourriez demander",
+  scenes: [
+    { label: "En codir", said: "« Le [COPIL] a dépriorisé l'[idempotence], donc on a débité les clients deux fois, mais l'[EBITDA] est excellent. »", words: [
+      { title: "COPIL", what: "Comité de pilotage : le groupe qui fixe les priorités et le budget d'un projet.", why: "Il s'est réuni. C'est souvent là que les ennuis commencent.", ask: "Qui a voté pour, qu'on lui transmette les réclamations ?" },
+      { title: "Idempotence", what: "Propriété d'une opération qu'on peut relancer dix fois sans changer le résultat.", why: "Sans elle, un client qui reclique sur « Payer » paie deux fois.", ask: "On rembourse avant ou après l'appel de leur avocat ?" },
+      { title: "EBITDA", what: "Ce que l'activité rapporte avant les intérêts, les impôts et l'usure du matériel.", why: "Il est excellent parce que les clients ont payé deux fois.", ask: "Et une fois tout le monde remboursé, il donne quoi ?" },
+    ] },
+    { label: "Chez les devs", said: "« On a corrigé la [race condition] avec un sleep de deux secondes, et depuis, [Kubernetes] abat un [pod] toutes les trois. »", words: [
+      { title: "Race condition", what: "Deux bouts de programme se disputent la même donnée : le résultat dépend de qui arrive le premier.", why: "Attendre deux secondes ne la corrige pas. Elle arrive juste en retard.", ask: "Et si on posait un verrou plutôt qu'une sieste ?" },
+      { title: "Kubernetes", what: "Le chef d'orchestre qui lance, surveille et remplace les applications sur les serveurs.", why: "Une application trop lente à répondre lui paraît morte. Celle-ci faisait la sieste.", ask: "On peut lui apprendre la patience ?" },
+      { title: "Pod", what: "La plus petite unité que Kubernetes fait tourner : un ou plusieurs conteneurs lancés ensemble.", why: "Avec trois secondes à vivre, il n'a pas le temps de servir grand monde.", ask: "Quelqu'un a lu ses logs, ou on observe une minute de silence ?" },
+    ] },
   ],
   duringTitle: "Pendant la visio, tapi dans un coin",
   d1: "Un clic, une explication", d1p: "Un point vous échappe ? Il explique ce qui vient d'être dit, pourquoi ça compte, et la question que vous pourriez poser. En 2 secondes environ lors de nos essais.",
@@ -41,11 +48,18 @@ en: {
   lede: "Jargonoth listens to your computer's sound during a call or a video, and explains the words that lose you, live.",
   download: "Download for Windows", free: "Free and open source", notice: "For now, Jargonoth only listens to and explains French. Help teaching it your language is welcome.",
   hint: "It's hungry. Click a word.",
-  said: "“The [SteerCo] deprioritized [idempotency], so we charged every customer twice, but the [EBITDA] looks fantastic.”", askLabel: "You could ask",
-  words: [
-    { title: "SteerCo", what: "Steering committee: the group that sets a project's priorities and budget.", why: "It held a meeting. That's often where the trouble starts.", ask: "Who voted for this, so we can forward them the complaints?" },
-    { title: "Idempotency", what: "When you can run an operation ten times and get the same result as running it once.", why: "Without it, a customer who clicks “Pay” again pays again.", ask: "Do we refund them before or after their lawyer calls?" },
-    { title: "EBITDA", what: "What the business earns before interest, taxes and the wear of its equipment.", why: "It looks fantastic because the customers paid twice.", ask: "And once everyone is refunded, how does it look?" },
+  askLabel: "You could ask",
+  scenes: [
+    { label: "In the boardroom", said: "“The [SteerCo] deprioritized [idempotency], so we charged every customer twice, but the [EBITDA] looks fantastic.”", words: [
+      { title: "SteerCo", what: "Steering committee: the group that sets a project's priorities and budget.", why: "It held a meeting. That's often where the trouble starts.", ask: "Who voted for this, so we can forward them the complaints?" },
+      { title: "Idempotency", what: "When you can run an operation ten times and get the same result as running it once.", why: "Without it, a customer who clicks “Pay” again pays again.", ask: "Do we refund them before or after their lawyer calls?" },
+      { title: "EBITDA", what: "What the business earns before interest, taxes and the wear of its equipment.", why: "It looks fantastic because the customers paid twice.", ask: "And once everyone is refunded, how does it look?" },
+    ] },
+    { label: "With the devs", said: "“We fixed the [race condition] with a two-second sleep, and now [Kubernetes] shoots a [pod] every three.”", words: [
+      { title: "Race condition", what: "Two pieces of a program fight over the same data: the result depends on who gets there first.", why: "Waiting two seconds doesn't fix it. It just shows up late.", ask: "What about a lock instead of a nap?" },
+      { title: "Kubernetes", what: "The conductor that starts, watches and replaces applications across servers.", why: "An application that is slow to answer looks dead to it. This one was napping.", ask: "Can we teach it some patience?" },
+      { title: "Pod", what: "The smallest unit Kubernetes runs: one or more containers started together.", why: "With three seconds to live, it won't serve many people.", ask: "Has anyone read its logs, or do we hold a minute's silence?" },
+    ] },
   ],
   duringTitle: "During the call, lurking in a corner",
   d1: "One click, one explanation", d1p: "Something lost you? It explains what was just said, why it matters, and a question you could ask. In about 2 seconds in our tests.",
@@ -77,11 +91,18 @@ es: {
   lede: "Jargonoth escucha el sonido de tu ordenador durante una videollamada o un vídeo y explica en directo las palabras que se te escapan.",
   download: "Descargar para Windows", free: "Gratis y de código abierto", notice: "Por ahora, Jargonoth solo escucha y explica en francés. Se agradece ayuda para enseñarle tu idioma.",
   hint: "Tiene hambre. Haz clic en una palabra.",
-  said: "«El [SteerCo] despriorizó la [idempotencia], así que cobramos dos veces a los clientes, pero el [EBITDA] está espectacular.»", askLabel: "Podrías preguntar",
-  words: [
-    { title: "SteerCo", what: "Comité de dirección del proyecto: el grupo que fija prioridades y presupuesto.", why: "Se ha reunido. Ahí suelen empezar los problemas.", ask: "¿Quién votó a favor, para reenviarle las quejas?" },
-    { title: "Idempotencia", what: "Propiedad de una operación que puedes repetir diez veces sin cambiar el resultado.", why: "Sin ella, un cliente que vuelve a pulsar «Pagar» paga dos veces.", ask: "¿Devolvemos el dinero antes o después de que llame su abogado?" },
-    { title: "EBITDA", what: "Lo que gana la actividad antes de intereses, impuestos y desgaste de los equipos.", why: "Está espectacular porque los clientes han pagado dos veces.", ask: "Y cuando hayamos devuelto el dinero, ¿cómo queda?" },
+  askLabel: "Podrías preguntar",
+  scenes: [
+    { label: "En dirección", said: "«El [SteerCo] despriorizó la [idempotencia], así que cobramos dos veces a los clientes, pero el [EBITDA] está espectacular.»", words: [
+      { title: "SteerCo", what: "Comité de dirección del proyecto: el grupo que fija prioridades y presupuesto.", why: "Se ha reunido. Ahí suelen empezar los problemas.", ask: "¿Quién votó a favor, para reenviarle las quejas?" },
+      { title: "Idempotencia", what: "Propiedad de una operación que puedes repetir diez veces sin cambiar el resultado.", why: "Sin ella, un cliente que vuelve a pulsar «Pagar» paga dos veces.", ask: "¿Devolvemos el dinero antes o después de que llame su abogado?" },
+      { title: "EBITDA", what: "Lo que gana la actividad antes de intereses, impuestos y desgaste de los equipos.", why: "Está espectacular porque los clientes han pagado dos veces.", ask: "Y cuando hayamos devuelto el dinero, ¿cómo queda?" },
+    ] },
+    { label: "Con los devs", said: "«Arreglamos la [race condition] con un sleep de dos segundos, y ahora [Kubernetes] se carga un [pod] cada tres.»", words: [
+      { title: "Race condition", what: "Dos partes de un programa se pelean por el mismo dato: el resultado depende de quién llega primero.", why: "Esperar dos segundos no la arregla. Solo llega tarde.", ask: "¿Y si ponemos un bloqueo en vez de una siesta?" },
+      { title: "Kubernetes", what: "El director de orquesta que lanza, vigila y sustituye las aplicaciones en los servidores.", why: "Una aplicación que tarda en responder le parece muerta. Esta dormía la siesta.", ask: "¿Podemos enseñarle a tener paciencia?" },
+      { title: "Pod", what: "La unidad más pequeña que ejecuta Kubernetes: uno o varios contenedores lanzados juntos.", why: "Con tres segundos de vida, no le da tiempo a atender a casi nadie.", ask: "¿Alguien ha leído sus logs o guardamos un minuto de silencio?" },
+    ] },
   ],
   duringTitle: "Durante la llamada, agazapado en un rincón",
   d1: "Un clic, una explicación", d1p: "¿Algo se te escapa? Explica lo que se acaba de decir, por qué importa y una pregunta que podrías hacer. En unos 2 segundos en nuestras pruebas.",
@@ -113,11 +134,18 @@ de: {
   lede: "Jargonoth hört während eines Calls oder Videos den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst.",
   download: "Für Windows herunterladen", free: "Kostenlos und Open Source", notice: "Bisher hört und erklärt Jargonoth nur Französisch. Hilfe beim Beibringen deiner Sprache ist willkommen.",
   hint: "Es hat Hunger. Klick auf ein Wort.",
-  said: "„Der [Lenkungsausschuss] hat die [Idempotenz] nach hinten geschoben, also haben wir alle Kunden doppelt belastet, aber das [EBITDA] sieht fantastisch aus.“", askLabel: "Du könntest fragen",
-  words: [
-    { title: "Lenkungsausschuss", what: "Die Gruppe, die Prioritäten und Budget eines Projekts festlegt.", why: "Er hat getagt. Oft fängt der Ärger genau da an.", ask: "Wer hat dafür gestimmt? Dann leiten wir die Beschwerden weiter." },
-    { title: "Idempotenz", what: "Eigenschaft eines Vorgangs, den man zehnmal ausführen kann, ohne das Ergebnis zu ändern.", why: "Ohne sie zahlt doppelt, wer noch einmal auf „Bezahlen“ klickt.", ask: "Erstatten wir vor oder nach dem Anruf ihres Anwalts?" },
-    { title: "EBITDA", what: "Was das Geschäft vor Zinsen, Steuern und Abnutzung der Anlagen einbringt.", why: "Es sieht fantastisch aus, weil die Kunden doppelt gezahlt haben.", ask: "Und wie sieht es aus, wenn alle ihr Geld zurückhaben?" },
+  askLabel: "Du könntest fragen",
+  scenes: [
+    { label: "In der Chefetage", said: "„Der [Lenkungsausschuss] hat die [Idempotenz] nach hinten geschoben, also haben wir alle Kunden doppelt belastet, aber das [EBITDA] sieht fantastisch aus.“", words: [
+      { title: "Lenkungsausschuss", what: "Die Gruppe, die Prioritäten und Budget eines Projekts festlegt.", why: "Er hat getagt. Oft fängt der Ärger genau da an.", ask: "Wer hat dafür gestimmt? Dann leiten wir die Beschwerden weiter." },
+      { title: "Idempotenz", what: "Eigenschaft eines Vorgangs, den man zehnmal ausführen kann, ohne das Ergebnis zu ändern.", why: "Ohne sie zahlt doppelt, wer noch einmal auf „Bezahlen“ klickt.", ask: "Erstatten wir vor oder nach dem Anruf ihres Anwalts?" },
+      { title: "EBITDA", what: "Was das Geschäft vor Zinsen, Steuern und Abnutzung der Anlagen einbringt.", why: "Es sieht fantastisch aus, weil die Kunden doppelt gezahlt haben.", ask: "Und wie sieht es aus, wenn alle ihr Geld zurückhaben?" },
+    ] },
+    { label: "Bei den Devs", said: "„Wir haben die [Race Condition] mit zwei Sekunden Sleep behoben, und jetzt erlegt [Kubernetes] alle drei Sekunden einen [Pod].“", words: [
+      { title: "Race Condition", what: "Zwei Programmteile streiten sich um dieselben Daten: Das Ergebnis hängt davon ab, wer zuerst da ist.", why: "Zwei Sekunden warten behebt das nicht. Der Fehler kommt nur später.", ask: "Wie wäre es mit einer Sperre statt einem Nickerchen?" },
+      { title: "Kubernetes", what: "Der Dirigent, der Anwendungen auf den Servern startet, überwacht und ersetzt.", why: "Eine Anwendung, die zu langsam antwortet, hält er für tot. Diese hier hat nur geschlafen.", ask: "Können wir ihm Geduld beibringen?" },
+      { title: "Pod", what: "Die kleinste Einheit, die Kubernetes ausführt: ein oder mehrere gemeinsam gestartete Container.", why: "Bei drei Sekunden Lebenszeit bedient er nicht viele Leute.", ask: "Hat jemand seine Logs gelesen, oder halten wir eine Schweigeminute?" },
+    ] },
   ],
   duringTitle: "Während des Calls lauert es in der Ecke",
   d1: "Ein Klick, eine Erklärung", d1p: "Du kommst nicht mit? Es erklärt, was gerade gesagt wurde, warum es zählt und welche Frage du stellen könntest. In unseren Tests in etwa 2 Sekunden.",
@@ -149,11 +177,18 @@ pt: {
   lede: "O Jargonoth escuta o som do seu computador durante uma chamada ou um vídeo e explica ao vivo as palavras que escapam a você.",
   download: "Baixar para Windows", free: "Gratuito e de código aberto", notice: "Por enquanto, o Jargonoth só escuta e explica em francês. Ajuda para ensinar o seu idioma é bem-vinda.",
   hint: "Ele está com fome. Clique em uma palavra.",
-  said: "“O [SteerCo] despriorizou a [idempotência], então cobramos os clientes duas vezes, mas o [EBITDA] está lindo.”", askLabel: "Você poderia perguntar",
-  words: [
-    { title: "SteerCo", what: "Comitê diretor do projeto: o grupo que define prioridades e orçamento.", why: "Ele se reuniu. É aí que os problemas costumam começar.", ask: "Quem votou a favor, para a gente encaminhar as reclamações?" },
-    { title: "Idempotência", what: "Propriedade de uma operação que você pode repetir dez vezes sem mudar o resultado.", why: "Sem ela, o cliente que clica de novo em “Pagar” paga duas vezes.", ask: "A gente devolve o dinheiro antes ou depois de o advogado ligar?" },
-    { title: "EBITDA", what: "O que a atividade rende antes de juros, impostos e desgaste dos equipamentos.", why: "Está lindo porque os clientes pagaram duas vezes.", ask: "E depois de devolver o dinheiro de todo mundo, como fica?" },
+  askLabel: "Você poderia perguntar",
+  scenes: [
+    { label: "Na diretoria", said: "“O [SteerCo] despriorizou a [idempotência], então cobramos os clientes duas vezes, mas o [EBITDA] está lindo.”", words: [
+      { title: "SteerCo", what: "Comitê diretor do projeto: o grupo que define prioridades e orçamento.", why: "Ele se reuniu. É aí que os problemas costumam começar.", ask: "Quem votou a favor, para a gente encaminhar as reclamações?" },
+      { title: "Idempotência", what: "Propriedade de uma operação que você pode repetir dez vezes sem mudar o resultado.", why: "Sem ela, o cliente que clica de novo em “Pagar” paga duas vezes.", ask: "A gente devolve o dinheiro antes ou depois de o advogado ligar?" },
+      { title: "EBITDA", what: "O que a atividade rende antes de juros, impostos e desgaste dos equipamentos.", why: "Está lindo porque os clientes pagaram duas vezes.", ask: "E depois de devolver o dinheiro de todo mundo, como fica?" },
+    ] },
+    { label: "Com os devs", said: "“Corrigimos a [race condition] com um sleep de dois segundos, e agora o [Kubernetes] derruba um [pod] a cada três.”", words: [
+      { title: "Race condition", what: "Duas partes de um programa disputam o mesmo dado: o resultado depende de quem chega primeiro.", why: "Esperar dois segundos não corrige. Ela só chega atrasada.", ask: "E se a gente usasse uma trava em vez de um cochilo?" },
+      { title: "Kubernetes", what: "O maestro que inicia, vigia e substitui as aplicações nos servidores.", why: "Uma aplicação lenta para responder parece morta para ele. Esta estava cochilando.", ask: "Dá para ensinar paciência a ele?" },
+      { title: "Pod", what: "A menor unidade que o Kubernetes executa: um ou mais contêineres iniciados juntos.", why: "Com três segundos de vida, não dá tempo de atender quase ninguém.", ask: "Alguém leu os logs dele ou fazemos um minuto de silêncio?" },
+    ] },
   ],
   duringTitle: "Durante a chamada, à espreita em um canto",
   d1: "Um clique, uma explicação", d1p: "Algo escapou? Ele explica o que acabou de ser dito, por que importa e uma pergunta que você poderia fazer. Em cerca de 2 segundos nos nossos testes.",
@@ -185,11 +220,18 @@ zh: {
   lede: "开会或看视频时，Jargonoth 会听取电脑播放的声音，并实时解释你没听懂的词。",
   download: "下载 Windows 版", free: "免费、开源", notice: "目前 Jargonoth 只能听懂并解释法语。欢迎帮助它学会你的语言。",
   hint: "它饿了。点一个词喂它。",
-  said: "“[SteerCo] 把 [幂等性] 往后排了，结果每个客户都被扣了两次款，不过 [EBITDA] 非常漂亮。”", askLabel: "你可以问",
-  words: [
-    { title: "SteerCo", what: "项目指导委员会：决定项目优先级和预算的一群人。", why: "他们开了个会。麻烦往往就是从这里开始的。", ask: "是谁投的赞成票？我们好把投诉转给他。" },
-    { title: "幂等性", what: "同一个操作重复执行十次，结果和执行一次一样。", why: "没有它，客户再点一次“付款”，就会再付一次钱。", ask: "我们是在他们的律师打来之前退款，还是之后？" },
-    { title: "EBITDA", what: "扣除利息、税款和设备损耗之前，业务赚到的钱。", why: "它这么漂亮，是因为客户付了两次钱。", ask: "等钱都退回去以后，它还剩多少？" },
+  askLabel: "你可以问",
+  scenes: [
+    { label: "高管会", said: "“[SteerCo] 把 [幂等性] 往后排了，结果每个客户都被扣了两次款，不过 [EBITDA] 非常漂亮。”", words: [
+      { title: "SteerCo", what: "项目指导委员会：决定项目优先级和预算的一群人。", why: "他们开了个会。麻烦往往就是从这里开始的。", ask: "是谁投的赞成票？我们好把投诉转给他。" },
+      { title: "幂等性", what: "同一个操作重复执行十次，结果和执行一次一样。", why: "没有它，客户再点一次“付款”，就会再付一次钱。", ask: "我们是在他们的律师打来之前退款，还是之后？" },
+      { title: "EBITDA", what: "扣除利息、税款和设备损耗之前，业务赚到的钱。", why: "它这么漂亮，是因为客户付了两次钱。", ask: "等钱都退回去以后，它还剩多少？" },
+    ] },
+    { label: "技术会", said: "“我们用两秒的 sleep 修好了 [race condition]，结果现在 [Kubernetes] 每三秒干掉一个 [pod]。”", words: [
+      { title: "Race condition", what: "程序的两个部分争用同一份数据：结果取决于谁先到。", why: "等两秒并不能解决问题，只是让它晚点出现。", ask: "要不加个锁，别让它打盹了？" },
+      { title: "Kubernetes", what: "像乐队指挥一样，在服务器上启动、监控并替换应用。", why: "应用响应太慢，它就当应用死了。其实这个只是在打盹。", ask: "能不能教它耐心一点？" },
+      { title: "Pod", what: "Kubernetes 运行的最小单位：一个或多个一起启动的容器。", why: "只有三秒寿命，它服务不了几个人。", ask: "有人看过它的日志吗？还是我们默哀一分钟？" },
+    ] },
   ],
   duringTitle: "会议中，它潜伏在角落",
   d1: "点一下，就有解释", d1p: "没听懂？它会解释刚才说的内容、为什么重要，以及你可以提的问题。在我们的测试中约需 2 秒。",

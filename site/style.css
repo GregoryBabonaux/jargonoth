@@ -25,13 +25,18 @@ h1 { font-size: clamp(76px, 12.4vw, 168px); line-height: 0.82; letter-spacing: -
 .notice { margin: 20px 0 0; padding: 10px 16px; max-width: 56ch; border-radius: 8px; background: var(--subtitle); font-size: 16px; }
 
 .scene { position: relative; display: grid; justify-items: center; }
-.scene svg { width: min(100%, 400px); height: auto; }
+.scene svg { width: min(100%, 340px); height: auto; }
 #corps, #gueule, #yeux, #pupilles { transform-box: fill-box; transform-origin: 50% 100%; }
 #gueule { transform-origin: 50% 0; }
 .said { grid-column: 1 / -1; margin: 6px 0 0; padding: 20px 26px; border-radius: 16px; background: var(--sheet); font-size: clamp(21px, 2.5vw, 29px); line-height: 1.5; }
-.said button { font: 600 1.3em/1 var(--gothic); color: var(--action); padding: 0 4px 2px; border: 0; border-bottom: 3px solid var(--subtitle); background: none; cursor: pointer; }
-.said button:hover { background: var(--subtitle); }
-.said button.eaten { opacity: 0.28; }
+.said p { margin: 0; }
+#scenes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#scenes button { font: inherit; font-size: 16px; line-height: 1.3; padding: 6px 14px; border: 1.5px solid var(--rule); border-radius: 999px; background: none; color: var(--slate); cursor: pointer; }
+#scenes button:hover { border-color: var(--action); }
+#scenes button[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
+#said button { font: 600 1.3em/1 var(--gothic); color: var(--action); padding: 0 4px 2px; border: 0; border-bottom: 3px solid var(--subtitle); background: none; cursor: pointer; }
+#said button:hover { background: var(--subtitle); }
+#said button.eaten { opacity: 0.28; }
 .hint { grid-column: 1 / -1; margin: -6px 0 0 26px; color: var(--slate); font-size: 16px; }
 .card { width: min(100%, 440px); min-height: 212px; margin-top: -26px; padding: 18px 22px; border-radius: 16px; background: var(--night); color: #f1f5f4; font-size: 16.5px; line-height: 1.45; position: relative; }
 .card h3 { margin: 0 0 4px; font-size: 20px; color: var(--subtitle); }

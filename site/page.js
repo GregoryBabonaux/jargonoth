@@ -14,11 +14,22 @@ function speak(lang) {
   for (const node of document.querySelectorAll("[data-alt]")) node.alt = t[node.dataset.alt];
   $("#notice").hidden = !t.notice;
   $("#limits").replaceChildren(...t.limits.map((text) => Object.assign(document.createElement("li"), { textContent: text })));
+  $("#scenes").replaceChildren(...t.scenes.map((scene) => {
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: scene.label });
+    button.onclick = () => play(scene, button);
+    return button;
+  }));
+  play(t.scenes[0], $("#scenes button"));
+}
+
+/** Affiche une phrase de réunion, avec ses mots à dévorer. */
+function play(scene, tab) {
+  for (const button of $("#scenes").children) button.setAttribute("aria-pressed", button === tab);
   words = [];
-  $("#said").replaceChildren(...t.said.split(/[[\]]/).map((part, i) => {
+  $("#said").replaceChildren(...scene.said.split(/[[\]]/).map((part, i) => {
     if (i % 2 === 0) return part;
     const button = Object.assign(document.createElement("button"), { type: "button", textContent: part });
-    const word = { button, ...t.words[words.length] };
+    const word = { button, ...scene.words[words.length] };
     button.onclick = () => feed(word);
     words.push(word);
     return button;
