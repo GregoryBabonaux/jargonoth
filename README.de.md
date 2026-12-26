@@ -15,7 +15,7 @@ Jargonoth hört während eines Calls oder Videos den Ton deines Computers mit un
 > [!NOTE]
 > Bisher hört und erklärt Jargonoth nur Französisch. Hilfe beim Beibringen deiner Sprache ist willkommen.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="„Solange der UAT nicht durch ist, rutscht der Go-live, und mit ihm das EBITDA des Quartals.“" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="„Der Lenkungsausschuss hat die Idempotenz nach hinten geschoben, also haben wir alle Kunden doppelt belastet, aber das EBITDA sieht fantastisch aus.“" width="825"></div>
 
 ## Während des Calls lauert es in der Ecke
 

@@ -15,7 +15,7 @@ Jargonoth escucha el sonido de tu ordenador durante una videollamada o un vídeo
 > [!NOTE]
 > Por ahora, Jargonoth solo escucha y explica en francés. Se agradece ayuda para enseñarle tu idioma.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="«Hasta que no terminen las UAT, el go-live se retrasa, y con él el EBITDA del trimestre.»" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="«El SteerCo despriorizó la idempotencia, así que cobramos dos veces a los clientes, pero el EBITDA está espectacular.»" width="825"></div>
 
 ## Durante la llamada, agazapado en un rincón
 

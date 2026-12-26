@@ -15,7 +15,7 @@ O Jargonoth escuta o som do seu computador durante uma chamada ou um vídeo e ex
 > [!NOTE]
 > Por enquanto, o Jargonoth só escuta e explica em francês. Ajuda para ensinar o seu idioma é bem-vinda.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="“Enquanto o UAT não terminar, o go-live atrasa, e o EBITDA do trimestre vai junto.”" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="“O SteerCo despriorizou a idempotência, então cobramos os clientes duas vezes, mas o EBITDA está lindo.”" width="825"></div>
 
 ## Durante a chamada, à espreita em um canto
 

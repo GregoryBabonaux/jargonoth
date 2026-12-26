@@ -15,7 +15,7 @@ Jargonoth listens to your computer's sound during a call or a video, and explain
 > [!NOTE]
 > For now, Jargonoth only listens to and explains French. Help teaching it your language is welcome.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="“Until UAT is signed off, the go-live slips, and this quarter's EBITDA with it.”" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="“The SteerCo deprioritized idempotency, so we charged every customer twice, but the EBITDA looks fantastic.”" width="825"></div>
 
 ## During the call, lurking in a corner
 

@@ -15,7 +15,7 @@
 > [!NOTE]
 > 目前 Jargonoth 只能听懂并解释法语。欢迎帮助它学会你的语言。
 
-<div align="center"><img src="site/media/demo-en.gif" alt="“UAT 没做完，go-live 就得推迟，这个季度的 EBITDA 也会受影响。”" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="“SteerCo 把 幂等性 往后排了，结果每个客户都被扣了两次款，不过 EBITDA 非常漂亮。”" width="825"></div>
 
 ## 会议中，它潜伏在角落
 

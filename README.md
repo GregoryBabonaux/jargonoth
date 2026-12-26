@@ -12,7 +12,7 @@ Français | [English](README.en.md) | [Español](README.es.md) | [Deutsch](READM
 
 Jargonoth écoute le son de votre ordinateur pendant une visio ou une vidéo, et explique en direct les mots qui vous échappent.
 
-<div align="center"><img src="site/media/demo-fr.gif" alt="« Tant que la recette n'est pas finie, le go-live glisse, et l'EBITDA du trimestre avec. »" width="825"></div>
+<div align="center"><img src="site/media/demo-fr.gif" alt="« Le COPIL a dépriorisé l'idempotence, donc on a débité les clients deux fois, mais l'EBITDA est excellent. »" width="825"></div>
 
 ## Pendant la visio, tapi dans un coin
 
