@@ -1,0 +1,86 @@
+{
+ "name": "Codir trimestriel, validation",
+ "kind": "codir",
+ "description": "Jeu de validation, écrit avant la consigne. Personnes et entreprises inventées. expect : card (une carte est utile), none ou either. term : la carte doit contenir l'une de ces formes. keep : la ligne « À retenir » doit contenir chacun de ces éléments.",
+ "segments": [
+  {
+   "text": "Bonjour à toutes et à tous, merci d'être à l'heure.",
+   "expect": "none"
+  },
+  {
+   "text": "Paul nous rejoint dans dix minutes, il est dans le train.",
+   "expect": "none"
+  },
+  {
+   "text": "L'ARR atteint 6,2 millions, en hausse de 18 % sur un an.",
+   "expect": "card",
+   "term": [
+    "ARR"
+   ]
+  },
+  {
+   "text": "Par contre notre CAC a doublé en deux ans, et personne n'a vraiment d'explication.",
+   "expect": "card",
+   "term": [
+    "CAC",
+    "coût d'acquisition"
+   ]
+  },
+  {
+   "text": "On regardera le détail tout à l'heure.",
+   "expect": "none"
+  },
+  {
+   "text": "La marge brute baisse de 3 points, c'est surtout un effet de mix produit.",
+   "expect": "card",
+   "term": [
+    "mix"
+   ]
+  },
+  {
+   "text": "On a eu de bons retours sur le salon, l'ambiance était très positive.",
+   "expect": "either"
+  },
+  {
+   "text": "On a 9 mois de runway, donc la levée doit être bouclée avant l'été.",
+   "expect": "card",
+   "term": [
+    "runway"
+   ]
+  },
+  {
+   "text": "La décision est prise, Nadia gèle les recrutements jusqu'au 30 juin.",
+   "expect": "card",
+   "keep": [
+    "Nadia",
+    "30 juin"
+   ]
+  },
+  {
+   "text": "Quelqu'un veut un café avant de continuer ?",
+   "expect": "none"
+  },
+  {
+   "text": "L'investisseur demande une clause de ratchet, l'avocat dit que c'est classique.",
+   "expect": "card",
+   "term": [
+    "ratchet"
+   ]
+  },
+  {
+   "text": "Il faut qu'on communique mieux entre les services.",
+   "expect": "either"
+  },
+  {
+   "text": "Je vous signale aussi que nos covenants bancaires seront testés fin décembre.",
+   "expect": "card",
+   "term": [
+    "covenant"
+   ]
+  },
+  {
+   "text": "Très bien, prochaine réunion le mois prochain.",
+   "expect": "none"
+  }
+ ]
+}

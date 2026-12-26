@@ -1,0 +1,12 @@
+C'est quoi l'idempotence dans une API REST ?
+Quelle est la différence entre un index B-tree et un index hash ?
+Comment fonctionne le garbage collector en Java ?
+Est-ce que HTTP/2 est toujours plus rapide que HTTP/1.1 ?
+Comment éviter un problème N+1 avec un ORM ?
+C'est quoi le théorème CAP ?
+Quelle différence entre authentification et autorisation ?
+Comment feriez-vous une migration de base de données sans interruption de service ?
+À quoi sert un circuit breaker ?
+Pourquoi utiliser une file de messages entre deux services ?
+C'est quoi une race condition, et comment l'éviter ?
+Quelle différence entre un conteneur et une machine virtuelle ?

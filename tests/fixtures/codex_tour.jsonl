@@ -1,0 +1,65 @@
+{"id": 3, "result": {"turn": {"id": "id1", "status": "inProgress", "error": null}}}
+{"method": "turn/started", "params": {"threadId": "id2", "turn": {"id": "id1", "status": "inProgress", "error": null}}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "À"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " comprendre"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " :"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " CQ"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "RS"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " ="}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " une"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " organisation"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " où"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " les"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " opérations"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " de"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " lecture"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " et"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " de"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " modification"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " passent"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " par"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " des"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " chemins"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " distinct"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "s"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": ".\n"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "L"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "’en"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "jeu"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " :"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " cette"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " séparation"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " change"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " la"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " façon"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " dont"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " la"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " fact"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "uration"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " traite"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " les"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " consultations"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " et"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " les"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " mises"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " à"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " jour"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": ".\n"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "À"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " demander"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " :"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " Comment"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " les"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " données"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " rester"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "ont"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "-elles"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " coh"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "ér"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": "entes"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " entre"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " ces"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " deux"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " chemins"}}
+{"method": "item/agentMessage/delta", "params": {"threadId": "id2", "turnId": "id1", "itemId": "id3", "delta": " ?\n"}}
+{"method": "turn/completed", "params": {"threadId": "id2", "turn": {"id": "id1", "status": "completed", "error": null}}}

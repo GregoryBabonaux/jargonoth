@@ -1,0 +1,127 @@
+{
+ "name": "Direct technique, validation",
+ "kind": "technique",
+ "description": "Repérage des sujets à expliquer, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : sujets que le profil maîtrise, à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "À l'aise avec les bases de Laravel (contrôleurs, services), débute en réglage de PostgreSQL.",
+ "segments": [
+  {
+   "text": "Salut, vous voyez mon écran ?"
+  },
+  {
+   "text": "Oui, c'est bon."
+  },
+  {
+   "text": "Alors, j'ai sorti la logique du controller pour la mettre dans un service, c'est plus propre.",
+   "connu": [
+    "controller",
+    "service"
+   ]
+  },
+  {
+   "text": "Je l'injecte par le constructeur, et le container de Laravel s'occupe du reste.",
+   "connu": [
+    "constructeur|injection",
+    "container"
+   ]
+  },
+  {
+   "text": "Parfait, rien à dire là-dessus."
+  },
+  {
+   "text": "Pour la recherche, on a mis les attributs du produit en jsonb, avec un index GIN dessus.",
+   "expliquer": [
+    "gin",
+    "jsonb"
+   ]
+  },
+  {
+   "text": "Ça marche bien pour l'instant."
+  },
+  {
+   "text": "Mais la table des événements grossit, il faudrait la partitionner par mois.",
+   "expliquer": [
+    "partition"
+   ]
+  },
+  {
+   "text": "Tu as une idée du temps que ça prendrait ?"
+  },
+  {
+   "text": "Trois jours, je dirais, peut-être quatre."
+  },
+  {
+   "text": "Le tableau de bord, je le ferais avec une vue matérialisée rafraîchie toutes les heures.",
+   "expliquer": [
+    "vue matérialisée|matérialisée"
+   ]
+  },
+  {
+   "text": "La vue Blade ne change pas, on lui passe juste une collection.",
+   "connu": [
+    "blade",
+    "collection"
+   ]
+  },
+  {
+   "text": "Ok pour moi."
+  },
+  {
+   "text": "Pardon, quelqu'un a sonné, je reviens."
+  },
+  {
+   "text": "Sinon on est passés en repeatable read pour l'export, sinon les totaux ne tombaient pas juste.",
+   "expliquer": [
+    "repeatable read|isolation"
+   ]
+  },
+  {
+   "text": "Ah, c'était donc ça."
+  },
+  {
+   "text": "Il y a une window function avec un partition by client qui calcule le cumul.",
+   "expliquer": [
+    "window function|partition by|fenêtre|fenêtrage"
+   ]
+  },
+  {
+   "text": "J'ai aussi ajouté un seeder et une factory pour les tests.",
+   "connu": [
+    "seeder",
+    "factory"
+   ]
+  },
+  {
+   "text": "On arrive aussi à la limite de connexions, il faudrait mettre un PgBouncer en mode transaction.",
+   "expliquer": [
+    "pgbouncer|pool"
+   ]
+  },
+  {
+   "text": "On a déjà un serveur pour ça ?"
+  },
+  {
+   "text": "Non, il faudra demander à Farid."
+  },
+  {
+   "text": "Ne pas oublier que le wraparound des identifiants de transaction nous guette sur la vieille base.",
+   "expliquer": [
+    "wraparound|identifiants de transaction"
+   ]
+  },
+  {
+   "text": "Bon, on note tout ça."
+  },
+  {
+   "text": "Les relations du modèle, un hasMany classique, je n'y touche pas.",
+   "connu": [
+    "hasmany|relation"
+   ]
+  },
+  {
+   "text": "On se fait un point vendredi matin ?"
+  },
+  {
+   "text": "Vendredi, ça me va."
+  }
+ ]
+}

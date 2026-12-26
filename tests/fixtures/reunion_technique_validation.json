@@ -1,0 +1,92 @@
+{
+ "name": "Réunion technique, validation",
+ "kind": "technique",
+ "description": "Jeu de validation, écrit avant la consigne. Personnes et entreprises inventées. expect : card (une carte est utile), none ou either. term : la carte doit contenir l'une de ces formes. keep : la ligne « À retenir » doit contenir chacun de ces éléments.",
+ "segments": [
+  {
+   "text": "Salut tout le monde, vous avez passé un bon week-end ?",
+   "expect": "none"
+  },
+  {
+   "text": "On va faire court, j'ai une autre réunion dans une demi-heure.",
+   "expect": "none"
+  },
+  {
+   "text": "On a encore eu des timeouts hier, et comme il n'y a pas de circuit breaker, tout le service est tombé avec le fournisseur.",
+   "expect": "card",
+   "term": [
+    "circuit breaker",
+    "disjoncteur"
+   ]
+  },
+  {
+   "text": "J'ai mis le compte rendu dans le canal de l'équipe.",
+   "expect": "none"
+  },
+  {
+   "text": "Pour l'authentification, je partirais sur du PKCE, c'est ce qui est recommandé pour l'application mobile.",
+   "expect": "card",
+   "term": [
+    "PKCE"
+   ]
+  },
+  {
+   "text": "Honnêtement je ne connais pas bien ce sujet, je fais confiance à Inès.",
+   "expect": "either"
+  },
+  {
+   "text": "On garde la cohérence à terme entre les stocks et les commandes, les clients ne verront pas la différence.",
+   "expect": "card",
+   "term": [
+    "cohérence à terme",
+    "terme"
+   ]
+  },
+  {
+   "text": "Attends, je crois que ton micro est coupé.",
+   "expect": "none"
+  },
+  {
+   "text": "C'est validé, Inès migre les droits d'accès pour le 3 avril.",
+   "expect": "card",
+   "keep": [
+    "Inès",
+    "3 avril"
+   ]
+  },
+  {
+   "text": "On a consommé 80 % de notre error budget et on n'est que le 10 du mois.",
+   "expect": "card",
+   "term": [
+    "error budget",
+    "budget d'erreur"
+   ]
+  },
+  {
+   "text": "Oui, voilà, exactement.",
+   "expect": "none"
+  },
+  {
+   "text": "Le p99 est monté à 4 secondes, mais la moyenne est bonne donc ce n'est pas urgent.",
+   "expect": "card",
+   "term": [
+    "p99"
+   ]
+  },
+  {
+   "text": "Il faudrait peut-être qu'on nettoie aussi les vieux tickets.",
+   "expect": "either"
+  },
+  {
+   "text": "Je propose de mettre les webhooks dans une dead letter queue plutôt que de les perdre.",
+   "expect": "card",
+   "term": [
+    "dead letter"
+   ]
+  },
+  {
+   "text": "Ça marche, on se retrouve jeudi.",
+   "expect": "none"
+  }
+ ]
+}

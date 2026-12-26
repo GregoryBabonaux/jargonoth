@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Droits des fenêtres : recevoir et émettre des événements, être déplacées.",
+  "windows": ["overlay", "admin"],
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
+}

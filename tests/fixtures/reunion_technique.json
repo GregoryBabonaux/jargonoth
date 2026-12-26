@@ -1,0 +1,90 @@
+{
+ "name": "Réunion technique",
+ "kind": "technique",
+ "description": "Jeu de réglage. Personnes et entreprises inventées. expect : card (une carte est utile), none ou either. term : la carte doit contenir l'une de ces formes. keep : la ligne « À retenir » doit contenir chacun de ces éléments.",
+ "segments": [
+  {
+   "text": "Bonjour à tous, on attend encore deux personnes et on démarre.",
+   "expect": "none"
+  },
+  {
+   "text": "Vous m'entendez bien ? Parfait, je partage mon écran.",
+   "expect": "none"
+  },
+  {
+   "text": "Donc le premier sujet, c'est la facturation, on en avait parlé la semaine dernière.",
+   "expect": "none"
+  },
+  {
+   "text": "Ce que je propose, c'est de passer sur du CQRS, comme ça on sépare vraiment les lectures des écritures.",
+   "expect": "card",
+   "term": [
+    "CQRS"
+   ]
+  },
+  {
+   "text": "J'ai commencé un petit prototype, ça avance plutôt bien.",
+   "expect": "none"
+  },
+  {
+   "text": "Le vrai souci, c'est que nos consommateurs ne sont pas idempotents, donc quand un message est rejoué, on facture deux fois.",
+   "expect": "card",
+   "term": [
+    "idempoten"
+   ]
+  },
+  {
+   "text": "Pour l'instant on corrige à la main, c'est deux ou trois cas par semaine.",
+   "expect": "either"
+  },
+  {
+   "text": "On a décidé avec Karim qu'il livre la correction des doublons avant le 15 mars.",
+   "expect": "card",
+   "keep": [
+    "Karim",
+    "15 mars"
+   ]
+  },
+  {
+   "text": "Très bien, on passe au point suivant.",
+   "expect": "none"
+  },
+  {
+   "text": "Sur la base de données, on est montés à 92 % de CPU, donc je pense qu'il faut faire du sharding dès maintenant.",
+   "expect": "card",
+   "term": [
+    "sharding"
+   ]
+  },
+  {
+   "text": "Je vous montre le graphique, voilà, il est à l'écran.",
+   "expect": "none"
+  },
+  {
+   "text": "Et pour la mise en production, on ferait un canary release sur 5 % des clients.",
+   "expect": "card",
+   "term": [
+    "canary"
+   ]
+  },
+  {
+   "text": "Moi ça me va, c'est ce qu'on faisait dans mon ancienne équipe.",
+   "expect": "either"
+  },
+  {
+   "text": "Attention quand même, notre RPO est de 24 heures aujourd'hui, si la base tombe on perd une journée.",
+   "expect": "card",
+   "term": [
+    "RPO"
+   ]
+  },
+  {
+   "text": "Ok, je note, on en reparle.",
+   "expect": "none"
+  },
+  {
+   "text": "Merci à tous, bonne journée.",
+   "expect": "none"
+  }
+ ]
+}

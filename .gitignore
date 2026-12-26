@@ -1,0 +1,9 @@
+.env
+context.md
+/target
+/data
+/gen
+/whisper
+*.jsonl
+!/tests/fixtures/*.jsonl
+__pycache__/

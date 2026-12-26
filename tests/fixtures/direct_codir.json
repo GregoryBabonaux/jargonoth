@@ -1,0 +1,86 @@
+{
+ "name": "Direct codir, réglage",
+ "kind": "codir",
+ "description": "Repérage des sujets à expliquer, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : sujets que le profil maîtrise, à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "À l'aise avec les bases de Laravel (contrôleurs, services), débute en réglage de PostgreSQL.",
+ "segments": [
+  {
+   "text": "Bonjour, tout le monde a reçu le support ?"
+  },
+  {
+   "text": "Oui, je l'ai sous les yeux."
+  },
+  {
+   "text": "Le chiffre d'affaires est à 4,2 millions, on est à peu près au budget."
+  },
+  {
+   "text": "En revanche l'EBITDA recule de deux points, à cause des coûts d'hébergement.",
+   "expliquer": [
+    "ebitda"
+   ],
+   "libre": [
+    "hébergement"
+   ]
+  },
+  {
+   "text": "C'est surtout ça qui m'inquiète."
+  },
+  {
+   "text": "Le BFR s'est dégradé, parce que deux gros clients paient à quatre-vingt-dix jours.",
+   "expliquer": [
+    "bfr|besoin en fonds"
+   ]
+  },
+  {
+   "text": "On les a relancés ?"
+  },
+  {
+   "text": "Oui, la semaine dernière, sans réponse."
+  },
+  {
+   "text": "La banque nous rappelle qu'on a un covenant sur la dette, et qu'on en est assez proches.",
+   "expliquer": [
+    "covenant"
+   ]
+  },
+  {
+   "text": "Il faut qu'on en parle sérieusement."
+  },
+  {
+   "text": "Côté commerce, le churn est à trois pour cent par mois, mais la net revenue retention reste au-dessus de cent.",
+   "expliquer": [
+    "net revenue retention|nrr|rétention nette"
+   ],
+   "libre": [
+    "churn|attrition"
+   ]
+  },
+  {
+   "text": "Bravo à l'équipe, d'ailleurs."
+  },
+  {
+   "text": "On fait une pause de cinq minutes ?"
+  },
+  {
+   "text": "Pour le recrutement, je propose de geler les embauches jusqu'en mars.",
+   "libre": [
+    "gel|embauches"
+   ]
+  },
+  {
+   "text": "Et le commissaire aux comptes demande une provision pour le litige avec l'ancien prestataire.",
+   "expliquer": [
+    "provision"
+   ],
+   "libre": [
+    "commissaire aux comptes"
+   ]
+  },
+  {
+   "text": "Très bien, c'est noté."
+  },
+  {
+   "text": "On se revoit le douze."
+  }
+ ]
+}

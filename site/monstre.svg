@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img" aria-label="Jargonoth">
+  <g id="corps">
+    <path d="M92 118C70 92 58 58 74 22c10 30 30 48 62 60zM308 118c22-26 34-60 18-96-10 30-30 48-62 60z" fill="#ffd95a"/>
+    <path d="M60 340c-16 22-40 22-44 4 14 2 20-12 22-34 4-40 2-60 6-100C52 118 118 62 200 62s148 56 156 148c4 40 2 60 6 100 2 22 8 36 22 34-4 18-28 18-44-4-8 26-34 32-50 8-14 26-40 28-56 4-10 24-58 24-68 0-16 24-42 22-56-4-16 24-42 18-50-8z" fill="#0f7a6b"/>
+    <g fill="#0b5f55"><circle cx="78" cy="262" r="9"/><circle cx="98" cy="288" r="6"/><circle cx="322" cy="262" r="9"/><circle cx="302" cy="288" r="6"/><circle cx="200" cy="84" r="6"/></g>
+  </g>
+  <g id="yeux">
+    <circle cx="200" cy="138" r="37" fill="#fff"/><circle cx="118" cy="160" r="21" fill="#fff"/><circle cx="282" cy="160" r="21" fill="#fff"/>
+    <g id="pupilles" fill="#13201f"><circle cx="200" cy="142" r="17"/><circle cx="118" cy="163" r="9"/><circle cx="282" cy="163" r="9"/><g fill="#fff"><circle cx="207" cy="135" r="5"/><circle cx="121" cy="160" r="2.6"/><circle cx="285" cy="160" r="2.6"/></g></g>
+  </g>
+  <g id="gueule">
+    <path d="M96 212c60 20 148 20 208 0 8 62-38 108-104 108S88 274 96 212z" fill="#13201f"/>
+    <path d="M142 296c12-28 104-28 116 0-16 16-36 24-58 24s-42-8-58-24z" fill="#ef7d6b"/>
+    <path d="M112 217l14 27 15-22zM148 224l13 25 14-23zM184 227l15 26 15-26zM225 226l14 23 13-25zM259 222l15 22 14-27z" fill="#fff"/>
+  </g>
+</svg>

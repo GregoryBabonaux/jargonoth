@@ -1,0 +1,70 @@
+{
+ "name": "Direct codir, validation",
+ "kind": "codir",
+ "description": "Repérage des sujets à expliquer, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : sujets que le profil maîtrise, à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "À l'aise avec les bases de Laravel (contrôleurs, services), débute en réglage de PostgreSQL.",
+ "segments": [
+  {
+   "text": "On peut démarrer, il est neuf heures."
+  },
+  {
+   "text": "Claire est excusée ce matin."
+  },
+  {
+   "text": "Premier point, la trésorerie : notre burn est de cent vingt mille euros par mois, ce qui nous laisse neuf mois de runway.",
+   "expliquer": [
+    "runway",
+    "burn"
+   ]
+  },
+  {
+   "text": "C'est un peu court."
+  },
+  {
+   "text": "Un fonds nous propose des obligations convertibles, avec une décote de vingt pour cent.",
+   "expliquer": [
+    "convertible",
+    "décote"
+   ]
+  },
+  {
+   "text": "Je n'aime pas trop l'idée, mais il faut regarder."
+  },
+  {
+   "text": "Il demande aussi une préférence de liquidation.",
+   "expliquer": [
+    "préférence de liquidation|liquidation"
+   ]
+  },
+  {
+   "text": "Est-ce que quelqu'un veut un café ?"
+  },
+  {
+   "text": "Sur le bilan, on capitalise une partie des frais de développement, donc le résultat paraît meilleur.",
+   "expliquer": [
+    "capitalis|activation|frais de développement"
+   ]
+  },
+  {
+   "text": "Il faudra l'expliquer clairement."
+  },
+  {
+   "text": "Les locaux, le bail se termine en juin."
+  },
+  {
+   "text": "On visite deux bureaux la semaine prochaine."
+  },
+  {
+   "text": "Enfin la directive NIS 2 va s'appliquer à nous, on doit nommer un responsable.",
+   "expliquer": [
+    "nis"
+   ]
+  },
+  {
+   "text": "D'accord, je m'en charge."
+  },
+  {
+   "text": "Merci à tous, bonne journée."
+  }
+ ]
+}

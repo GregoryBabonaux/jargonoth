@@ -1,0 +1,5 @@
+# À partir de Rust 1.100, ort-sys 2.0.0-rc.10 (détection de parole) ne se compile plus sous Windows :
+# il copie sa DLL selon l'ancienne organisation de target/. À retirer quand voice_activity_detector
+# utilisera un ort-sys corrigé.
+[toolchain]
+channel = "1.98.1"

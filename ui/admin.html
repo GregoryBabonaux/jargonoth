@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Jargonoth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="rail" aria-label="Rubriques">
+  <h1><img src="logo.svg" alt="" width="46" height="46">Jargonoth</h1>
+  <ul id="menu"></ul>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div id="message" role="alert"><span></span><button class="btn quiet" type="button" id="dismiss">Fermer</button></div>
+    <div id="view"></div>
+  </div>
+</main>
+
+<script src="reglages.js"></script>
+<script src="categories.js"></script>
+<script src="historique.js"></script>
+<script>
+const invoke = (command, args) => window.__TAURI__.core.invoke(command, args);
+const $ = (selector, root = document) => root.querySelector(selector);
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  for (const child of children) node.append(child);
+  return node;
+};
+
+const VIEWS = { demarrer: "Démarrer", historique: "Historique", entretiens: "Entretiens", reglages: "Réglages" };
+/** Dessins du menu, tracés sur une grille de 24. */
+const ICONS = {
+  demarrer: "M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4",
+  historique: "M12 7v5l3.5 2M12 21a9 9 0 1 0-9-9v2M.8 11.5 3 14l2.4-2.3",
+  entretiens: "M4 5h16v11h-9l-5 4v-4H4z",
+  reglages: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
+};
+/** Pages ouvertes depuis une autre, qui reste marquée dans le menu. */
+const PARENT = { categorie: "demarrer", parcours: "entretiens" };
+const state = { profiles: [], sessions: [], view: "demarrer", slug: null };
+
+/** Une confirmation s'efface seule ; une erreur reste jusqu'à ce qu'on la ferme. */
+let fading;
+function say(text, ok = false) {
+  clearTimeout(fading);
+  if (text && ok) fading = setTimeout(() => say(""), 5000);
+  const box = $("#message");
+  $("span", box).textContent = text;
+  box.className = text ? (ok ? "show ok" : "show") : "";
+}
+$("#dismiss").onclick = () => say("");
+
+/** Exécute une action en désactivant son bouton, avec un libellé d'attente. */
+async function during(button, label, action) {
+  const before = button.textContent;
+  button.disabled = true;
+  button.classList.add("busy");
+  button.textContent = label;
+  try {
+    return await action();
+  } catch (error) {
+    say(String(error));
+    return null;
+  } finally {
+    button.disabled = false;
+    button.classList.remove("busy");
+    button.textContent = before;
+  }
+}
+
+async function refresh() {
+  const data = await invoke("overview");
+  state.profiles = data.profiles;
+  state.sessions = data.sessions;
+  state.dataDir = data.data_dir;
+}
+
+function drawMenu() {
+  $("#menu").replaceChildren(...Object.entries(VIEWS).map(([view, label]) => {
+    const button = el("button", { type: "button", innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[view]}"/></svg>`, onclick: () => show(view) });
+    button.append(label);
+    button.setAttribute("aria-current", view === (PARENT[state.view] ?? state.view) ? "page" : "false");
+    return el("li", {}, button);
+  }));
+}
+
+/** Ouvre une rubrique. `slug` : la personne ou l'entretien à ouvrir. */
+async function show(view, slug = null) {
+  Object.assign(state, { view, slug });
+  say("");
+  drawMenu();
+  try {
+    if (view === "demarrer") await showStart();
+    else if (view === "categorie") await showCategory(slug);
+    else if (view === "historique") await (slug ? showListening(slug) : showHistory());
+    else if (view === "parcours") await showProfile(slug);
+    else if (view === "entretiens") await (slug ? showSession(slug) : showSessions());
+    else await showSettings();
+  } catch (error) { say(String(error)); }
+}
+/** Une page préparée trop tard ne remplace pas celle qui a été ouverte entre-temps. */
+const isOpen = (view, slug = null) => state.view === view && (slug === null || state.slug === slug);
+
+const pageTitle = (title, lede) => [
+  el("header", { className: "title" }, el("h2", { textContent: title })),
+  el("p", { className: "lede", textContent: lede }),
+];
+
+/** Suppression en deux clics, sans boîte de dialogue. */
+function removal(label, action, confirm = "Confirmer la suppression") {
+  const button = el("button", { className: "btn quiet danger", type: "button", textContent: label });
+  button.onclick = async () => {
+    if (button.dataset.armed) return action();
+    button.dataset.armed = "1";
+    button.textContent = confirm;
+    setTimeout(() => { delete button.dataset.armed; button.textContent = label; }, 4000);
+  };
+  return button;
+}
+
+/** Feuille à relire : texte éditable, bandeau surligné tant que la machine a écrit en dernier. */
+function sheet({ value, placeholder, review, extraClass = "" }) {
+  const area = el("textarea", { value, placeholder, spellcheck: false });
+  const box = el("div", { className: `sheet ${extraClass}` },
+    el("p", { className: "review", textContent: review || "" }), area);
+  return { box, area };
+}
+
+// ---------------------------------------------------------------- parcours, pour les entretiens
+async function showProfile(slug) {
+  const profile = state.profiles.find((p) => p.slug === slug);
+  if (!isOpen("parcours", slug)) return;
+  if (!profile) return show("entretiens");
+  const fiche = await invoke("get_fiche", { profile: slug });
+  if (!isOpen("parcours", slug)) return;
+
+  const heading = el("h2", { textContent: profile.name });
+  const rename = el("button", { className: "btn quiet", type: "button", textContent: "Renommer" });
+  rename.onclick = () => {
+    const input = el("input", { type: "text", className: "line rename", value: profile.name, ariaLabel: "Votre nom" });
+    const ok = el("button", { className: "btn", type: "submit", textContent: "Enregistrer le nom" });
+    const cancel = el("button", { className: "btn quiet", type: "button", textContent: "Annuler" });
+    const form = el("form", { className: "renaming" }, input, ok, cancel);
+    cancel.onclick = () => showProfile(slug);
+    input.onkeydown = (event) => { if (event.key === "Escape") showProfile(slug); };
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      during(ok, "Enregistrement…", async () => {
+        await invoke("rename_profile", { slug, name: input.value });
+        await refresh();
+        await showProfile(slug);
+        say("Nom enregistré.", true);
+      });
+    };
+    heading.replaceWith(form);
+    rename.remove();
+    input.focus();
+    input.select();
+  };
+  const title = el("header", { className: "title" },
+    el("button", { className: "btn quiet", type: "button", textContent: "‹ Entretiens", onclick: () => show("entretiens") }),
+    heading, rename, el("span", { className: "spacer" }),
+    removal("Supprimer ce parcours", async () => {
+      await invoke("delete_profile", { slug });
+      await refresh();
+      show("entretiens");
+    }));
+  const lede = el("p", { className: "lede", textContent:
+    "Déposez ce qui parle de vous. La fiche qui en sort est la seule chose que Jargonoth saura de vous pendant un entretien." });
+
+  // étape 1 : documents
+  const sources = el("ul", { className: "sources" });
+  for (const source of profile.sources) {
+    sources.append(el("li", {},
+      el("span", { className: "kind", textContent: source.kind }),
+      el("span", { className: "name", textContent: source.title, title: source.origin }),
+      el("span", { className: "size", textContent: `${source.chars.toLocaleString("fr-FR")} caractères` }),
+      removal("Retirer", async () => {
+        await invoke("remove_source", { profile: slug, id: source.id });
+        await refresh();
+        showProfile(slug);
+      })));
+  }
+  if (!profile.sources.length) sources.append(el("li", {}, el("span", { className: "name", textContent: "Aucun document pour l'instant." })));
+  const stored = el("p", { className: "stored", textContent:
+    "Seul le texte de chaque document est gardé, sur cet ordinateur. Le fichier d'origine n'est pas copié." });
+
+  const fileInput = el("input", { type: "file", multiple: true, accept: ".pdf,.docx,.txt,.md,.markdown,.html,.htm" });
+  const fileLabel = el("label", { className: "btn file" }, "Ajouter des fichiers", fileInput);
+  fileInput.onchange = async () => {
+    for (const file of fileInput.files) {
+      try {
+        const data = await toBase64(file);
+        await invoke("add_file", { profile: slug, name: file.name, data });
+      } catch (error) {
+        say(`${file.name} : ${error}`);
+      }
+    }
+    await refresh();
+    showProfile(slug);
+  };
+  const url = el("input", { type: "url", placeholder: "https://… adresse d'un article que vous avez écrit" });
+  const addUrl = el("button", { className: "btn", type: "button", textContent: "Ajouter la page" });
+  addUrl.onclick = () => during(addUrl, "Lecture de la page…", async () => {
+    await invoke("add_url", { profile: slug, url: url.value });
+    await refresh();
+    showProfile(slug);
+  });
+  const pasteTitle = el("input", { type: "text", className: "line", placeholder: "Titre de ces notes" });
+  const pasteText = el("textarea", { placeholder: "Collez ici un texte : notes, bilan de projet, lettre…" });
+  const pasteAdd = el("button", { className: "btn", type: "button", textContent: "Ajouter ce texte" });
+  pasteAdd.onclick = () => during(pasteAdd, "Ajout…", async () => {
+    await invoke("add_text", { profile: slug, title: pasteTitle.value, text: pasteText.value });
+    await refresh();
+    showProfile(slug);
+  });
+  const step1 = el("section", { className: `step ${profile.sources.length ? "done" : ""}` },
+    el("h3", { textContent: "Vos documents" }),
+    el("p", { textContent: "CV en PDF ou Word, articles de blog, notes. Plus ils contiennent de faits et de chiffres, plus les réponses seront précises." }),
+    sources, stored,
+    el("div", { className: "adders" }, fileLabel, url, addUrl,
+      el("details", { className: "paste" }, el("summary", { textContent: "Coller un texte" }), pasteTitle, pasteText, pasteAdd)));
+  step1.dataset.n = "1";
+
+  // étape 2 : fiche
+  const paper = sheet({
+    value: fiche,
+    placeholder: "La fiche apparaîtra ici. Vous pouvez aussi l'écrire vous-même.",
+    review: "Rédigée automatiquement à partir de vos documents. Relisez chaque ligne et corrigez. Dans la dernière section, écrivez votre réponse après les deux-points (« - Préavis : 3 mois ») : une ligne laissée sans réponse donnera une phrase à trous pendant l'entretien. Puis enregistrez.",
+    extraClass: fiche ? "read" : "",
+  });
+  const generate = el("button", { className: "btn primary", type: "button", textContent: fiche ? "Rédiger à nouveau" : "Rédiger la fiche", disabled: !profile.sources.length });
+  const save = el("button", { className: "btn", type: "button", textContent: "Enregistrer la fiche" });
+  const stamp = el("span", { className: "stamp", textContent: "Fiche enregistrée" });
+  generate.onclick = () => during(generate, "Rédaction en cours, une minute environ…", async () => {
+    paper.area.value = await invoke("generate_fiche", { profile: slug });
+    paper.box.className = "sheet unread";
+    await refresh();
+  });
+  save.onclick = () => during(save, "Enregistrement…", async () => {
+    await invoke("save_fiche", { profile: slug, markdown: paper.area.value });
+    paper.box.className = "sheet read";
+    await refresh();
+    say("Fiche enregistrée.", true);
+  });
+  paper.area.oninput = () => { if (paper.box.classList.contains("read")) paper.box.className = "sheet"; };
+  const actions = el("div", { className: "row" }, generate, save, stamp);
+  const step2 = el("section", { className: `step ${fiche ? "done" : ""}` },
+    el("h3", { textContent: "Votre fiche" }),
+    el("p", { textContent: "Tout ce qui est écrit ici pourra vous être soufflé comme un fait. Dans la dernière section, complétez chaque ligne après deux-points, par exemple « - Prétentions salariales : 75 k€ »." }),
+    paper.box, actions);
+  step2.dataset.n = "2";
+  // Le tampon vit dans la rangée d'actions mais suit l'état de la feuille.
+  const sync = () => { stamp.style.display = paper.box.classList.contains("read") ? "inline-flex" : "none"; };
+  new MutationObserver(sync).observe(paper.box, { attributes: true, attributeFilter: ["class"] });
+  sync();
+
+  $("#view").replaceChildren(title, lede, step1, step2);
+}
+
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+// ---------------------------------------------------------------- entretiens
+async function showSessions() {
+  const list = el("ul", { className: "cards" }, ...state.sessions.map((s) => {
+    const owner = state.profiles.find((p) => p.slug === s.profile);
+    const detail = [state.profiles.length > 1 && owner?.name, s.dossier_chars ? "dossier prêt" : "à préparer"].filter(Boolean).join(", ");
+    return el("li", {}, el("button", { className: "card", type: "button", onclick: () => show("entretiens", s.slug) },
+      el("strong", { textContent: s.title }), el("small", { textContent: detail })));
+  }));
+  const head = pageTitle("Entretiens", "Jargonoth compare l'annonce à votre parcours, prépare un dossier, puis vous souffle des réponses pendant la visio.");
+  if (!state.profiles.length) {
+    const name = el("input", { className: "line", placeholder: "Votre nom", ariaLabel: "Votre nom", required: true });
+    const begin = el("form", { className: "new" }, name, el("button", { className: "btn primary", textContent: "Ajouter mon parcours" }));
+    begin.onsubmit = async (event) => {
+      event.preventDefault();
+      try {
+        const profile = await invoke("create_profile", { name: name.value });
+        await refresh();
+        if (isOpen("entretiens")) show("parcours", profile.slug);
+      } catch (error) { say(String(error)); }
+    };
+    $("#view").replaceChildren(...head,
+      block("D'abord, votre parcours", "À partir de votre CV et de vos notes, Jargonoth prépare une fiche que vous relisez. Il s'en sert pour vous souffler des réponses.", begin),
+      ...(state.sessions.length ? [list] : []));
+    return;
+  }
+  // Un parcours par ordinateur. S'il en existe déjà plusieurs, tous restent accessibles.
+  const mine = el("ul", { className: "cards" }, ...state.profiles.map((p) => el("li", {},
+    el("button", { className: "card", type: "button", onclick: () => show("parcours", p.slug) },
+      el("strong", { textContent: p.name }),
+      el("small", { textContent: `${p.sources.length} document${p.sources.length > 1 ? "s" : ""}, ${p.fiche_chars ? "fiche prête" : "fiche à rédiger avant votre premier entretien"}` })))));
+  const title = el("input", { className: "line", placeholder: "Poste, entreprise", ariaLabel: "Titre du nouvel entretien", required: true });
+  const owner = el("select", { className: "line", ariaLabel: "Parcours du nouvel entretien", hidden: state.profiles.length < 2 },
+    ...state.profiles.map((p) => el("option", { value: p.slug, textContent: `pour ${p.name}` })));
+  const form = el("form", { className: "new" }, title, owner, el("button", { className: "btn", textContent: "Créer l'entretien" }));
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const session = await invoke("create_session", { title: title.value, profile: owner.value, poste: "" });
+      await refresh();
+      if (isOpen("entretiens")) show("entretiens", session.slug);
+    } catch (error) { say(String(error)); }
+  };
+  $("#view").replaceChildren(...head,
+    block("Votre parcours", "Votre CV et la fiche dont Jargonoth se sert pour répondre.", mine),
+    block("Vos entretiens", "Un par poste, avec son annonce et son dossier.", list, form));
+}
+
+async function showSession(slug) {
+  const session = state.sessions.find((s) => s.slug === slug);
+  if (!session) return show("entretiens");
+  const texts = await invoke("session_texts", { slug });
+  if (!isOpen("entretiens", slug)) return;
+  const profile = state.profiles.find((p) => p.slug === session.profile);
+  const view = $("#view");
+
+  const title = el("header", { className: "title" },
+    el("button", { className: "btn quiet", type: "button", textContent: "‹ Entretiens", onclick: () => show("entretiens") }),
+    el("h2", { textContent: session.title }), el("span", { className: "spacer" }),
+    removal("Supprimer cet entretien", async () => {
+      await invoke("delete_session", { slug });
+      await refresh();
+      show("entretiens");
+    }));
+  const lede = el("p", { className: "lede", textContent: profile
+    ? `Entretien préparé pour ${profile.name}.`
+    : "Le parcours utilisé pour cet entretien a été supprimé." });
+  if (profile && !profile.fiche_chars) {
+    lede.append(" Il manque sa fiche : ", el("button", { className: "btn quiet", type: "button", textContent: "rédigez-la d'abord", onclick: () => show("parcours", profile.slug) }));
+  }
+
+  // étape 1 : fiche de poste
+  const poste = sheet({ value: texts.poste, placeholder: "Collez ici la fiche de poste ou l'annonce.", extraClass: "poste" });
+  const url = el("input", { type: "url", className: "line", placeholder: "https://… adresse de l'annonce" });
+  const fetchPage = el("button", { className: "btn", type: "button", textContent: "Importer l'annonce" });
+  fetchPage.onclick = () => during(fetchPage, "Lecture de la page…", async () => {
+    poste.area.value = await invoke("fetch_page", { url: url.value });
+  });
+  const savePoste = el("button", { className: "btn", type: "button", textContent: "Enregistrer la fiche de poste" });
+  savePoste.onclick = () => during(savePoste, "Enregistrement…", async () => {
+    await invoke("save_poste", { slug, text: poste.area.value });
+    await refresh();
+    say("Fiche de poste enregistrée.", true);
+  });
+  const step1 = el("section", { className: `step ${texts.poste.trim() ? "done" : ""}` },
+    el("h3", { textContent: "La fiche de poste" }),
+    el("p", { textContent: "Le texte complet de l'annonce : missions, profil recherché, contexte de l'entreprise." }),
+    poste.box,
+    el("div", { className: "row" }, url, fetchPage),
+    el("div", { className: "row" }, savePoste));
+  step1.dataset.n = "1";
+
+  // étape 2 : dossier
+  const dossier = sheet({
+    value: texts.dossier,
+    placeholder: "Le dossier apparaîtra ici : ce qu'ils cherchent, vos atouts, les écarts, les questions probables.",
+    review: "Préparé automatiquement à partir de votre fiche et de l'annonce. Relisez, corrigez ce qui ne vous ressemble pas, puis enregistrez.",
+    extraClass: texts.dossier ? "read" : "",
+  });
+  const prepare = el("button", { className: "btn primary", type: "button", textContent: texts.dossier ? "Préparer à nouveau" : "Préparer le dossier" });
+  const saveDossier = el("button", { className: "btn", type: "button", textContent: "Enregistrer le dossier" });
+  const stamp = el("span", { className: "stamp", textContent: "Dossier enregistré" });
+  prepare.onclick = () => during(prepare, "Préparation en cours, une minute environ…", async () => {
+    await invoke("save_poste", { slug, text: poste.area.value });
+    dossier.area.value = await invoke("generate_dossier", { slug });
+    dossier.box.className = "sheet unread";
+    await refresh();
+  });
+  saveDossier.onclick = () => during(saveDossier, "Enregistrement…", async () => {
+    await invoke("save_dossier", { slug, markdown: dossier.area.value });
+    dossier.box.className = "sheet read";
+    await refresh();
+    say("Dossier enregistré.", true);
+  });
+  dossier.area.oninput = () => { if (dossier.box.classList.contains("read")) dossier.box.className = "sheet"; };
+  const sync = () => { stamp.style.display = dossier.box.classList.contains("read") ? "inline-flex" : "none"; };
+  new MutationObserver(sync).observe(dossier.box, { attributes: true, attributeFilter: ["class"] });
+  sync();
+  const step2 = el("section", { className: `step ${texts.dossier.trim() ? "done" : ""}` },
+    el("h3", { textContent: "Le dossier d'entretien" }),
+    el("p", { textContent: "Ce que ce poste demande, mis en regard de votre fiche. Jargonoth s'en sert pour orienter ses réponses." }),
+    dossier.box,
+    el("div", { className: "row" }, prepare, saveDossier, stamp));
+  step2.dataset.n = "2";
+
+  // étape 3 : écoute
+  const screen = el("input", { type: "checkbox" });
+  const styles = [
+    ["reponse", "Une réponse à lire", "Jargonoth rédige ce que vous pouvez dire, en quelques phrases."],
+    ["antiseche", "Une anti-sèche", "Jargonoth affiche les notions à aborder, chacune avec sa définition. Vous formulez la réponse avec vos mots."],
+  ].map(([value, label, help], i) => {
+    const input = el("input", { type: "radio", name: "style", value, checked: i === 0 });
+    return { input, node: el("label", { className: "choice" }, input,
+      el("span", {}, el("strong", { textContent: label }), el("small", { textContent: help }))) };
+  });
+  const launch = el("button", { className: "btn primary", type: "button", textContent: "Lancer l'écoute" });
+  launch.onclick = () => during(launch, "Lancement…", async () => {
+    const style = styles.find((s) => s.input.checked).input.value;
+    await noteLastListening();
+    await invoke("launch", { slug, screen: screen.checked, style });
+  });
+  const step3 = el("section", { className: "step" },
+    el("h3", { textContent: "Le jour de l'entretien" }),
+    el("p", { textContent: "Jargonoth s'ouvre dans une petite fenêtre au-dessus de la visio et écoute ce que dit votre interlocuteur. Certains recruteurs interdisent ce type d'aide : à vous d'en juger." }),
+    el("div", { className: "choices", role: "radiogroup", ariaLabel: "Ce que Jargonoth affiche" },
+      ...styles.map((s) => s.node)),
+    el("div", { className: "row" }, launch,
+      el("label", { className: "check" }, screen, "Lui montrer aussi mon écran (code partagé, documents)")),
+    el("div", { className: "row" }, el("span", { className: "note", textContent:
+      "Ctrl+Alt+S passe de la réponse à l'anti-sèche pendant l'entretien, Ctrl+Alt+H masque la fenêtre, Ctrl+Alt+Q la ferme. Votre fiche, le dossier et ce qui est dit sont envoyés au modèle pour répondre." })));
+  step3.dataset.n = "3";
+
+  view.replaceChildren(title, lede, step1, step2, step3);
+}
+
+// ---------------------------------------------------------------- ouverture
+// Fin d'une écoute : la fenêtre revient, avec ce qui l'a interrompue le cas échéant.
+window.__TAURI__.event.listen("retour", async ({ payload }) => {
+  if (payload) say(payload);
+  else if (await openFinished()) return;
+  // « Je connais déjà » a pu compléter ce que la page affiche.
+  else if (state.view === "demarrer") show("demarrer");
+});
+refresh()
+  .then(() => show("demarrer"))
+  .then(() => invoke("startup_error"))
+  .then((error) => { if (error) say(`Réglages illisibles, valeurs par défaut utilisées. ${error}`); })
+  .catch((error) => say(String(error)));
+</script>
+</body>
+</html>

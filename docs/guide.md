@@ -1,0 +1,231 @@
+# Guide de Jargonoth
+
+Écoute le son de votre ordinateur et affiche, dans une petite fenêtre, l'explication des mots qui vous échappent en réunion ou en vidéo. En entretien, il propose des réponses. Présentation rapide : [README](../README.md).
+
+Windows. Sous macOS (14.6 ou plus), l'app compile et ses tests passent, mais elle n'a pas encore été essayée sur un Mac.
+
+## Installer (Windows)
+
+Lancez le `setup.exe`, sans droits d'administrateur. Il n'est pas signé : Windows affiche sans doute un avertissement (« Informations complémentaires », puis « Exécuter quand même »). L'app se trouve ensuite dans le menu Démarrer.
+
+Au premier lancement, la page Démarrer liste ce qui manque et l'installe en un clic : le moteur de transcription et son modèle (1,3 Go avec une carte NVIDIA, 0,6 Go sinon). Il faut aussi une IA pour les explications :
+
+| IA | Il faut |
+|---|---|
+| Claude (réglage livré) | le CLI `claude`, connecté à votre abonnement |
+| Codex | l'app Codex ou son CLI, connecté à votre abonnement ChatGPT |
+| OpenRouter | une clé, à saisir dans Réglages, et du crédit |
+
+Les entretiens et la rédaction des fiches utilisent toujours Claude, avec OpenRouter en secours.
+
+Profils, réglages, modèles et clé sont dans `%LOCALAPPDATA%\com.jargonoth.desktop`. Une mise à jour (relancer un `setup.exe` plus récent) n'y touche pas. La désinstallation non plus, sauf si vous cochez la suppression des données : sans cela, il reste jusqu'à 2 Go à supprimer à la main.
+
+## Lancer
+
+Choisissez le type de contenu : l'écoute démarre. « Entretien » ouvre la préparation des profils et des sessions.
+
+Sans profil, l'app ne sait rien de vous et invente dès qu'on vous interroge sur votre parcours. Préparez-en un avant un vrai entretien.
+
+## Depuis les sources
+
+Il faut Rust stable (cible `x86_64-pc-windows-msvc`) et les Build Tools Visual Studio. `cargo build --release`, puis double-clic sur `target/release/jargonoth.exe` : lancé depuis le projet, l'exe utilise le `config.toml`, le `.env`, le dossier `data` et le dossier `whisper` du projet, pas ceux de l'app installée.
+
+En ligne de commande, `cargo run --release -- overlay` lance directement un entretien sans session, et `terminal` au lieu de `overlay` l'affiche dans le terminal.
+
+Pour construire l'installateur, dans `target/release/bundle/nsis/` (il faut Node, et les Build Tools fournissent les DLL Visual C++ embarquées) :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/installateur.ps1
+```
+
+## Choisir l'IA et ses modèles
+
+La page Réglages fixe qui explique et qui repère les sujets, en réunion et en vidéo, avec un modèle pour chaque rôle. « Voir un exemple d'explication » mesure les délais sur une phrase inventée, avec votre abonnement ou votre crédit.
+
+- Une catégorie confidentielle ne passe jamais par OpenRouter, ni pour le texte ni pour le son, et par Codex seulement si vous l'autorisez : sinon, Claude est utilisé.
+- Seul Claude a un secours (OpenRouter, hors catégories confidentielles).
+- Codex est lancé sans vos outils personnels (serveurs MCP, `notify`, extensions). Un fichier `~/.codex/AGENTS.md`, lui, reste lu : Réglages le signale.
+- « Non testé » veut dire que l'app n'a pas été mesurée avec ce modèle.
+
+## Transcription : sur votre machine ou chez OpenRouter
+
+Le choix se fait dans la page Réglages. Il vaut pour les entretiens, les réunions et les vidéos, à partir de l'écoute suivante.
+
+| Choix | Coût | Où va le son | Il faut |
+|---|---|---|---|
+| `local` (réglage livré) | gratuit | il reste sur la machine | une carte NVIDIA sous Windows (sans elle, c'est lent), ou un Mac Apple Silicon (non validé : le seul essai a échoué) |
+| `openrouter` | payant | envoyé en ligne | du crédit : à 0,80 $ restants, tout était refusé |
+
+Les modèles Whisper se téléchargent et se choisissent dans la même page : ceux proposés, ou tout dépôt Hugging Face qui contient un modèle Whisper multilingue au format ggml (`.bin`).
+
+Sous macOS, le moteur s'installe à part :
+
+```bash
+brew install whisper.cpp
+mkdir whisper
+curl -L -o whisper/ggml-large-v3-turbo-q5_0.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+```
+
+Le tout premier lancement prend environ une minute, le temps que la carte graphique se prépare. Faites-le avant une réunion. Si la machine est trop lente, l'app l'affiche.
+
+## Réponse à lire ou anti-sèche
+
+L'assistant propose deux formes de suggestion :
+
+- **Réponse** (par défaut) : quelques phrases rédigées, à dire telles quelles.
+- **Anti-sèche** : les notions à partir desquelles construire la réponse, une par ligne : le nom de la notion, puis ce qu'elle est en mots simples (« Modèle : les données et les règles qui s'y appliquent »). Une ligne d'en-tête déplie un sigle ou donne la réponse courte à une question fermée. Sur une question qui porte sur vous, chaque ligne est un fait de votre fiche. Rien n'est rédigé : vous formulez avec vos mots.
+
+Dans les deux cas, ce que l'assistant ne sait pas de vous apparaît entre crochets, en orange.
+
+Le choix se fait au lancement (`--style antiseche`, réglage `style` de `[assistant]`, ou les deux cases de l'étape « Le jour de l'entretien » d'un entretien) et se change pendant l'écoute avec `Ctrl+Alt+S`. Le style en cours est rappelé dans la barre du haut de la fenêtre.
+
+## Questions seulement, ou toute la discussion
+
+Le réglage `detection` de `[assistant]` (ou l'option `--detection`) fixe ce qui déclenche une suggestion :
+
+- **`discussion`** (par défaut) : tout ce qui appelle une réaction. Les questions, mais aussi les relances d'un mot (« pourquoi ? », « c'est-à-dire ? »), les objections (« six mois, c'est long quand même ») et les problèmes que l'interlocuteur expose de son côté.
+- **`questions`** : seulement les questions et les demandes. Moins de suggestions, aucune sur une simple remarque.
+
+L'outil n'entend que l'interlocuteur, pas vous. Sur une relance qui porte sur ce que vous venez de dire, il devine le sujet d'après la question précédente : la suggestion est une trame, pas une réponse sûre.
+
+Chaque écoute réelle laisse un journal dans `data/journaux/` (réglage `journal` de `[overlay]`) : ce qui a été entendu et affiché. La page Historique le relit : chaque explication ou réponse soufflée, à son heure, avec la phrase qui l'a précédée, puis tout ce qui a été entendu. Elle s'ouvre d'elle-même à la fin d'une écoute qui a donné au moins une explication, et permet de la renommer ou de la supprimer. Un titre peut aussi être donné au départ, sur la page Démarrer (`--titre`). Une écoute confidentielle n'y figure jamais. Le journal reste sur ce poste et sert aussi à comprendre après coup ce que l'outil a raté.
+
+## Réunion ou vidéo : des cartes à la demande
+
+Se choisit au lancement, ou avec `--reunion technique overlay` en ligne de commande.
+
+L'app écoute sans rien souffler. Quand un point vous échappe, le bouton « Expliquer ce qui vient d'être dit » (ou `Ctrl+Alt+X`) ajoute une explication au fil : le sujet, ce que c'est, pourquoi ça compte ici, une question que vous pourriez poser et, si une décision vient d'être prise, la décision. Le fil défile à la molette, la plus récente explication en bas. Chacune tient compte des précédentes et des 3 dernières minutes de conversation.
+
+Chaque type de contenu (catégorie) de la page Démarrer se modifie, et vous pouvez en ajouter ou en supprimer :
+
+| Catégorie d'origine | `--reunion` | Particularité |
+|---|---|---|
+| Réunion technique | `technique` | aucune |
+| Réunion stratégique | `codir` | confidentielle |
+| Vidéo ou conférence | `video` | « Non, j'écoute seulement » : un exemple remplace la question à poser |
+
+- **Que doit savoir l'assistant ?** Vos consignes (qui vous êtes, quoi expliquer en priorité) s'ajoutent à celles de l'app, pour les explications et le repérage automatique. « Voir l'explication » montre le résultat sur une phrase de votre choix.
+- **Confidentielle** : aucun journal, texte envoyé à Claude seulement (ou à Codex si vous l'autorisez), transcription sur cet ordinateur obligatoire. Seule la case du formulaire compte, pas le nom.
+
+Elles sont enregistrées dans `data/categories.json`, avec l'identifiant à donner à `--reunion`.
+
+### Explications automatiques
+
+L'interrupteur « Expliquer automatiquement ce que je ne connais sans doute pas » (coupé au départ, ou `--direct`) fait lire chaque phrase à un modèle rapide, qui repère ce que vous ne connaissez sans doute pas. Le sujet s'affiche aussitôt dans le fil et son explication s'écrit à la suite. Le bouton « Expliquer » reste utilisable en même temps.
+
+- **Ce que vous connaissez** se décrit en haut de la page Réglages (`data/connaissances.txt`). « Je connais déjà », à côté d'un sujet, y ajoute son sujet ; en écoute confidentielle, il n'est retenu que pour la séance.
+- **Ce qui part** : presque toute la conversation, en texte, chez l'IA choisie dans Réglages (Anthropic par défaut). En écoute confidentielle, un second clic le confirme. Avec Claude, seules vos demandes manuelles hors catégories confidentielles peuvent passer par OpenRouter, en secours.
+- **Abonnement** : un appel à l'IA par phrase ou presque, en plus des cartes.
+
+Le raccourci marche aussi en entretien. Seul le son du PC est entendu, pas votre micro.
+
+## Préparer un profil et une session d'entretien
+
+La fenêtre principale tient en quatre pages : Démarrer, Historique, Entretiens et Réglages. Un entretien se prépare entièrement dans Entretiens :
+
+- **Votre parcours.** Déposez un CV (PDF ou Word), des adresses d'articles que vous avez écrits, des notes. L'app en tire une fiche, que vous relisez et corrigez : c'est la seule chose qu'elle saura de vous. Sa dernière section liste ce que vos documents ne disent pas (prétentions, préavis, raison de partir) : complétez ces lignes, sinon l'app vous donnera une phrase à trous sur ces sujets.
+- **Entretiens**, un par poste. Collez la fiche de poste. L'app prépare un dossier : ce que le poste demande, vos atouts critère par critère, les écarts, les questions probables. Le bouton « Lancer l'écoute » ouvre l'overlay avec ce contexte.
+
+Tout est enregistré en fichiers lisibles dans `data/` (non versionné), modifiables à la main.
+
+La même préparation en ligne de commande :
+
+```bash
+cargo run --release -- prepare "Prénom Nom" --file cv.pdf --url https://blog.exemple/article --poste poste.txt --title "Poste, entreprise"
+```
+
+Puis, pour écouter avec ce contexte :
+
+```bash
+cargo run --release -- --session poste-entreprise overlay
+```
+
+L'ancien fichier `context.md` reste lu quand aucune session ni aucun profil n'est demandé.
+
+### Raccourcis de l'overlay
+
+| Raccourci | Effet |
+|---|---|
+| `Ctrl+Alt+H` | masquer / afficher |
+| `Ctrl+Alt+S` | réponse à lire ↔ anti-sèche |
+| `Ctrl+Alt+B` | backend : course → claude → openrouter |
+| `Ctrl+Alt+C` | effacer les suggestions |
+| `Ctrl+Alt+X` | carte : expliquer ce qui vient d'être dit |
+| `Ctrl+Alt+Q` | quitter |
+
+Ils se règlent dans la section `[overlay]` de `config.toml`.
+
+## Options utiles
+
+| Option | Effet |
+|---|---|
+| `--screen` | joint une capture d'écran à chaque appel, pour répondre aux questions sur ce qui est affiché |
+| `--wav fichier.wav` | rejoue un enregistrement au lieu d'écouter le son système (`--fast` pour ne pas attendre le temps réel) |
+| `--no-suggest` | transcrit sans demander de suggestion |
+| `--dump-segments dossier` | enregistre chaque segment (et chaque capture) pour diagnostic |
+| `--log-events fichier.jsonl` | enregistre tout ce qui s'affiche (segments, suggestions, délais), pour analyser une session après coup |
+| `--reunion technique` (ou l'identifiant d'une autre catégorie) | cartes à la demande, sans suggestion de réponse |
+| `--style reponse` ou `antiseche` | forme des suggestions au démarrage |
+| `--session identifiant` | répond avec le profil et le dossier de cette session |
+| `--profile identifiant` | répond avec la fiche de ce profil, sans session |
+| `--config fichier.toml` | autre fichier de configuration |
+
+## Commandes de test
+
+| Commande | Rôle |
+|---|---|
+| `shot sortie.jpg` | enregistre la capture d'écran telle qu'elle serait envoyée |
+| `ask "question"` | envoie une question aux backends et affiche la réponse |
+| `eval-cartes tests/fixtures/reunion_*.json` | mesure les cartes sur des dialogues de réunion étiquetés, sans audio (`--tout` pour toutes les lire) |
+| `eval tests/fixtures/eval_*.json` | mesure la détection des questions sur des dialogues étiquetés, sans audio |
+| `--bench fichier.wav --runs 10` | mesure les délais par étape et par backend |
+
+Outils Python (dossier `tools/`) :
+
+- `eval_direct.py` : mesure le repérage des explications automatiques sur un dialogue étiqueté ou un journal d'écoute ;
+- `make_dialogue_audio.py` : fabrique l'audio d'un dialogue étiqueté, avec des silences réalistes ;
+- `e2e_check.py` : compare la sortie de l'app à ce dialogue.
+
+Deux outils pour juger les suggestions sans audio :
+
+```bash
+cargo run --release -- --style antiseche suggest "À quoi sert un circuit breaker ?"
+```
+
+```bash
+python tools/rebond_check.py tests/fixtures/questions_rebond.txt
+
+# mesure les cartes sur un vrai podcast ou une vidéo (wav ou mp3 ; pas de réunion confidentielle)
+python tools/eval_ecoute.py episode.mp3 --debut 600 --duree 300
+```
+
+Le premier affiche la suggestion que l'app proposerait pour une phrase. Le second fait répondre un candidat simulé à partir des suggestions, dans chaque format, et les fait noter par un juge (CLI `claude`, environ 4 minutes).
+
+## Ce qui part où
+
+- **Audio** : il reste sur la machine avec la transcription `local`. Avec `openrouter`, chaque segment de parole y est envoyé.
+- **Texte** : la transcription des 3 dernières minutes et votre `context.md` partent chez Anthropic (via `claude`) et chez OpenRouter à chaque question possible, en entretien. En réunion et en vidéo, ils partent chez l'IA choisie dans Réglages (OpenAI avec Codex).
+- **Vos documents** : le CV, les articles et la fiche de poste partent chez Anthropic (ou OpenRouter en secours) quand vous faites rédiger une fiche ou un dossier. Ensuite, la fiche et le dossier accompagnent chaque question.
+- **Écran** : rien par défaut. Avec `--screen`, une capture part à chaque appel. Limitez-la à une fenêtre (`window_title`) et à une zone (`region`) dans `[screen]`, et vérifiez le résultat avec `shot`.
+- **Overlay** : sous Windows, il est exclu des captures et des partages d'écran, sauf si vous choisissez « Tout le monde » dans Réglages (`content_protected`). Sous macOS, ce n'est pas garanti : partagez une fenêtre plutôt que l'écran.
+
+À la fermeture, l'app affiche dans ses logs la consommation de la session (transcription, OpenRouter, tokens envoyés à `claude`).
+
+## Réglages principaux (`config.toml`)
+
+| Section | À quoi ça sert |
+|---|---|
+| `[vad]` | découpage de la parole en segments |
+| `[stt]` | transcription : `backend` (`local` ou `openrouter`), modèle |
+| `[llm]` | backends, mode course, délai avant bascule |
+| `[assistant]` | fichier de contexte, fenêtre de transcript, pré-filtre local |
+| `[meeting]` | IA des réunions et vidéos, ses modèles, durée sur laquelle porte une carte |
+| `[screen]` | capture d'écran : fenêtre, zone, taille |
+| `[overlay]` | fenêtre flottante et raccourcis |
+| `[admin]` | dossier des profils et sessions, modèle qui rédige les fiches |
+
+## Tests
+
+```bash
+cargo test
+```

@@ -1,0 +1,40 @@
+[package]
+name = "jargonoth"
+version = "0.1.0"
+description = "Explique en direct le jargon des réunions et des vidéos"
+license = "MIT"
+repository = "https://github.com/GregoryBabonaux/jargonoth"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.104"
+base64 = "0.23.1"
+clap = { version = "4.6.7", features = ["derive"] }
+cpal = "0.18.2"
+dotenvy = "0.15.7"
+futures = "0.3.34"
+hound = "3.5.1"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+pdf-extract = "0.12.1"
+reqwest = { version = "0.13.5", features = ["multipart", "json", "native-tls", "http2", "stream", "gzip"], default-features = false }
+rubato = "5.0.1"
+scraper = "0.29.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.1"
+tauri = { version = "2.12.5", features = ["custom-protocol"] }
+tauri-plugin-global-shortcut = "2.4.1"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "process", "io-util"] }
+toml = "1.2.1"
+toml_edit = "0.25.19"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+voice_activity_detector = "0.2.1"
+xcap = "0.9.10"
+zip = "9.5.1"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["test-util"] }
+
+[build-dependencies]
+tauri-build = { version = "2.7.4", features = [] }

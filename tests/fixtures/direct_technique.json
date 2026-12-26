@@ -1,0 +1,138 @@
+{
+ "name": "Direct technique, réglage",
+ "kind": "technique",
+ "description": "Repérage des sujets à expliquer, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : sujets que le profil maîtrise, à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "À l'aise avec les bases de Laravel (contrôleurs, services), débute en réglage de PostgreSQL.",
+ "segments": [
+  {
+   "text": "Bonjour à tous, on attend encore Malik ou on commence ?"
+  },
+  {
+   "text": "Allez, on commence, il nous rejoindra."
+  },
+  {
+   "text": "Donc sur la page des commandes, le controller appelle le service, qui appelle le modèle, rien d'exotique.",
+   "connu": [
+    "controller",
+    "service",
+    "modèle"
+   ]
+  },
+  {
+   "text": "Le souci, c'est qu'on a un N plus un sur les lignes de commande, il manque un with dans la requête Eloquent.",
+   "connu": [
+    "eloquent",
+    "with"
+   ],
+   "libre": [
+    "n plus un|n+1"
+   ]
+  },
+  {
+   "text": "D'accord, ça je le corrige cet après-midi."
+  },
+  {
+   "text": "Par contre, même corrigée, la requête fait un seq scan sur quatre millions de lignes.",
+   "expliquer": [
+    "seq scan|sequential scan|parcours séquentiel"
+   ]
+  },
+  {
+   "text": "J'ai regardé avec un explain analyze, le planificateur se trompe d'un facteur mille sur le nombre de lignes.",
+   "expliquer": [
+    "explain|planificateur|estimation|statistiques"
+   ]
+  },
+  {
+   "text": "Ah oui, quand même."
+  },
+  {
+   "text": "Je pense qu'il faut un index partiel sur les commandes non livrées.",
+   "expliquer": [
+    "index partiel"
+   ]
+  },
+  {
+   "text": "La validation, on la garde dans une form request, comme partout.",
+   "connu": [
+    "form request",
+    "validation"
+   ]
+  },
+  {
+   "text": "Oui, on ne change pas ça."
+  },
+  {
+   "text": "L'autre problème, c'est le bloat, l'autovacuum ne passe pas assez souvent sur cette table.",
+   "expliquer": [
+    "bloat|autovacuum|vacuum"
+   ]
+  },
+  {
+   "text": "Tu m'entends ? Ça a coupé une seconde."
+  },
+  {
+   "text": "Oui oui, je t'entends."
+  },
+  {
+   "text": "Donc l'autovacuum, il faudrait baisser le seuil pour cette table-là uniquement.",
+   "libre": [
+    "seuil|scale factor"
+   ]
+  },
+  {
+   "text": "Côté Laravel j'ai ajouté une migration et une route, et le middleware d'authentification est déjà en place.",
+   "connu": [
+    "migration",
+    "route",
+    "middleware"
+   ]
+  },
+  {
+   "text": "Attention, si tu crées l'index sans concurrently, tu bloques les écritures pendant toute la durée.",
+   "expliquer": [
+    "concurrently"
+   ]
+  },
+  {
+   "text": "Et pour le stock, on a des deadlocks le soir, deux transactions qui prennent les lignes dans un ordre différent.",
+   "expliquer": [
+    "deadlock|interblocage"
+   ]
+  },
+  {
+   "text": "On pourrait faire un select for update skip locked, et ça ferait une file d'attente toute simple.",
+   "expliquer": [
+    "skip locked|for update"
+   ]
+  },
+  {
+   "text": "Pourquoi pas, il faudrait essayer."
+  },
+  {
+   "text": "J'ai mis le lien du ticket dans le chat."
+  },
+  {
+   "text": "On passe les envois de mails dans un job, avec la queue Laravel.",
+   "connu": [
+    "job",
+    "queue"
+   ]
+  },
+  {
+   "text": "Bon, et la réplication, le réplica a parfois trente secondes de retard, donc le client ne voit pas sa commande.",
+   "expliquer": [
+    "réplica|réplication|retard"
+   ]
+  },
+  {
+   "text": "Ça, c'est gênant."
+  },
+  {
+   "text": "On en reparle jeudi, je dois filer."
+  },
+  {
+   "text": "Merci, bonne journée à tous."
+  }
+ ]
+}

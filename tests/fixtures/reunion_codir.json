@@ -1,0 +1,94 @@
+{
+ "name": "Codir mensuel",
+ "kind": "codir",
+ "description": "Jeu de réglage. Personnes et entreprises inventées. expect : card (une carte est utile), none ou either. term : la carte doit contenir l'une de ces formes. keep : la ligne « À retenir » doit contenir chacun de ces éléments.",
+ "segments": [
+  {
+   "text": "Bonjour, on est au complet, on peut commencer.",
+   "expect": "none"
+  },
+  {
+   "text": "Je rappelle l'ordre du jour : les chiffres du mois, le commercial, puis les recrutements.",
+   "expect": "none"
+  },
+  {
+   "text": "L'EBITDA ressort à 12 %, on est deux points en dessous du budget.",
+   "expect": "card",
+   "term": [
+    "EBITDA"
+   ]
+  },
+  {
+   "text": "La présentation sera envoyée après la réunion.",
+   "expect": "none"
+  },
+  {
+   "text": "Le churn est passé de 2 à 3,5 % sur le trimestre, essentiellement sur les petits comptes.",
+   "expect": "card",
+   "term": [
+    "churn"
+   ]
+  },
+  {
+   "text": "C'est un peu la même tendance que l'an dernier à la même période.",
+   "expect": "either"
+  },
+  {
+   "text": "Côté commercial, le pipeline pondéré est à 1,8 million, donc on est confiants pour tenir l'objectif.",
+   "expect": "card",
+   "term": [
+    "pondéré"
+   ]
+  },
+  {
+   "text": "Sophie, tu veux dire un mot là-dessus ?",
+   "expect": "none"
+  },
+  {
+   "text": "Le problème, c'est le BFR, on a dégradé de 400 000 euros parce que les clients paient à 75 jours.",
+   "expect": "card",
+   "term": [
+    "BFR",
+    "besoin en fonds de roulement"
+   ]
+  },
+  {
+   "text": "On acte donc que Sophie lance les relances des impayés d'ici vendredi.",
+   "expect": "card",
+   "keep": [
+    "Sophie",
+    "vendredi"
+   ]
+  },
+  {
+   "text": "D'accord, merci Sophie.",
+   "expect": "none"
+  },
+  {
+   "text": "Pour l'an prochain, il faut arbitrer entre capex et opex sur le projet d'entrepôt.",
+   "expect": "card",
+   "term": [
+    "capex"
+   ]
+  },
+  {
+   "text": "Les équipes sont fatiguées, il faut qu'on fasse attention.",
+   "expect": "either"
+  },
+  {
+   "text": "On fait une pause de cinq minutes.",
+   "expect": "none"
+  },
+  {
+   "text": "Notre NRR est à 104 %, donc même sans nouveaux clients on continue à croître.",
+   "expect": "card",
+   "term": [
+    "NRR"
+   ]
+  },
+  {
+   "text": "Bon, je crois qu'on a fait le tour, merci à tous.",
+   "expect": "none"
+  }
+ ]
+}

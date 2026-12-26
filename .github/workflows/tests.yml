@@ -1,0 +1,21 @@
+# L'app doit rester compilable sous macOS, alors que le développement se fait sous Windows.
+name: tests
+on:
+  push:
+    paths: ["src/**", "ui/**", "tests/**", "Cargo.*", "rust-toolchain.toml", "build.rs", "*.json", "config.toml", ".github/workflows/tests.yml"]
+  pull_request:
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo test --locked

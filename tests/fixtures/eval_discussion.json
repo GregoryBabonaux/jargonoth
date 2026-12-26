@@ -1,0 +1,117 @@
+{
+ "name": "Discussion rapide",
+ "description": "Entretien en format libre, échanges courts et rapides : relances d'un ou deux mots, remarques et objections qui appellent une réaction sans être des questions. Personnes et entreprises inventées. pause : silence après le segment, en secondes (la personne répond brièvement). expect vaut answer, skip ou either.",
+ "context": "",
+ "segments": [
+  {
+   "text": "Bon, on a une demi-heure, je vous propose qu'on reste sur un format assez libre.",
+   "expect": "skip",
+   "pause": 0.8
+  },
+  {
+   "text": "Moi ce qui m'intéresse, c'est de comprendre comment vous travaillez au quotidien.",
+   "expect": "answer",
+   "pause": 3.0
+  },
+  {
+   "text": "D'accord. Et l'équipe, elle est organisée comment ?",
+   "expect": "answer",
+   "pause": 2.5
+  },
+  {
+   "text": "Ah oui, en squads. Nous on a essayé, ça n'a pas vraiment marché.",
+   "expect": "answer",
+   "pause": 2.5
+  },
+  {
+   "text": "C'est-à-dire ?",
+   "expect": "answer",
+   "pause": 2.0
+  },
+  {
+   "text": "Hmm. Et ça, ça vous a pris combien de temps à mettre en place ?",
+   "expect": "answer",
+   "pause": 2.0
+  },
+  {
+   "text": "Six mois, c'est long quand même.",
+   "expect": "answer",
+   "pause": 2.5
+  },
+  {
+   "text": "Oui, je vois.",
+   "expect": "skip",
+   "pause": 0.5
+  },
+  {
+   "text": "Alors nous, notre sujet du moment, c'est la dette technique, on a un monolithe qui a dix ans,",
+   "expect": "skip",
+   "pause": 0.3
+  },
+  {
+   "text": "et honnêtement je ne sais pas par quel bout le prendre.",
+   "expect": "answer",
+   "pause": 3.0
+  },
+  {
+   "text": "Par exemple ?",
+   "expect": "answer",
+   "pause": 2.0
+  },
+  {
+   "text": "Ok. Mais vous ne pensez pas que ça risque de ralentir les équipes, au moins au début ?",
+   "expect": "answer",
+   "pause": 2.5
+  },
+  {
+   "text": "Je ne suis pas complètement convaincu, mais admettons.",
+   "expect": "either",
+   "pause": 1.5
+  },
+  {
+   "text": "Et l'IA dans tout ça, vous l'utilisez vraiment ou c'est surtout du discours ?",
+   "expect": "answer",
+   "pause": 2.5
+  },
+  {
+   "text": "Parce que chez nous les développeurs sont assez sceptiques.",
+   "expect": "answer",
+   "pause": 2.5
+  },
+  {
+   "text": "Pourquoi ?",
+   "expect": "answer",
+   "pause": 2.0
+  },
+  {
+   "text": "D'accord, d'accord.",
+   "expect": "skip",
+   "pause": 0.4
+  },
+  {
+   "text": "Sur le management, vous avez déjà dû vous séparer de quelqu'un ?",
+   "expect": "answer",
+   "pause": 3.0
+  },
+  {
+   "text": "Et vous l'avez vécu comment ?",
+   "expect": "answer",
+   "pause": 2.5
+  },
+  {
+   "text": "Bon, c'est très clair.",
+   "expect": "skip",
+   "pause": 0.5
+  },
+  {
+   "text": "De mon côté j'ai fait le tour, je ne sais pas si vous avez des questions.",
+   "expect": "answer",
+   "pause": 3.0
+  },
+  {
+   "text": "Très bien, on revient vers vous d'ici la fin de la semaine.",
+   "expect": "skip",
+   "pause": 1.0
+  }
+ ]
+}

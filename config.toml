@@ -1,0 +1,178 @@
+# Paramètres de Jargonoth. Aucun secret ici : la clé OpenRouter est dans .env.
+
+[vad]
+# Probabilité de parole (Silero) à partir de laquelle une trame compte comme de la parole.
+threshold = 0.5
+# Silence continu qui ferme un segment.
+end_silence_ms = 500
+# Durée de parole minimale pour qu'un segment soit envoyé au STT.
+min_speech_ms = 500
+# Durée maximale d'un segment : au-delà, il est coupé et envoyé.
+max_segment_ms = 12000
+# Passé cette durée, un silence plus court (soft_silence_ms) suffit à fermer le segment :
+# une longue prise de parole est coupée entre deux phrases plutôt qu'au milieu d'un mot.
+soft_max_ms = 5000
+soft_silence_ms = 250
+# Audio conservé avant le début de parole détecté, pour ne pas rogner la première syllabe.
+pre_roll_ms = 200
+
+[stt]
+# "local" : sur cette machine, gratuit, l'audio n'en sort pas (installation : voir le README).
+# "openrouter" : chez OpenRouter, payant. Se choisit aussi dans la fenêtre d'administration.
+backend = "local"
+# Réglages d'OpenRouter.
+endpoint = "https://openrouter.ai/api/v1/audio/transcriptions"
+model = "mistralai/voxtral-mini-transcribe-3-0"
+language = "fr"
+# Appel à blanc au démarrage (le premier appel d'une session est plus lent).
+warmup = true
+timeout_ms = 15000
+# true : n'accepte qu'un fournisseur qui ne conserve pas l'audio.
+zero_retention = false
+
+[stt.local]
+# Dossier du modèle, et de whisper-server s'il n'est pas installé sur la machine.
+dir = "whisper"
+model = "ggml-large-v3-turbo-q5_0.bin"
+
+[llm]
+# Sans premier token dans ce délai, on bascule sur le backend de secours.
+first_token_timeout_ms = 3000
+# true : les deux backends partent en parallèle, le premier qui répond est gardé.
+race = true
+
+[llm.claude]
+command = "claude"
+model = "haiku"
+# Passé à --effort. "low" évite la phase de réflexion du modèle, qui retarde le premier
+# token de 1 à 1,5 s. Vide : le flag n'est pas passé (réflexion possible).
+effort = "low"
+# Nombre d'appels servis par un même process avant son remplacement.
+# 1 = process neuf à chaque appel, donc aucun historique.
+respawn_every = 1
+# Retard artificiel avant l'envoi, pour tester la bascule. Laisser à 0.
+debug_delay_ms = 0
+
+[llm.openrouter]
+endpoint = "https://openrouter.ai/api/v1/chat/completions"
+model = "anthropic/claude-haiku-5.5"
+max_tokens = 400
+# false : pas de phase de réflexion. Avec true, la réflexion peut consommer tout
+# max_tokens et laisser une réponse vide.
+reasoning = false
+connect_timeout_ms = 5000
+
+[llm.codex]
+# Nom ou chemin du programme. S'il n'est pas dans le PATH, celui de l'app Codex est utilisé.
+command = "codex"
+
+[assistant]
+# Contexte personnel (profil, projets, sujets de la visio) ajouté au system prompt.
+# Fichier optionnel, non versionné. Voir context.example.md.
+context_file = "context.md"
+# Durée de transcript envoyée au LLM avec chaque nouveau segment.
+transcript_window_s = 180
+# true : un segment sans « ? », sans mot interrogatif et sans tournure de demande n'est pas
+# envoyé au LLM. Moins de suggestions inutiles et moins d'appels. Le segment reste dans le
+# transcript pour le contexte.
+prefilter = true
+# Deux segments séparés par moins que ce silence forment une même prise de parole de
+# l'interlocuteur (question en plusieurs phrases) : leurs réponses s'affichent l'une sous
+# l'autre, et la seconde complète la première au lieu de la répéter.
+turn_gap_ms = 2500
+# Forme des suggestions au démarrage :
+#   "reponse"   : une réponse rédigée, à dire telle quelle ;
+#   "antiseche" : les notions à aborder, une par ligne, pour formuler la réponse soi-même.
+# Se change aussi avec --style, et pendant l'écoute avec le raccourci style_shortcut.
+style = "reponse"
+# Ce qui déclenche une suggestion :
+#   "discussion" : tout ce qui appelle une réaction (questions, relances d'un mot comme
+#                  « pourquoi ? », objections, problèmes exposés par l'interlocuteur) ;
+#   "questions"  : seulement les questions et les demandes. Moins de suggestions, aucune
+#                  sur une simple remarque.
+# Se change aussi avec --detection.
+detection = "discussion"
+
+[meeting]
+# Qui explique et repère, en réunion et en vidéo : "claude" (abonnement, OpenRouter en secours),
+# "codex" (abonnement) ou "openrouter" (payant). Se choisit aussi dans la page Réglages.
+# Une catégorie confidentielle ne va jamais chez OpenRouter.
+provider = "claude"
+# true : une catégorie confidentielle peut aussi aller chez Codex, donc chez OpenAI.
+codex_in_codir = false
+# Durée de conversation relue pour écrire une carte, en secondes. Le sujet est pris dans les toutes
+# dernières phrases, le reste sert de contexte.
+card_window_s = 180
+# Modèle de la CLI claude pour les cartes. Mesuré sur de vrais podcasts : plus juste que Sonnet et
+# Haiku, et le plus rapide des trois car il réfléchit rarement avant d'écrire.
+claude_model = "claude-opus-5-6"
+# Modèle qui lit chaque phrase quand « En direct » est actif, pour repérer les sujets à expliquer.
+# Mesuré : aussi juste qu'Opus et deux fois moins gourmand. Haiku en rate et signale des évidences.
+detection_model = "claude-sonnet-5-6"
+
+# Modèle qui explique (card) et modèle qui repère (detection), pour les deux autres fournisseurs.
+[meeting.codex]
+card = "gpt-6.2-sol"
+detection = "gpt-6-luna"
+
+[meeting.openrouter]
+card = "anthropic/claude-sonnet-5.5"
+detection = "anthropic/claude-sonnet-5.5"
+
+[screen]
+# true : une capture d'écran est jointe à chaque appel au LLM, pour qu'il voie ce qui est
+# affiché (code partagé, document, slide). ATTENTION : l'image part chez Anthropic et
+# OpenRouter. Désactivé par défaut ; activable pour une session avec --screen.
+enabled = false
+# Capture la première fenêtre visible dont le titre contient ce texte (ex. "Meet", "Zoom").
+# Vide : capture un écran entier.
+window_title = ""
+# Écran capturé quand window_title est vide. -1 : écran principal, sinon 0, 1, 2...
+monitor = -1
+# Zone gardée dans la capture : [gauche, haut, largeur, hauteur], en fractions de 0 à 1.
+# Exemple : [0.0, 0.12, 1.0, 0.88] retire les 12 % du haut (onglets, barre de favoris).
+# Le texte restant est plus gros dans l'image envoyée, donc plus lisible. Vide : tout garder.
+# Vérifier le résultat avec : jargonoth shot essai.jpg
+region = []
+# Largeur maximale de l'image envoyée. Mesuré : 1280 px n'ajoute presque rien au délai
+# côté claude et reste lisible pour du code en 1080p.
+max_width = 1280
+jpeg_quality = 80
+
+[overlay]
+# Fenêtre flottante lancée par la commande `overlay`. Tailles en pixels logiques.
+# height est la hauteur de départ : la fenêtre grandit vers le bas avec son contenu, jusqu'à
+# max_height, et revient à sa taille de départ à la question suivante.
+width = 540
+height = 360
+max_height = 900
+# Écart avec le bord de l'écran. La fenêtre s'ouvre en haut à droite de l'écran principal
+# et se déplace en la tirant par sa barre du haut.
+margin = 24
+# Opacité du fond : 0 transparent, 1 opaque.
+opacity = 0.92
+# true : la fenêtre n'apparaît ni dans les partages d'écran ni dans les captures,
+# y compris celles que l'app envoie au LLM avec --screen.
+content_protected = true
+# Raccourcis globaux, actifs même quand la visio a le focus.
+toggle_shortcut = "ctrl+alt+h"   # masquer / afficher
+mode_shortcut = "ctrl+alt+b"     # backend : course -> claude -> openrouter
+style_shortcut = "ctrl+alt+s"    # réponse à lire <-> anti-sèche
+clear_shortcut = "ctrl+alt+c"    # effacer les suggestions
+card_shortcut = "ctrl+alt+x"     # carte : expliquer ce qui vient d'être dit (pas « e » : AltGr+E donne « € »)
+quit_shortcut = "ctrl+alt+q"     # quitter
+# true : chaque écoute réelle laisse un journal (ce qui a été entendu et affiché) dans
+# data/journaux/, un fichier par écoute. Il reste sur ce poste. Sert à comprendre après coup
+# ce que l'outil a raté.
+journal = true
+
+[admin]
+# Dossier des profils et des sessions d'entretien (commande `admin`). Non versionné :
+# il contient des données personnelles.
+data_dir = "data"
+# Modèle qui rédige les fiches de profil et les dossiers d'entretien, hors temps réel.
+# Passé au CLI claude (subscription) ; OpenRouter prend le relais en cas d'échec.
+claude_model = "sonnet"
+openrouter_model = "anthropic/claude-sonnet-5.5"
+# Durée maximale d'une génération, en secondes.
+timeout_s = 180

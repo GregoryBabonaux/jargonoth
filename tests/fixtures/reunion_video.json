@@ -1,0 +1,53 @@
+{
+ "name": "Vidéo de vulgarisation",
+ "kind": "video",
+ "description": "Une personne seule explique un sujet, comme dans une vidéo en ligne. Personnes et entreprises inventées. expect : card (une carte est utile), none ou either. term : la carte doit contenir l'une de ces formes. keep : la ligne « À retenir » doit contenir chacun de ces éléments.",
+ "segments": [
+  {
+   "text": "Salut à tous et bienvenue sur la chaîne, pensez à vous abonner.",
+   "expect": "none"
+  },
+  {
+   "text": "Aujourd'hui on parle d'inflation sous-jacente, celle que les banques centrales regardent vraiment.",
+   "expect": "card",
+   "term": [
+    "sous-jacente"
+   ]
+  },
+  {
+   "text": "Avant de commencer, un mot sur le partenaire de cette vidéo.",
+   "expect": "none"
+  },
+  {
+   "text": "Quand la courbe des taux s'inverse, beaucoup d'analystes y voient l'annonce d'une récession.",
+   "expect": "card",
+   "term": [
+    "courbe des taux"
+   ]
+  },
+  {
+   "text": "Vous me l'avez beaucoup demandé en commentaire.",
+   "expect": "either"
+  },
+  {
+   "text": "La banque centrale parle alors de resserrement quantitatif, et là, tout le monde décroche.",
+   "expect": "card",
+   "term": [
+    "resserrement quantitatif",
+    "quantitatif"
+   ]
+  },
+  {
+   "text": "C'est le même principe que l'attention dans les transformers, chaque mot regarde tous les autres.",
+   "expect": "card",
+   "term": [
+    "attention",
+    "transformer"
+   ]
+  },
+  {
+   "text": "Voilà, c'est tout pour aujourd'hui, à la semaine prochaine.",
+   "expect": "none"
+  }
+ ]
+}
