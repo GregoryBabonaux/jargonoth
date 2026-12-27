@@ -12,7 +12,7 @@ Français | [English](README.en.md) | [Español](README.es.md) | [Deutsch](READM
 
 </div>
 
-Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. En entretien d'embauche, il vous souffle des réponses.
+Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. En entretien d'embauche, il vous souffle des réponses. Ensuite, demandez à Claude ou à Codex ce qui s'est dit.
 
 <div align="center"><img src="site/media/demo-fr.gif" alt="Il dévore le jargon, vous suivez enfin." width="825"></div>
 
@@ -32,13 +32,32 @@ Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinat
 
 **Il recrache ce que vous savez déjà.** Dites-lui ce que vous maîtrisez : il n'explique que le reste. « Je connais déjà » complète la liste en un clic.
 
+**Il comprend l'anglais.** Écoutez une réunion en anglais et lisez l'explication en français. L'inverse marche aussi.
+
 <br clear="right">
+
+## Interrogez sa mémoire
+
+Branchez Claude ou Codex sur vos écoutes, par MCP : une commande à copier, une seule fois. Ensuite, posez vos questions comme d'habitude.
+
+> **Qu'est-ce qu'on a décidé pour les clients débités deux fois ?**<br>
+> Mardi, à 4 min 12 : l'idempotence passe après la refonte du logo. Personne n'a parlé de les rembourser.
+>
+> **Dans quelle vidéo on parlait de synérèse ?**<br>
+> « L'omelette, niveau doctorat », à 12 min 35. Voici le lien vers le passage.
+
+*Exemples inventés*
+
+- **Fermé au départ.** Vous ouvrez vos réunions et vidéos, ou tout, entretiens compris.
+- **Ce qu'ils lisent part chez eux.** Les paroles des autres participants aussi. Les réunions confidentielles, jamais enregistrées, restent hors de portée.
 
 ## Après, il vous rend tout
 
-Chaque écoute reste dans l'historique : les explications à leur heure, la phrase qui les a déclenchées et tout ce qui a été entendu. Pour une vidéo YouTube, un clic la rouvre au bon passage. Branchez-le à Claude ou Codex par MCP, et demandez-leur un résumé ou une décision prise. C'est désactivé au départ : ce qu'ils lisent part chez eux.
+Chaque écoute reste dans l'historique : les explications à leur heure, la phrase qui les a déclenchées et tout ce qui a été entendu.
 
-<img src="site/media/historique.png" alt="La page Historique : une écoute relue, explication par explication." width="825">
+**Revoir ce passage.** Pour une vidéo YouTube, un clic la rouvre juste avant la phrase expliquée. Sous Windows, il reconnaît la vidéo dans Chrome et Brave. Sinon, collez son adresse.
+
+<img src="site/media/historique.png" alt="La page Historique : une vidéo relue, avec un lien vers chaque passage." width="825">
 
 ## Où vont vos mots
 

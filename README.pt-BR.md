@@ -12,7 +12,7 @@
 
 </div>
 
-Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Em entrevistas de emprego, ele sugere respostas.
+Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Em entrevistas de emprego, ele sugere respostas. Depois, pergunte ao Claude ou ao Codex o que foi dito.
 
 > [!NOTE]
 > Por enquanto, o Jargonoth só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas. Ajuda para ensinar o seu idioma é bem-vinda.
@@ -35,13 +35,32 @@ Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computa
 
 **Ele cospe o que você já sabe.** Diga o que você domina e ele só explica o resto. Um botão “Já conheço” completa a lista com um clique.
 
+**Ele entende francês e inglês.** Escute uma reunião em um idioma e leia as explicações no outro.
+
 <br clear="right">
+
+## Interrogue a memória dele
+
+Conecte o Claude ou o Codex às suas sessões por MCP: um comando para copiar, uma única vez. Depois, pergunte como de costume.
+
+> **O que decidimos sobre os clientes cobrados duas vezes?**<br>
+> Na terça, aos 4min12: a idempotência fica para depois do novo logo. Ninguém falou em devolver o dinheiro.
+>
+> **Em qual vídeo falavam de sinérese?**<br>
+> “Omelete, nível doutorado”, aos 12min35. Aqui está o link para o trecho.
+
+*Exemplos inventados*
+
+- **Fechado no início.** Você libera suas reuniões e vídeos, ou tudo, inclusive entrevistas.
+- **O que eles leem é enviado a eles.** Inclusive o que os outros participantes disseram. Reuniões confidenciais nunca são gravadas, então ficam fora de alcance.
 
 ## Depois, ele devolve tudo
 
-Cada sessão fica no histórico: cada explicação no seu horário, a frase que a provocou e tudo o que foi ouvido. Se era um vídeo do YouTube, um clique o reabre no momento certo. Conecte-o ao Claude ou ao Codex por MCP e peça um resumo ou uma decisão tomada. Vem desativado: o que eles leem é enviado a eles.
+Cada sessão fica no histórico: cada explicação no seu horário, a frase que a provocou e tudo o que foi ouvido.
 
-<img src="site/media/historique.png" alt="A página de histórico, em francês: uma sessão relida, explicação por explicação." width="825">
+**Rever o trecho.** Se era um vídeo do YouTube, um clique o reabre logo antes da frase explicada. No Windows, ele reconhece o vídeo no Chrome e no Brave. Senão, cole o link.
+
+<img src="site/media/historique.png" alt="A página de histórico, em francês: um vídeo relido, com um link para cada trecho." width="825">
 
 ## Para onde vão suas palavras
 

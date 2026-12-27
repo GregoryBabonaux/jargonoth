@@ -58,6 +58,15 @@ h2 { font-size: clamp(40px, 5.2vw, 64px); line-height: 0.98; }
 dl { margin: 26px 0 0; }
 dt { font-weight: 700; font-size: 20px; }
 dd { margin: 2px 0 20px; color: var(--slate); max-width: 52ch; }
+/* La seule partie sombre : on parle à l'intérieur du monstre. */
+.memory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding: 60px 56px 44px; border-radius: 24px; background: var(--night); color: #f1f5f4; }
+.memory .sub, .memory dd { color: #bccac7; }
+.memory dt { color: #86e0b5; }
+.talk { display: grid; gap: 12px; }
+.talk p { margin: 0; padding: 14px 20px; max-width: 88%; border-radius: 18px; font-size: 19px; line-height: 1.42; }
+.talk .q { justify-self: end; background: var(--subtitle); color: var(--night); font-weight: 700; border-bottom-right-radius: 4px; }
+.talk .a { justify-self: start; margin-bottom: 14px; background: #24413d; border-bottom-left-radius: 4px; }
+.talk small { justify-self: end; color: #bccac7; font-size: 15px; }
 table { width: 100%; margin-top: 30px; border-collapse: collapse; }
 th, td { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; border-top: 1.5px solid var(--rule); }
 th { width: 27%; font-size: 20px; }
@@ -76,7 +85,8 @@ footer p { margin: 6px 0 0; }
 footer { margin-top: 96px; padding: 26px 0 40px; border-top: 1.5px solid var(--rule); color: var(--slate); font-size: 16px; }
 
 @media (max-width: 860px) {
-  .hero, .pair, .pair.flip, ol.steps, ul.uses { grid-template-columns: minmax(0, 1fr); }
+  .memory { padding: 40px 24px 28px; gap: 32px; }
+  .hero, .memory, .pair, .pair.flip, ol.steps, ul.uses { grid-template-columns: minmax(0, 1fr); }
   .pair.flip > img { order: 0; }
   section { padding-top: 64px; }
   .hint { margin-left: 0; }

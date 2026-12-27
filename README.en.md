@@ -12,7 +12,7 @@
 
 </div>
 
-Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers.
+Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers. Afterwards, ask Claude or Codex what was said.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="It devours the jargon. You finally keep up." width="825"></div>
 
@@ -32,13 +32,32 @@ Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound a
 
 **It spits out what you already know.** Tell it what you're good at and it only explains the rest. An “I already know this” button adds to the list in one click.
 
+**It speaks English and French.** Listen to a meeting in one and read the explanations in the other.
+
 <br clear="right">
+
+## Question its memory
+
+Connect Claude or Codex to your sessions through MCP: one command to copy, once. Then ask your questions as you normally would.
+
+> **What did we decide about the customers who were charged twice?**<br>
+> Tuesday, at 4 min 12: idempotence comes after the logo redesign. Nobody mentioned refunding them.
+>
+> **Which video was talking about syneresis?**<br>
+> “Omelettes, PhD level”, at 12 min 35. Here is the link to that moment.
+
+*Made-up examples*
+
+- **Closed at first.** You open your meetings and videos, or everything, interviews included.
+- **Whatever they read is sent to them.** Including what other participants said. Confidential meetings are never recorded, so they stay out of reach.
 
 ## Afterwards, it gives everything back
 
-Every session stays in the history: each explanation at its time, the sentence that triggered it, and everything that was heard. For a YouTube video, one click reopens it at the right moment. Connect it to Claude or Codex through MCP, and ask them for a summary or a decision that was made. It's off by default: whatever they read is sent to them.
+Every session stays in the history: each explanation at its time, the sentence that triggered it, and everything that was heard.
 
-<img src="site/media/historique.png" alt="The history page, in French: a session reread, explanation by explanation." width="825">
+**Watch this part again.** For a YouTube video, one click reopens it just before the sentence that was explained. On Windows, it recognises the video in Chrome and Brave. Otherwise, paste its link.
+
+<img src="site/media/historique.png" alt="The history page, in French: a video reread, with a link to each moment." width="825">
 
 ## Where your words go
 

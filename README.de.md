@@ -12,7 +12,7 @@
 
 </div>
 
-Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor.
+Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor. Danach kannst du Claude oder Codex fragen, was gesagt wurde.
 
 > [!NOTE]
 > Bisher versteht und erklärt Jargonoth nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen. Hilfe beim Beibringen deiner Sprache ist willkommen.
@@ -35,13 +35,32 @@ Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit
 
 **Was du schon weißt, spuckt es aus.** Sag ihm, womit du dich auskennst, dann erklärt es nur den Rest. Ein Knopf „Kenne ich schon“ ergänzt die Liste mit einem Klick.
 
+**Es versteht Französisch und Englisch.** Hör ein Meeting in der einen Sprache und lies die Erklärungen in der anderen.
+
 <br clear="right">
+
+## Frag sein Gedächtnis
+
+Verbinde Claude oder Codex per MCP mit deinen Sitzungen: ein Befehl zum Kopieren, ein einziges Mal. Danach fragst du wie gewohnt.
+
+> **Was haben wir wegen der doppelt belasteten Kunden beschlossen?**<br>
+> Dienstag, bei 4:12 Minuten: Idempotenz kommt nach dem neuen Logo. Von einer Rückerstattung war keine Rede.
+>
+> **In welchem Video ging es um Synärese?**<br>
+> „Omelett auf Doktorniveau“, bei 12:35 Minuten. Hier ist der Link zu der Stelle.
+
+*Erfundene Beispiele*
+
+- **Anfangs geschlossen.** Du gibst deine Meetings und Videos frei, oder alles, auch Vorstellungsgespräche.
+- **Was sie lesen, wird an sie gesendet.** Auch das, was andere gesagt haben. Vertrauliche Meetings werden nie aufgezeichnet und bleiben deshalb außer Reichweite.
 
 ## Danach gibt es alles zurück
 
-Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösende Satz und alles, was zu hören war. Ein YouTube-Video öffnest du mit einem Klick wieder an der richtigen Stelle. Verbinde es per MCP mit Claude oder Codex und frag nach einer Zusammenfassung oder einer getroffenen Entscheidung. Anfangs ist das ausgeschaltet: Was sie lesen, wird an sie gesendet.
+Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösende Satz und alles, was zu hören war.
 
-<img src="site/media/historique.png" alt="Die Verlaufsseite, auf Französisch: eine Sitzung, Erklärung für Erklärung nachgelesen." width="825">
+**Die Stelle noch einmal ansehen.** Ein YouTube-Video öffnet sich mit einem Klick kurz vor dem erklärten Satz. Unter Windows erkennt es das Video in Chrome und Brave. Sonst fügst du den Link ein.
+
+<img src="site/media/historique.png" alt="Die Verlaufsseite, auf Französisch: ein Video, mit einem Link zu jeder Stelle." width="825">
 
 ## Wohin deine Worte gehen
 
