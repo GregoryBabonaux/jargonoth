@@ -8,7 +8,7 @@ use base64::Engine;
 use serde::Serialize;
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
-use crate::config::{self, Config, SttBackend, Written};
+use crate::config::{self, Config, Shared, SttBackend, Written};
 use crate::extract;
 use crate::generate::Generator;
 use crate::history;
@@ -135,6 +135,28 @@ fn set_languages(
 }
 
 /// La petite fenêtre est-elle absente des captures et des partages d'écran ?
+#[derive(Serialize)]
+struct McpAccess {
+    access: Shared,
+    /// Programme que le client MCP doit lancer.
+    program: String,
+}
+
+#[tauri::command]
+fn mcp_access(state: tauri::State<AdminState>) -> CommandResult<McpAccess> {
+    text((|| {
+        Ok(McpAccess {
+            access: Config::load(&state.config_path)?.mcp.access,
+            program: std::env::current_exe()?.display().to_string(),
+        })
+    })())
+}
+
+#[tauri::command]
+fn set_mcp_access(state: tauri::State<AdminState>, access: Shared) -> CommandResult<()> {
+    text(config::save_mcp(&state.config_path, access))
+}
+
 #[tauri::command]
 fn overlay_hidden(state: tauri::State<AdminState>) -> CommandResult<bool> {
     Ok(text(Config::load(&state.config_path))?
@@ -410,6 +432,8 @@ pub fn run(config_path: PathBuf) -> Result<()> {
             set_transcription,
             languages,
             set_languages,
+            mcp_access,
+            set_mcp_access,
             overlay_hidden,
             set_overlay_hidden,
             create_profile,
@@ -494,6 +518,7 @@ mod tests {
             names(include_str!("../ui/reglages.js")),
             names(include_str!("../ui/categories.js")),
             names(include_str!("../ui/historique.js")),
+            names(include_str!("../ui/mcp.js")),
         ];
         let mut seen = std::collections::HashSet::new();
         for name in scripts.iter().flatten() {

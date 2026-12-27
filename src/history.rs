@@ -14,6 +14,8 @@ use crate::ui::UiEvent;
 /// Phrases rappelées avec une explication : celles qui la précèdent.
 const SAID_BEFORE: usize = 3;
 const MAX_TITLE: usize = 120;
+/// Début de la ligne de journal qui donne l'intitulé d'un entretien.
+pub const INTERVIEW: &str = "Entretien : ";
 
 #[derive(Debug, Serialize)]
 pub struct Listening {
@@ -23,6 +25,8 @@ pub struct Listening {
     pub name: String,
     /// Titre donné par la personne, vide sinon.
     pub title: String,
+    /// Entretien d'embauche : lu par une IA extérieure seulement si la personne l'a choisi.
+    pub interview: bool,
     pub duration_ms: u64,
     pub moments: Vec<Moment>,
     pub heard: Vec<Heard>,
@@ -82,6 +86,21 @@ fn existing(data_dir: &Path, id: &str) -> Result<PathBuf> {
 
 /// Écoutes où quelque chose a été entendu, la plus récente d'abord, sans leur texte entendu.
 pub fn list(data_dir: &Path) -> Result<Vec<Listening>> {
+    let mut all = load(data_dir)?;
+    for listening in &mut all {
+        listening.heard.clear();
+    }
+    Ok(all)
+}
+
+/// Comme [`list`], avec le texte entendu. Sans les entretiens, sauf si `interviews`.
+pub fn load_all(data_dir: &Path, interviews: bool) -> Result<Vec<Listening>> {
+    let mut all = load(data_dir)?;
+    all.retain(|l| interviews || !l.interview);
+    Ok(all)
+}
+
+fn load(data_dir: &Path) -> Result<Vec<Listening>> {
     let dir = folder(data_dir);
     let files = match std::fs::read_dir(&dir) {
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
@@ -95,9 +114,6 @@ pub fn list(data_dir: &Path) -> Result<Vec<Listening>> {
         })
         .filter(|l| !l.heard.is_empty())
         .collect();
-    for listening in &mut all {
-        listening.heard.clear();
-    }
     all.sort_by(|a, b| b.id.cmp(&a.id));
     Ok(all)
 }
@@ -133,15 +149,19 @@ pub fn delete(data_dir: &Path, id: &str) -> Result<()> {
     std::fs::remove_file(&path).with_context(|| format!("suppression de {}", path.display()))
 }
 
-fn parse(id: &str, journal: &str) -> Listening {
+pub(crate) fn parse(id: &str, journal: &str) -> Listening {
     let mut out = Listening {
         id: id.to_string(),
         name: "Entretien".to_string(),
         title: String::new(),
+        interview: false,
         duration_ms: 0,
         moments: Vec::new(),
         heard: Vec::new(),
     };
+    // Dans le doute, c'est un entretien : seule une réunion ou une vidéo se nomme « Écoute : ». Les
+    // versions 0.1.0 à 0.1.2 nommaient aussi un entretien ainsi, mais il laisse d'autres traces.
+    let mut named = false;
     for line in journal.lines() {
         // Une carte y est aussi écrite mot à mot : seule sa version entière compte. Une ligne
         // coupée par un arrêt brutal est ignorée.
@@ -158,8 +178,15 @@ fn parse(id: &str, journal: &str) -> Listening {
             "status" => {
                 if let Some(name) = text("text").strip_prefix("Écoute : ") {
                     out.name = name.to_string();
+                    named = true;
+                } else if let Some(name) = text("text").strip_prefix(INTERVIEW) {
+                    out.name = name.to_string();
+                    out.interview = true;
+                } else if text("text").starts_with("Contexte : ") {
+                    out.interview = true;
                 }
             }
+            "style" => out.interview = true,
             "title" => out.title = text("text").to_string(),
             "segment" => out.heard.push(Heard {
                 t_ms: number("t_ms"),
@@ -184,6 +211,7 @@ fn parse(id: &str, journal: &str) -> Listening {
                 }
             }
             "suggestion_start" => {
+                out.interview = true;
                 out.moment((true, number("index")), number("t_ms"));
             }
             "suggestion_text" => out
@@ -200,6 +228,7 @@ fn parse(id: &str, journal: &str) -> Listening {
             _ => {}
         }
     }
+    out.interview |= !named;
     out.moments.retain(|m| {
         !m.reply.trim().is_empty() || m.fields.as_array().is_some_and(|f| !f.is_empty())
     });
@@ -285,6 +314,28 @@ mod tests {
         assert_eq!(l.moments.len(), 1);
         assert_eq!(l.moments[0].title, "Pourquoi vous ?");
         assert_eq!(l.moments[0].reply, "Parce que je sais faire.");
+    }
+
+    #[test]
+    fn an_interview_is_never_taken_for_a_meeting() {
+        let interview = |lines: &[&str]| {
+            let line = |l: &&str| format!("{{{l},\"t_ms\":1}}\n");
+            parse("x", &lines.iter().map(line).collect::<String>()).interview
+        };
+        let named = r#""kind":"status","text":"Écoute : Lead dev""#;
+        let heard = r#""kind":"segment","text":"Bonjour""#;
+        assert!(!interview(&[named, heard]));
+        assert!(interview(&[heard]), "sans nom, dans le doute");
+        // Un entretien d'avant la 0.1.3 où rien n'a été soufflé, quel que soit l'ordre des lignes.
+        for trace in [
+            r#""kind":"status","text":"Contexte : session « Lead dev »""#,
+            r#""kind":"style","style":"reponse""#,
+            r#""kind":"status","text":"Entretien : Lead dev""#,
+            r#""kind":"suggestion_start","index":1"#,
+        ] {
+            assert!(interview(&[named, trace, heard]), "{trace}");
+            assert!(interview(&[trace, named, heard]), "{trace}");
+        }
     }
 
     #[test]

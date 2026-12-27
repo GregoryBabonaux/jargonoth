@@ -36,7 +36,7 @@ Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound a
 
 ## Afterwards, it gives everything back
 
-Every session stays in the history: each explanation at its time, the sentence that triggered it, and everything that was heard.
+Every session stays in the history: each explanation at its time, the sentence that triggered it, and everything that was heard. Connect it to Claude or Codex through MCP, and ask them for a summary or a decision that was made. It's off by default: whatever they read is sent to them.
 
 <img src="site/media/historique.png" alt="The history page, in French: a session reread, explanation by explanation." width="825">
 

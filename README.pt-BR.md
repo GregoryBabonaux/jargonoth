@@ -39,7 +39,7 @@ Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computa
 
 ## Depois, ele devolve tudo
 
-Cada sessão fica no histórico: cada explicação no seu horário, a frase que a provocou e tudo o que foi ouvido.
+Cada sessão fica no histórico: cada explicação no seu horário, a frase que a provocou e tudo o que foi ouvido. Conecte-o ao Claude ou ao Codex por MCP e peça um resumo ou uma decisão tomada. Vem desativado: o que eles leem é enviado a eles.
 
 <img src="site/media/historique.png" alt="A página de histórico, em francês: uma sessão relida, explicação por explicação." width="825">
 

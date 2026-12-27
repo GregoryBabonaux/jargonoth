@@ -12,6 +12,7 @@ mod home;
 mod listen;
 mod live;
 mod llm;
+mod mcp;
 mod meeting;
 mod meeting_eval;
 mod models;
@@ -134,6 +135,9 @@ enum Cmd {
     Terminal,
     /// Ouvre la fenêtre principale, comme un lancement sans option.
     Admin,
+    /// Serveur MCP (stdio) : laisse Claude, Codex ou un autre client lire les écoutes passées.
+    /// À lancer par ce client ; l'accès s'active dans l'app, rubrique MCP.
+    Mcp,
     /// Lancé par l'app elle-même : tient whisper-server en marche tant qu'elle vit.
     #[command(name = stt::local::GUARD, hide = true)]
     Guard {
@@ -276,6 +280,10 @@ fn main() -> Result<()> {
     {
         return stt::local::guard(program, model, *port, secret);
     }
+    if matches!(args.command, Some(Cmd::Mcp)) {
+        home::go_to_app_dir();
+        return mcp::serve(&args.config);
+    }
     let mut cfg = Config::load(&args.config)?;
     cfg.screen.enabled |= args.screen;
     if let Some(style) = args.style {
@@ -309,7 +317,7 @@ fn main() -> Result<()> {
     {
         // Pour la page Historique seulement : rien ne change à l'écran.
         ui::log(&ui::UiEvent::Status {
-            text: format!("Écoute : {}", session.title),
+            text: format!("{}{}", history::INTERVIEW, session.title),
         });
     }
     if confidential && cfg.stt.backend == config::SttBackend::OpenRouter {
@@ -392,6 +400,7 @@ fn run_command(
 ) -> Result<()> {
     match args.command {
         // La fenêtre doit vivre sur le thread principal, hors du runtime.
+        Some(Cmd::Mcp) => unreachable!("traité au début de main"),
         Some(Cmd::Guard { .. }) => unreachable!("traité au début de main"),
         Some(Cmd::Terminal) => unreachable!("remplacé au début de main"),
         Some(Cmd::Overlay) => overlay::run(cfg, options, mode, runtime),

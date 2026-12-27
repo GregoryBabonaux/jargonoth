@@ -36,7 +36,7 @@ Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinat
 
 ## Après, il vous rend tout
 
-Chaque écoute reste dans l'historique : les explications à leur heure, la phrase qui les a déclenchées et tout ce qui a été entendu.
+Chaque écoute reste dans l'historique : les explications à leur heure, la phrase qui les a déclenchées et tout ce qui a été entendu. Branchez-le à Claude ou Codex par MCP, et demandez-leur un résumé ou une décision prise. C'est désactivé au départ : ce qu'ils lisent part chez eux.
 
 <img src="site/media/historique.png" alt="La page Historique : une écoute relue, explication par explication." width="825">
 

@@ -22,6 +22,7 @@
 <script src="reglages.js"></script>
 <script src="categories.js"></script>
 <script src="historique.js"></script>
+<script src="mcp.js"></script>
 <script>
 const invoke = (command, args) => window.__TAURI__.core.invoke(command, args);
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -33,12 +34,13 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
-const VIEWS = { demarrer: "Démarrer", historique: "Historique", entretiens: "Entretiens", reglages: "Réglages" };
+const VIEWS = { demarrer: "Démarrer", historique: "Historique", entretiens: "Entretiens", mcp: "MCP", reglages: "Réglages" };
 /** Dessins du menu, tracés sur une grille de 24. */
 const ICONS = {
   demarrer: "M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4",
   historique: "M12 7v5l3.5 2M12 21a9 9 0 1 0-9-9v2M.8 11.5 3 14l2.4-2.3",
   entretiens: "M4 5h16v11h-9l-5 4v-4H4z",
+  mcp: "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4",
   reglages: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
 };
 /** Pages ouvertes depuis une autre, qui reste marquée dans le menu. */
@@ -101,6 +103,7 @@ async function show(view, slug = null) {
     else if (view === "historique") await (slug ? showListening(slug) : showHistory());
     else if (view === "parcours") await showProfile(slug);
     else if (view === "entretiens") await (slug ? showSession(slug) : showSessions());
+    else if (view === "mcp") await showMcp();
     else await showSettings();
   } catch (error) { say(String(error)); }
 }

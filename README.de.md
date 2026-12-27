@@ -39,7 +39,7 @@ Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit
 
 ## Danach gibt es alles zurück
 
-Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösende Satz und alles, was zu hören war.
+Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösende Satz und alles, was zu hören war. Verbinde es per MCP mit Claude oder Codex und frag nach einer Zusammenfassung oder einer getroffenen Entscheidung. Anfangs ist das ausgeschaltet: Was sie lesen, wird an sie gesendet.
 
 <img src="site/media/historique.png" alt="Die Verlaufsseite, auf Französisch: eine Sitzung, Erklärung für Erklärung nachgelesen." width="825">
 

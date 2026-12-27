@@ -15,6 +15,35 @@ pub struct Config {
     pub screen: ScreenConfig,
     pub overlay: OverlayConfig,
     pub admin: AdminConfig,
+    pub mcp: McpConfig,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct McpConfig {
+    /// Ce que les IA branchées en MCP peuvent lire.
+    pub access: Shared,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Shared {
+    #[default]
+    Nothing,
+    /// Réunions et vidéos de l'historique.
+    Listenings,
+    /// Les entretiens aussi : écoutes, parcours, documents, annonces, dossiers.
+    Everything,
+}
+
+impl Shared {
+    fn id(self) -> &'static str {
+        match self {
+            Self::Nothing => "nothing",
+            Self::Listenings => "listenings",
+            Self::Everything => "everything",
+        }
+    }
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -533,6 +562,10 @@ pub fn save_languages(
             (&["meeting", "language"], written.id().into()),
         ],
     )
+}
+
+pub fn save_mcp(path: &Path, access: Shared) -> Result<()> {
+    save_values(path, &[(&["mcp", "access"], access.id().into())])
 }
 
 pub fn save_content_protected(path: &Path, hidden: bool) -> Result<()> {

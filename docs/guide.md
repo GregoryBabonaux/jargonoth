@@ -141,9 +141,26 @@ L'interrupteur « Expliquer automatiquement ce que je ne connais sans doute pas 
 
 Le raccourci marche aussi en entretien. Seul le son du PC est entendu, pas votre micro.
 
+## MCP : faire relire vos écoutes à Claude, Codex ou Relais
+
+La rubrique **MCP** de l'app ouvre l'accès et donne, pour chaque application, le texte exact à recopier. Vous y choisissez ce que l'IA peut lire (`[mcp] access` dans `config.toml`) : rien (`nothing`, par défaut), les réunions et vidéos (`listenings`), ou tout, entretiens compris (`everything`). L'effet est immédiat.
+
+| Application | Branchement |
+|---|---|
+| Claude Code | `claude mcp add --scope user jargonoth -- "<chemin>\jargonoth.exe" mcp` |
+| Application Claude (bureau) | `mcpServers` dans `claude_desktop_config.json` |
+| Codex (app, terminal, éditeur) | `[mcp_servers.jargonoth]` dans `~/.codex/config.toml` |
+| Relais | Réglages, Serveurs MCP ; rien à faire si Claude Code est déjà branché |
+
+Le site claude.ai et le téléphone n'acceptent pas de serveur local.
+
+Cinq outils, tous en lecture seule. Pour les écoutes : `list_listenings` (dates, titres, termes expliqués), `search_listenings` (passages qui contiennent tous les mots donnés) et `read_listening` (une écoute, page par page). Pour les entretiens, si vous les partagez : `list_interviews` et `read_interview_document` (fiche, documents, annonces, dossiers). Une écoute confidentielle n'est jamais enregistrée, donc jamais lisible.
+
+Le serveur est le programme lui-même, lancé par l'application branchée avec `jargonoth mcp` : la fenêtre de Jargonoth peut rester fermée. Il ne contacte aucun service. Mais ce qu'il donne part chez l'IA qui le demande, paroles des autres participants comprises. Une phrase entendue peut aussi ressembler à un ordre : le serveur prévient l'IA de ne pas la suivre, sans pouvoir le garantir.
+
 ## Préparer un profil et une session d'entretien
 
-La fenêtre principale tient en quatre pages : Démarrer, Historique, Entretiens et Réglages. Un entretien se prépare entièrement dans Entretiens :
+La fenêtre principale tient en cinq pages : Démarrer, Historique, Entretiens, MCP et Réglages. Un entretien se prépare entièrement dans Entretiens :
 
 - **Votre parcours.** Déposez un CV (PDF ou Word), des adresses d'articles que vous avez écrits, des notes. L'app en tire une fiche, que vous relisez et corrigez : c'est la seule chose qu'elle saura de vous. Sa dernière section liste ce que vos documents ne disent pas (prétentions, préavis, raison de partir) : complétez ces lignes, sinon l'app vous donnera une phrase à trous sur ces sujets.
 - **Entretiens**, un par poste. Collez la fiche de poste. L'app prépare un dossier : ce que le poste demande, vos atouts critère par critère, les écarts, les questions probables. Le bouton « Lancer l'écoute » ouvre l'overlay avec ce contexte.
@@ -228,6 +245,7 @@ Le premier affiche la suggestion que l'app proposerait pour une phrase. Le secon
 - **Audio** : il reste sur la machine avec la transcription `local`. Avec `openrouter`, chaque segment de parole y est envoyé.
 - **Texte** : la transcription des 3 dernières minutes et votre `context.md` partent, en entretien et à chaque question possible, chez Anthropic (via `claude`) et, si une clé est enregistrée, chez OpenRouter en même temps. En réunion et en vidéo, ils partent chez l'IA choisie dans Réglages (OpenAI avec Codex).
 - **Vos documents** : le CV, les articles et la fiche de poste partent chez Anthropic (ou OpenRouter en secours) quand vous faites rédiger une fiche ou un dossier. Ensuite, la fiche et le dossier accompagnent chaque question.
+- **Historique** : rien par défaut. Si vous ouvrez l'accès MCP, ce qui est lu part chez l'IA de l'application branchée. Vos entretiens et votre CV en font partie seulement si vous choisissez « Tout, entretiens compris ».
 - **Écran** : rien par défaut. Avec `--screen`, une capture part à chaque appel. Limitez-la à une fenêtre (`window_title`) et à une zone (`region`) dans `[screen]`, et vérifiez le résultat avec `shot`.
 - **Overlay** : sous Windows, il est exclu des captures et des partages d'écran, sauf si vous choisissez « Tout le monde » dans Réglages (`content_protected`). Sous macOS, ce n'est pas garanti : partagez une fenêtre plutôt que l'écran.
 
@@ -245,6 +263,7 @@ Le premier affiche la suggestion que l'app proposerait pour une phrase. Le secon
 | `[screen]` | capture d'écran : fenêtre, zone, taille |
 | `[overlay]` | fenêtre flottante et raccourcis |
 | `[admin]` | dossier des profils et sessions, modèle qui rédige les fiches |
+| `[mcp]` | accès des autres IA à l'historique |
 
 ## Tests
 

@@ -101,6 +101,11 @@ pub fn enter_app_dir() {
     if Path::new("config.toml").is_file() {
         return;
     }
+    go_to_app_dir();
+}
+
+/// Dossier de l'app, où que le programme ait été lancé.
+pub fn go_to_app_dir() {
     if let (Ok(exe), Some(local)) = (std::env::current_exe(), local_data()) {
         let dir = app_dir(&exe, &local);
         // En cas d'échec, la fenêtre s'ouvre avec les valeurs par défaut.
