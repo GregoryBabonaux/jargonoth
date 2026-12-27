@@ -4,20 +4,26 @@
 
 # Jargonoth
 
-**It devours the jargon. You follow the meeting.**
+**It devours the jargon. You finally keep up.**
 
 [Français](README.md) | English | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
 </div>
 
-Jargonoth listens to your computer's sound during a call or a video, and explains the words that lose you, live.
+Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers.
 
 > [!NOTE]
 > For now, Jargonoth only listens to and explains French. Help teaching it your language is welcome.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="“The SteerCo deprioritized idempotency, so we charged every customer twice, but the EBITDA looks fantastic.”" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="It devours the jargon. You finally keep up." width="825"></div>
 
-## During the call, lurking in a corner
+## Its three hunting grounds
+
+- **Your meetings.** Technical review, board meeting, client call: it explains the term and offers a question to ask.
+- **Your videos and podcasts.** YouTube, online courses, talks: anything the computer plays. The explanation ends with a concrete example.
+- **Your job interviews.** Give it your CV and the job ad. When the question lands, it shows an answer to say, or just a crib sheet.
+
+## Lurking in a corner of the screen
 
 <img src="site/media/overlay.png" alt="Jargonoth's small window, in French: two explanations, with a question to ask and a decision made." width="400" align="right">
 
@@ -40,7 +46,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 | | |
 |---|---|
 | **The sound** | It stays on your computer, where it is transcribed. You can pick online transcription instead, lighter on the machine. |
-| **The text** | It goes to the AI you choose: Claude, Codex or OpenRouter. In automatic mode, that is almost the whole conversation. |
+| **The text** | It goes to the AI you choose: Claude, Codex or OpenRouter. In automatic mode, that is almost the whole conversation. In interviews, it is always Claude, with OpenRouter as a backup, and your profile goes along. |
 | **Confidential meetings** | Nothing is saved and nothing goes through OpenRouter. The text still goes to Claude, or to Codex if you allow it. |
 | **The other people** | They don't know it is listening. Tell them: in some countries, you have to. |
 
@@ -57,7 +63,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 - Without an NVIDIA card, transcription on the computer is slow.
 - It hears the computer, not your microphone: your own sentences escape it.
 - It can be wrong, like any AI. Check before you decide.
-- It can also suggest answers in job interviews. Some recruiters forbid it: that's your call.
+- In interviews, some recruiters forbid this kind of help: that's your call.
 
 ## Run from source
 

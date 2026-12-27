@@ -4,17 +4,23 @@
 
 # Jargonoth
 
-**Il dévore le jargon, vous comprenez la réunion.**
+**Il dévore le jargon, vous suivez enfin.**
 
 Français | [English](README.en.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
 </div>
 
-Jargonoth écoute le son de votre ordinateur pendant une visio ou une vidéo, et explique en direct les mots qui vous échappent.
+Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. En entretien d'embauche, il vous souffle des réponses.
 
-<div align="center"><img src="site/media/demo-fr.gif" alt="« Le COPIL a dépriorisé l'idempotence, donc on a débité les clients deux fois, mais l'EBITDA est excellent. »" width="825"></div>
+<div align="center"><img src="site/media/demo-fr.gif" alt="Il dévore le jargon, vous suivez enfin." width="825"></div>
 
-## Pendant la visio, tapi dans un coin
+## Ses trois terrains de chasse
+
+- **Vos réunions.** Point technique, codir, appel client : il explique le terme et vous propose une question à poser.
+- **Vos vidéos et podcasts.** YouTube, cours en ligne, conférence : tout ce que l'ordinateur joue. L'explication finit par un exemple concret.
+- **Vos entretiens d'embauche.** Donnez-lui votre CV et l'annonce. Quand la question tombe, il affiche une réponse à dire ou une simple anti-sèche.
+
+## Tapi dans un coin de l'écran
 
 <img src="site/media/overlay.png" alt="La petite fenêtre de Jargonoth : deux explications, avec une question à poser et une décision prise." width="400" align="right">
 
@@ -37,7 +43,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 | | |
 |---|---|
 | **Le son** | Il reste sur votre ordinateur, où il est transcrit. Vous pouvez choisir une transcription en ligne, plus légère pour la machine. |
-| **Le texte** | Il part chez l'IA que vous choisissez : Claude, Codex ou OpenRouter. En mode automatique, c'est presque toute la conversation. |
+| **Le texte** | Il part chez l'IA que vous choisissez : Claude, Codex ou OpenRouter. En mode automatique, c'est presque toute la conversation. En entretien, c'est toujours Claude, avec OpenRouter en secours, et votre fiche part avec. |
 | **Les réunions confidentielles** | Rien n'est enregistré et rien ne passe par OpenRouter. Le texte part quand même chez Claude, ou chez Codex si vous l'autorisez. |
 | **Les autres participants** | Ils ne savent pas qu'il écoute. Prévenez-les : selon le pays, c'est une obligation. |
 
@@ -54,7 +60,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 - Sans carte NVIDIA, la transcription sur l'ordinateur est lente.
 - Il entend l'ordinateur, pas votre micro : vos propres phrases lui échappent.
 - Il peut se tromper, comme toute IA. Vérifiez avant de décider.
-- Il sait aussi souffler des réponses en entretien d'embauche. Certains recruteurs l'interdisent : à vous d'en juger.
+- En entretien, certains recruteurs interdisent ce genre d'aide : à vous d'en juger.
 
 ## Lancer depuis les sources
 

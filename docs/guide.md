@@ -1,6 +1,14 @@
 # Guide de Jargonoth
 
-Écoute le son de votre ordinateur et affiche, dans une petite fenêtre, l'explication des mots qui vous échappent en réunion ou en vidéo. En entretien, il propose des réponses. Présentation rapide : [README](../README.md).
+Jargonoth écoute le son de votre ordinateur et affiche une petite fenêtre par-dessus le reste. Il sert à trois choses :
+
+| Vous êtes | Ce qu'il affiche | Pour commencer |
+|---|---|---|
+| en réunion | l'explication d'un mot ou d'un raisonnement, et une question à poser | page Démarrer, « Réunion technique » ou « Réunion stratégique » |
+| devant une vidéo YouTube, un podcast, un cours en ligne | l'explication, et un exemple concret | page Démarrer, « Vidéo ou conférence », puis lancez la vidéo |
+| en entretien d'embauche | une réponse à dire ou une anti-sèche, tirée de votre parcours | page Entretiens, avec votre CV et l'annonce |
+
+Présentation rapide : [README](../README.md).
 
 Windows. Sous macOS (14.6 ou plus), l'app compile et ses tests passent, mais elle n'a pas encore été essayée sur un Mac.
 
@@ -22,7 +30,9 @@ Profils, réglages, modèles et clé sont dans `%LOCALAPPDATA%\com.jargonoth.des
 
 ## Lancer
 
-Choisissez le type de contenu : l'écoute démarre. « Entretien » ouvre la préparation des profils et des sessions.
+**Pour une réunion ou une vidéo**, choisissez le type de contenu sur la page Démarrer : l'écoute commence. Tout ce que l'ordinateur joue convient : visio, YouTube, podcast, cours en ligne.
+
+**Pour un entretien**, préparez d'abord votre parcours et le poste sur la page Entretiens, puis « Lancer l'écoute ».
 
 Sans profil, l'app ne sait rien de vous et invente dès qu'on vous interroge sur votre parcours. Préparez-en un avant un vrai entretien.
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jargonoth : il dévore le jargon, vous comprenez la réunion.</title>
-<meta name="description" content="Jargonoth écoute vos réunions et vos vidéos, et explique en direct les mots qui vous échappent. Gratuit et open source, pour Windows.">
+<title>Jargonoth : il dévore le jargon, vous suivez enfin.</title>
+<meta name="description" content="Réunions, vidéos YouTube, podcasts : Jargonoth explique en direct les mots qui vous échappent, et vous souffle des réponses en entretien. Gratuit et open source, pour Windows.">
 <meta property="og:title" content="Jargonoth">
-<meta property="og:description" content="Il dévore le jargon, vous comprenez la réunion.">
+<meta property="og:description" content="Réunions, vidéos, entretiens : il dévore le jargon, vous suivez enfin.">
 <meta property="og:image" content="https://gregorybabonaux.github.io/jargonoth/media/partage.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -23,7 +23,7 @@
     <div class="hero">
       <div>
         <h1>Jargonoth</h1>
-        <p class="tag" data-t="tag">Il dévore le jargon, vous comprenez la réunion.</p>
+        <p class="tag" data-t="tag">Il dévore le jargon, vous suivez enfin.</p>
         <p class="lede" data-t="lede"></p>
         <div class="go"><a class="btn" href="https://github.com/GregoryBabonaux/jargonoth/releases/latest" data-t="download">Télécharger pour Windows</a><span data-t="free"></span></div>
         <p class="notice" id="notice" data-t="notice" hidden></p>
@@ -45,11 +45,16 @@
             <path d="M112 217l14 27 15-22zM148 224l13 25 14-23zM184 227l15 26 15-26zM225 226l14 23 13-25zM259 222l15 22 14-27z" fill="#fff"/>
           </g>
         </svg>
-        <div class="card" id="card" aria-live="polite"><h3></h3><p class="what"></p><p class="why"></p><p class="ask"><b data-t="askLabel"></b><span></span></p></div>
+        <div class="card" id="card" aria-live="polite"><h3></h3><p class="what"></p><p class="why"></p><p class="ask"><b></b><span></span></p></div>
       </div>
       <div class="said"><div id="scenes"></div><p id="said"></p></div>
       <p class="hint" data-t="hint"></p>
     </div>
+
+    <section>
+      <h2 data-t="usesTitle"></h2>
+      <ul class="uses"><li><b data-t="u1"></b><span data-t="u1p"></span></li><li><b data-t="u2"></b><span data-t="u2p"></span></li><li><b data-t="u3"></b><span data-t="u3p"></span></li></ul>
+    </section>
 
     <section class="pair">
       <div>

@@ -4,20 +4,26 @@
 
 # Jargonoth
 
-**Ele devora o jargão. Você entende a reunião.**
+**Ele devora o jargão. Você finalmente acompanha.**
 
 [Français](README.md) | [English](README.en.md) | [Español](README.es.md) | [Deutsch](README.de.md) | Português | [简体中文](README.zh-CN.md)
 
 </div>
 
-O Jargonoth escuta o som do seu computador durante uma chamada ou um vídeo e explica ao vivo as palavras que escapam a você.
+Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Em entrevistas de emprego, ele sugere respostas.
 
 > [!NOTE]
 > Por enquanto, o Jargonoth só escuta e explica em francês. Ajuda para ensinar o seu idioma é bem-vinda.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="“O SteerCo despriorizou a idempotência, então cobramos os clientes duas vezes, mas o EBITDA está lindo.”" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="Ele devora o jargão. Você finalmente acompanha." width="825"></div>
 
-## Durante a chamada, à espreita em um canto
+## Seus três territórios de caça
+
+- **Suas reuniões.** Reunião técnica, diretoria, chamada com cliente: ele explica o termo e sugere uma pergunta.
+- **Seus vídeos e podcasts.** YouTube, cursos on-line, palestras: tudo o que o computador toca. A explicação termina com um exemplo concreto.
+- **Suas entrevistas de emprego.** Dê a ele seu currículo e a vaga. Quando a pergunta vem, ele mostra uma resposta para dizer ou só uma cola.
+
+## À espreita em um canto da tela
 
 <img src="site/media/overlay.png" alt="A janelinha do Jargonoth, em francês: duas explicações, com uma pergunta a fazer e uma decisão tomada." width="400" align="right">
 
@@ -40,7 +46,7 @@ Cada sessão fica no histórico: cada explicação no seu horário, a frase que 
 | | |
 |---|---|
 | **O som** | Fica no seu computador, onde é transcrito. Você também pode escolher uma transcrição on-line, mais leve para a máquina. |
-| **O texto** | Vai para a IA que você escolher: Claude, Codex ou OpenRouter. No modo automático, é quase toda a conversa. |
+| **O texto** | Vai para a IA que você escolher: Claude, Codex ou OpenRouter. No modo automático, é quase toda a conversa. Em entrevistas, é sempre o Claude, com o OpenRouter de reserva, e o seu perfil vai junto. |
 | **Reuniões confidenciais** | Nada é salvo e nada passa pelo OpenRouter. O texto ainda vai para o Claude, ou para o Codex se você permitir. |
 | **Os outros participantes** | Eles não sabem que ele está ouvindo. Avise: em alguns países, é obrigatório. |
 
@@ -57,7 +63,7 @@ Cada sessão fica no histórico: cada explicação no seu horário, a frase que 
 - Sem placa NVIDIA, a transcrição no computador é lenta.
 - Ele ouve o computador, não o seu microfone: suas próprias frases escapam a ele.
 - Ele pode errar, como toda IA. Confira antes de decidir.
-- Ele também pode sugerir respostas em entrevistas de emprego. Alguns recrutadores proíbem: a decisão é sua.
+- Em entrevistas, alguns recrutadores proíbem esse tipo de ajuda: a decisão é sua.
 
 ## Rodar a partir do código
 

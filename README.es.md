@@ -4,20 +4,26 @@
 
 # Jargonoth
 
-**Devora la jerga. Tú entiendes la reunión.**
+**Devora la jerga. Por fin te enteras.**
 
 [Français](README.md) | [English](README.en.md) | Español | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
 </div>
 
-Jargonoth escucha el sonido de tu ordenador durante una videollamada o un vídeo y explica en directo las palabras que se te escapan.
+Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu ordenador y explica en directo las palabras que se te escapan. En entrevistas de trabajo, te sugiere respuestas.
 
 > [!NOTE]
 > Por ahora, Jargonoth solo escucha y explica en francés. Se agradece ayuda para enseñarle tu idioma.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="«El SteerCo despriorizó la idempotencia, así que cobramos dos veces a los clientes, pero el EBITDA está espectacular.»" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="Devora la jerga. Por fin te enteras." width="825"></div>
 
-## Durante la llamada, agazapado en un rincón
+## Sus tres terrenos de caza
+
+- **Tus reuniones.** Revisión técnica, comité, llamada con un cliente: explica el término y te propone una pregunta.
+- **Tus vídeos y pódcasts.** YouTube, cursos en línea, conferencias: todo lo que suene en el ordenador. La explicación termina con un ejemplo concreto.
+- **Tus entrevistas de trabajo.** Dale tu CV y la oferta. Cuando cae la pregunta, muestra una respuesta para decir o solo una chuleta.
+
+## Agazapado en un rincón de la pantalla
 
 <img src="site/media/overlay.png" alt="La ventanita de Jargonoth, en francés: dos explicaciones, con una pregunta que hacer y una decisión tomada." width="400" align="right">
 
@@ -40,7 +46,7 @@ Cada sesión queda en el historial: cada explicación a su hora, la frase que la
 | | |
 |---|---|
 | **El sonido** | Se queda en tu ordenador, donde se transcribe. También puedes elegir una transcripción en línea, más ligera para el equipo. |
-| **El texto** | Va a la IA que elijas: Claude, Codex u OpenRouter. En modo automático, es casi toda la conversación. |
+| **El texto** | Va a la IA que elijas: Claude, Codex u OpenRouter. En modo automático, es casi toda la conversación. En entrevistas es siempre Claude, con OpenRouter de reserva, y tu ficha va incluida. |
 | **Las reuniones confidenciales** | No se guarda nada y nada pasa por OpenRouter. El texto sí va a Claude, o a Codex si lo autorizas. |
 | **Los demás participantes** | No saben que está escuchando. Avísales: en algunos países es obligatorio. |
 
@@ -57,7 +63,7 @@ Cada sesión queda en el historial: cada explicación a su hora, la frase que la
 - Sin tarjeta NVIDIA, la transcripción en el ordenador es lenta.
 - Oye el ordenador, no tu micrófono: tus propias frases se le escapan.
 - Puede equivocarse, como cualquier IA. Comprueba antes de decidir.
-- También puede sugerir respuestas en entrevistas de trabajo. Algunos reclutadores lo prohíben: tú decides.
+- En entrevistas, algunos reclutadores prohíben este tipo de ayuda: tú decides.
 
 ## Ejecutar desde el código
 

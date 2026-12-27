@@ -4,20 +4,26 @@
 
 # Jargonoth
 
-**Es frisst den Jargon. Du verstehst das Meeting.**
+**Es frisst den Jargon. Du kommst endlich mit.**
 
 [Français](README.md) | [English](README.en.md) | [Español](README.es.md) | Deutsch | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
 </div>
 
-Jargonoth hört während eines Calls oder Videos den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst.
+Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor.
 
 > [!NOTE]
 > Bisher hört und erklärt Jargonoth nur Französisch. Hilfe beim Beibringen deiner Sprache ist willkommen.
 
-<div align="center"><img src="site/media/demo-en.gif" alt="„Der Lenkungsausschuss hat die Idempotenz nach hinten geschoben, also haben wir alle Kunden doppelt belastet, aber das EBITDA sieht fantastisch aus.“" width="825"></div>
+<div align="center"><img src="site/media/demo-en.gif" alt="Es frisst den Jargon. Du kommst endlich mit." width="825"></div>
 
-## Während des Calls lauert es in der Ecke
+## Seine drei Jagdreviere
+
+- **Deine Meetings.** Technikrunde, Geschäftsleitung, Kundengespräch: Es erklärt den Begriff und schlägt dir eine Frage vor.
+- **Deine Videos und Podcasts.** YouTube, Onlinekurse, Vorträge: alles, was der Computer abspielt. Die Erklärung endet mit einem konkreten Beispiel.
+- **Deine Vorstellungsgespräche.** Gib ihm deinen Lebenslauf und die Anzeige. Kommt die Frage, zeigt es eine fertige Antwort oder nur einen Spickzettel.
+
+## Es lauert in einer Ecke des Bildschirms
 
 <img src="site/media/overlay.png" alt="Das kleine Fenster von Jargonoth, auf Französisch: zwei Erklärungen mit einer möglichen Frage und einer Entscheidung." width="400" align="right">
 
@@ -40,7 +46,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 | | |
 |---|---|
 | **Der Ton** | Er bleibt auf deinem Computer und wird dort in Text umgewandelt. Alternativ geht das online, was den Rechner schont. |
-| **Der Text** | Er geht an die KI deiner Wahl: Claude, Codex oder OpenRouter. Im Automatikmodus ist das fast das ganze Gespräch. |
+| **Der Text** | Er geht an die KI deiner Wahl: Claude, Codex oder OpenRouter. Im Automatikmodus ist das fast das ganze Gespräch. Im Vorstellungsgespräch ist es immer Claude, mit OpenRouter als Reserve, und dein Profil geht mit. |
 | **Vertrauliche Meetings** | Nichts wird gespeichert, nichts läuft über OpenRouter. Der Text geht trotzdem an Claude, oder an Codex, wenn du es erlaubst. |
 | **Die anderen im Call** | Sie wissen nicht, dass es mithört. Sag es ihnen: In manchen Ländern ist das Pflicht. |
 
@@ -57,7 +63,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 - Ohne NVIDIA-Karte ist die Transkription auf dem Computer langsam.
 - Es hört den Computer, nicht dein Mikrofon: Deine eigenen Sätze entgehen ihm.
 - Es kann sich irren, wie jede KI. Prüf nach, bevor du entscheidest.
-- Es kann auch in Vorstellungsgesprächen Antworten vorschlagen. Manche Recruiter verbieten das: deine Entscheidung.
+- In Vorstellungsgesprächen verbieten manche Recruiter solche Hilfe: deine Entscheidung.
 
 ## Aus dem Quellcode starten
 

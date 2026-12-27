@@ -4,6 +4,7 @@ const tied = (text) => text.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, 
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let words = [];
+let askLabel = "";
 let turn = 0;
 
 function speak(lang) {
@@ -12,6 +13,7 @@ function speak(lang) {
   document.title = `Jargonoth : ${t.tag}`;
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t[node.dataset.t];
   for (const node of document.querySelectorAll("[data-alt]")) node.alt = t[node.dataset.alt];
+  askLabel = t.askLabel;
   $("#notice").hidden = !t.notice;
   $("#limits").replaceChildren(...t.limits.map((text) => Object.assign(document.createElement("li"), { textContent: text })));
   $("#scenes").replaceChildren(...t.scenes.map((scene) => {
@@ -29,7 +31,7 @@ function play(scene, tab) {
   $("#said").replaceChildren(...scene.said.split(/[[\]]/).map((part, i) => {
     if (i % 2 === 0) return part;
     const button = Object.assign(document.createElement("button"), { type: "button", textContent: part });
-    const word = { button, ...scene.words[words.length] };
+    const word = { button, askLabel: scene.askLabel, ...scene.words[words.length] };
     button.onclick = () => feed(word);
     words.push(word);
     return button;
@@ -42,7 +44,10 @@ function show(word) {
   $("#card h3").textContent = word.title;
   $("#card .what").textContent = word.what;
   $("#card .why").textContent = word.why;
-  $("#card .ask span").textContent = word.ask;
+  // En entretien, la carte est une réponse à dire : pas de question en plus.
+  $("#card .ask").hidden = !word.ask;
+  $("#card .ask b").textContent = word.askLabel ?? askLabel;
+  $("#card .ask span").textContent = word.ask ?? "";
 }
 
 async function feed(word) {
