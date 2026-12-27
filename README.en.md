@@ -16,6 +16,50 @@ Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound a
 
 <div align="center"><img src="site/media/demo-en.gif" alt="It devours the jargon. You finally keep up." width="825"></div>
 
+## What's in its belly
+
+- **Built-in MCP server.** Claude and Codex read your meetings, your videos and, if you want, your interviews. Ask for a decision, a summary or revision notes: they search everything it has heard.
+- **It explains live.** The term, why it matters, the question to ask. In about 2 seconds in our tests.
+- **It hunts on its own.** It spots the jargon you don't know, without a click.
+- **It finds the moment again.** One click, and the YouTube video reopens just before the sentence.
+- **It keeps the sound at home.** Everything is transcribed on your computer, for free.
+- **It sits through interviews with you.** An answer or a cheat sheet drawn from your CV, as soon as the question lands.
+- **It's free, code included.** Open source, MIT licence. It works with your Claude or ChatGPT subscription.
+
+## An MCP server in its belly
+
+Jargonoth is also an MCP server. Plug in Claude or Codex: they search, read and cross-check all your sessions. Even when its window is closed.
+
+```bash
+claude mcp add --scope user jargonoth -- "…\jargonoth.exe" mcp
+```
+
+One line, once. The app gives you the exact command, ready to copy, for each application. Tested with Claude Code and Codex. Any application that accepts a local MCP server can plug in.
+
+> **What did we decide about the customers who were charged twice?**<br>
+> Tuesday, at 4 min 12: idempotence comes after the logo redesign. Nobody mentioned refunding them.
+>
+> **Which video was talking about syneresis?**<br>
+> “Omelettes, PhD level”, at 12 min 35. Here is the link to that moment.
+>
+> **Make me revision notes from the Kubernetes video.**<br>
+> Five ideas, each with its time: pod, ingress, rollout, sidecar, probe. Shall we start with the pod?
+
+*Made-up examples*
+
+### Five tools, all read-only
+
+| | |
+|---|---|
+| `list_listenings` | Your sessions, with their dates, titles and explained terms |
+| `search_listenings` | Every passage where a subject came up |
+| `read_listening` | A whole session: what was said, what was explained, and when |
+| `list_interviews` | Your profiles, CVs and job ads, if you share them |
+| `read_interview_document` | One of those documents, in full |
+
+- **Closed at first.** You open your meetings and videos, or everything, interviews included.
+- **Whatever they read is sent to them.** Including what other participants said. Confidential meetings are never recorded, so they stay out of reach.
+
 ## Its three hunting grounds
 
 - **Your meetings.** Technical review, board meeting, client call: it explains the term and offers a question to ask.
@@ -35,21 +79,6 @@ Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound a
 **It speaks English and French.** Listen to a meeting in one and read the explanations in the other.
 
 <br clear="right">
-
-## Question its memory
-
-Connect Claude or Codex to your sessions through MCP: one command to copy, once. Then ask your questions as you normally would.
-
-> **What did we decide about the customers who were charged twice?**<br>
-> Tuesday, at 4 min 12: idempotence comes after the logo redesign. Nobody mentioned refunding them.
->
-> **Which video was talking about syneresis?**<br>
-> “Omelettes, PhD level”, at 12 min 35. Here is the link to that moment.
-
-*Made-up examples*
-
-- **Closed at first.** You open your meetings and videos, or everything, interviews included.
-- **Whatever they read is sent to them.** Including what other participants said. Confidential meetings are never recorded, so they stay out of reach.
 
 ## Afterwards, it gives everything back
 

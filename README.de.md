@@ -19,6 +19,50 @@ Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit
 
 <div align="center"><img src="site/media/demo-en.gif" alt="Es frisst den Jargon. Du kommst endlich mit." width="825"></div>
 
+## Was in ihm steckt
+
+- **MCP-Server eingebaut.** Claude und Codex lesen deine Meetings, deine Videos und, wenn du willst, deine Vorstellungsgespräche. Frag nach einer Entscheidung, einer Zusammenfassung oder Lernnotizen: Sie durchsuchen alles, was es gehört hat.
+- **Es erklärt live.** Der Begriff, warum er zählt und die passende Frage. In unseren Tests in etwa 2 Sekunden.
+- **Es jagt von allein.** Es erkennt den Jargon, den du nicht kennst, ganz ohne Klick.
+- **Es findet die Stelle wieder.** Ein Klick, und das YouTube-Video öffnet sich kurz vor dem Satz.
+- **Der Ton bleibt bei dir.** Alles wird kostenlos auf deinem Computer transkribiert.
+- **Es sitzt im Vorstellungsgespräch neben dir.** Eine Antwort oder ein Spickzettel aus deinem Lebenslauf, sobald die Frage fällt.
+- **Es ist kostenlos, samt Code.** Open Source, MIT-Lizenz. Es läuft mit deinem Claude- oder ChatGPT-Abo.
+
+## Ein MCP-Server im Bauch
+
+Jargonoth ist auch ein MCP-Server. Verbinde Claude oder Codex: Sie durchsuchen, lesen und vergleichen alle deine Sitzungen. Auch wenn sein Fenster geschlossen ist.
+
+```bash
+claude mcp add --scope user jargonoth -- "…\jargonoth.exe" mcp
+```
+
+Eine Zeile, ein einziges Mal. Die App gibt dir für jede Anwendung den genauen Befehl zum Kopieren. Getestet mit Claude Code und Codex. Jede Anwendung, die einen lokalen MCP-Server akzeptiert, lässt sich verbinden.
+
+> **Was haben wir wegen der doppelt belasteten Kunden beschlossen?**<br>
+> Dienstag, bei 4:12 Minuten: Idempotenz kommt nach dem neuen Logo. Von einer Rückerstattung war keine Rede.
+>
+> **In welchem Video ging es um Synärese?**<br>
+> „Omelett auf Doktorniveau“, bei 12:35 Minuten. Hier ist der Link zu der Stelle.
+>
+> **Mach mir Lernnotizen zum Kubernetes-Video.**<br>
+> Fünf Begriffe, jeder mit seiner Minute: Pod, Ingress, Rollout, Sidecar, Probe. Fangen wir mit dem Pod an?
+
+*Erfundene Beispiele*
+
+### Fünf Werkzeuge, alle nur lesend
+
+| | |
+|---|---|
+| `list_listenings` | Deine Sitzungen mit Datum, Titel und erklärten Begriffen |
+| `search_listenings` | Alle Stellen, an denen ein Thema vorkam |
+| `read_listening` | Eine ganze Sitzung: was gesagt und was erklärt wurde, und wann |
+| `list_interviews` | Deine Profile, Lebensläufe und Stellenanzeigen, wenn du sie freigibst |
+| `read_interview_document` | Eines dieser Dokumente, vollständig |
+
+- **Anfangs geschlossen.** Du gibst deine Meetings und Videos frei, oder alles, auch Vorstellungsgespräche.
+- **Was sie lesen, wird an sie gesendet.** Auch das, was andere gesagt haben. Vertrauliche Meetings werden nie aufgezeichnet und bleiben deshalb außer Reichweite.
+
 ## Seine drei Jagdreviere
 
 - **Deine Meetings.** Technikrunde, Geschäftsleitung, Kundengespräch: Es erklärt den Begriff und schlägt dir eine Frage vor.
@@ -38,21 +82,6 @@ Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit
 **Es versteht Französisch und Englisch.** Hör ein Meeting in der einen Sprache und lies die Erklärungen in der anderen.
 
 <br clear="right">
-
-## Frag sein Gedächtnis
-
-Verbinde Claude oder Codex per MCP mit deinen Sitzungen: ein Befehl zum Kopieren, ein einziges Mal. Danach fragst du wie gewohnt.
-
-> **Was haben wir wegen der doppelt belasteten Kunden beschlossen?**<br>
-> Dienstag, bei 4:12 Minuten: Idempotenz kommt nach dem neuen Logo. Von einer Rückerstattung war keine Rede.
->
-> **In welchem Video ging es um Synärese?**<br>
-> „Omelett auf Doktorniveau“, bei 12:35 Minuten. Hier ist der Link zu der Stelle.
-
-*Erfundene Beispiele*
-
-- **Anfangs geschlossen.** Du gibst deine Meetings und Videos frei, oder alles, auch Vorstellungsgespräche.
-- **Was sie lesen, wird an sie gesendet.** Auch das, was andere gesagt haben. Vertrauliche Meetings werden nie aufgezeichnet und bleiben deshalb außer Reichweite.
 
 ## Danach gibt es alles zurück
 

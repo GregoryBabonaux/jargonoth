@@ -19,6 +19,50 @@ Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computa
 
 <div align="center"><img src="site/media/demo-en.gif" alt="Ele devora o jargão. Você finalmente acompanha." width="825"></div>
 
+## O que ele tem na barriga
+
+- **Servidor MCP integrado.** O Claude e o Codex leem suas reuniões, seus vídeos e, se você quiser, suas entrevistas. Peça uma decisão, um resumo ou notas de estudo: eles procuram em tudo o que ele ouviu.
+- **Ele explica ao vivo.** O termo, por que importa e a pergunta a fazer. Em cerca de 2 segundos nos nossos testes.
+- **Ele caça sozinho.** Ele identifica o jargão que você não conhece, sem nenhum clique.
+- **Ele reencontra o trecho.** Um clique, e o vídeo do YouTube reabre logo antes da frase.
+- **O som fica em casa.** Tudo é transcrito no seu computador, de graça.
+- **Ele encara as entrevistas com você.** Uma resposta ou uma cola tirada do seu currículo, assim que a pergunta aparece.
+- **Ele é gratuito, com código e tudo.** Código aberto, licença MIT. Funciona com a sua assinatura do Claude ou do ChatGPT.
+
+## Um servidor MCP na barriga
+
+O Jargonoth também é um servidor MCP. Conecte o Claude ou o Codex: eles pesquisam, leem e cruzam todas as suas sessões. Mesmo com a janela dele fechada.
+
+```bash
+claude mcp add --scope user jargonoth -- "…\jargonoth.exe" mcp
+```
+
+Uma única linha, uma única vez. O app dá o comando exato, pronto para copiar, para cada aplicativo. Testado com Claude Code e Codex. Qualquer aplicativo que aceite um servidor MCP local pode se conectar.
+
+> **O que decidimos sobre os clientes cobrados duas vezes?**<br>
+> Na terça, aos 4min12: a idempotência fica para depois do novo logo. Ninguém falou em devolver o dinheiro.
+>
+> **Em qual vídeo falavam de sinérese?**<br>
+> “Omelete, nível doutorado”, aos 12min35. Aqui está o link para o trecho.
+>
+> **Faça notas de estudo sobre o vídeo de Kubernetes.**<br>
+> Cinco conceitos, cada um com seu minuto: pod, ingress, rollout, sidecar, probe. Começamos pelo pod?
+
+*Exemplos inventados*
+
+### Cinco ferramentas, todas somente leitura
+
+| | |
+|---|---|
+| `list_listenings` | Suas sessões, com datas, títulos e termos explicados |
+| `search_listenings` | Todos os trechos em que um assunto apareceu |
+| `read_listening` | Uma sessão inteira: o que foi dito, o que foi explicado e em que minuto |
+| `list_interviews` | Seus perfis, currículos e vagas, se você os compartilhar |
+| `read_interview_document` | Um desses documentos, completo |
+
+- **Fechado no início.** Você libera suas reuniões e vídeos, ou tudo, inclusive entrevistas.
+- **O que eles leem é enviado a eles.** Inclusive o que os outros participantes disseram. Reuniões confidenciais nunca são gravadas, então ficam fora de alcance.
+
 ## Seus três territórios de caça
 
 - **Suas reuniões.** Reunião técnica, diretoria, chamada com cliente: ele explica o termo e sugere uma pergunta.
@@ -38,21 +82,6 @@ Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computa
 **Ele entende francês e inglês.** Escute uma reunião em um idioma e leia as explicações no outro.
 
 <br clear="right">
-
-## Interrogue a memória dele
-
-Conecte o Claude ou o Codex às suas sessões por MCP: um comando para copiar, uma única vez. Depois, pergunte como de costume.
-
-> **O que decidimos sobre os clientes cobrados duas vezes?**<br>
-> Na terça, aos 4min12: a idempotência fica para depois do novo logo. Ninguém falou em devolver o dinheiro.
->
-> **Em qual vídeo falavam de sinérese?**<br>
-> “Omelete, nível doutorado”, aos 12min35. Aqui está o link para o trecho.
-
-*Exemplos inventados*
-
-- **Fechado no início.** Você libera suas reuniões e vídeos, ou tudo, inclusive entrevistas.
-- **O que eles leem é enviado a eles.** Inclusive o que os outros participantes disseram. Reuniões confidenciais nunca são gravadas, então ficam fora de alcance.
 
 ## Depois, ele devolve tudo
 

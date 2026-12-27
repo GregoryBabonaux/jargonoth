@@ -58,15 +58,37 @@ h2 { font-size: clamp(40px, 5.2vw, 64px); line-height: 0.98; }
 dl { margin: 26px 0 0; }
 dt { font-weight: 700; font-size: 20px; }
 dd { margin: 2px 0 20px; color: var(--slate); max-width: 52ch; }
+/* ---------- points forts ---------- */
+.points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.points > * { padding: 22px 24px; border-radius: 16px; background: var(--sheet); }
+.points .wide { grid-column: span 2; }
+.points h3 { margin: 0 0 8px; font: 700 30px/1 var(--gothic); text-wrap: balance; }
+.points p { margin: 0; color: var(--slate); }
+.points .star { grid-area: span 2 / span 2; display: flex; flex-direction: column; justify-content: center; padding: 34px 38px; background: var(--subtitle); color: var(--night); text-decoration: none; }
+.points .star h3 { font-size: clamp(46px, 5.6vw, 72px); line-height: 0.92; margin-bottom: 18px; }
+.points .star p { color: inherit; font-size: 20px; }
+.points .star b { margin-top: 20px; text-decoration: underline; text-underline-offset: 4px; }
+.btn.second { background: none; color: var(--action); box-shadow: inset 0 0 0 2px var(--action); }
+.btn.second:hover { background: var(--sheet); }
+
 /* La seule partie sombre : on parle à l'intérieur du monstre. */
-.memory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding: 60px 56px 44px; border-radius: 24px; background: var(--night); color: #f1f5f4; }
+.memory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px 56px; align-items: center; padding: 60px 56px 48px; border-radius: 24px; background: var(--night); color: #f1f5f4; }
+.memory h2 { font-size: clamp(44px, 6vw, 76px); color: var(--subtitle); }
 .memory .sub, .memory dd { color: #bccac7; }
-.memory dt { color: #86e0b5; }
+.memory pre { margin: 22px 0 0; padding: 14px 18px; border-radius: 10px; background: #24413d; font-size: 15.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.memory code, .tools dt { font-family: ui-monospace, Consolas, monospace; }
 .talk { display: grid; gap: 12px; }
 .talk p { margin: 0; padding: 14px 20px; max-width: 88%; border-radius: 18px; font-size: 19px; line-height: 1.42; }
 .talk .q { justify-self: end; background: var(--subtitle); color: var(--night); font-weight: 700; border-bottom-right-radius: 4px; }
-.talk .a { justify-self: start; margin-bottom: 14px; background: #24413d; border-bottom-left-radius: 4px; }
+.talk .a { justify-self: start; margin-bottom: 10px; background: #24413d; border-bottom-left-radius: 4px; }
 .talk small { justify-self: end; color: #bccac7; font-size: 15px; }
+.tools, .rules { grid-column: 1 / -1; }
+.tools h3 { margin: 0; font: 700 34px/1 var(--gothic); }
+.tools dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin-top: 16px; }
+.tools dt, .tools dd { margin: 0; padding: 11px 28px 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 17px; font-weight: 400; max-width: none; }
+.tools dt { color: #86e0b5; }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
+.rules dd { margin-bottom: 0; }
 table { width: 100%; margin-top: 30px; border-collapse: collapse; }
 th, td { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; border-top: 1.5px solid var(--rule); }
 th { width: 27%; font-size: 20px; }
@@ -85,7 +107,14 @@ footer p { margin: 6px 0 0; }
 footer { margin-top: 96px; padding: 26px 0 40px; border-top: 1.5px solid var(--rule); color: var(--slate); font-size: 16px; }
 
 @media (max-width: 860px) {
-  .memory { padding: 40px 24px 28px; gap: 32px; }
+  .points { grid-template-columns: minmax(0, 1fr); }
+  .points .star, .points .wide { grid-area: auto; }
+  .points .star { padding: 28px 24px; }
+  .memory { padding: 40px 22px 28px; gap: 32px; }
+  .tools dl, .rules { grid-template-columns: minmax(0, 1fr); }
+  .tools dt { padding-bottom: 0; overflow-wrap: anywhere; }
+  .tools dd { padding-top: 2px; border: 0; }
+  .rules dd { margin-bottom: 20px; }
   .hero, .memory, .pair, .pair.flip, ol.steps, ul.uses { grid-template-columns: minmax(0, 1fr); }
   .pair.flip > img { order: 0; }
   section { padding-top: 64px; }

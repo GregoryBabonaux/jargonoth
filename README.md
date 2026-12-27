@@ -16,6 +16,50 @@ Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinat
 
 <div align="center"><img src="site/media/demo-fr.gif" alt="Il dévore le jargon, vous suivez enfin." width="825"></div>
 
+## Ce qu'il a dans le ventre
+
+- **Serveur MCP intégré.** Claude et Codex lisent vos réunions, vos vidéos et, si vous le voulez, vos entretiens. Demandez une décision, un résumé, une fiche de révision : ils vont chercher dans tout ce qu'il a entendu.
+- **Il explique en direct.** Le terme, l'enjeu, la question à poser. En 2 secondes environ lors de nos essais.
+- **Il chasse tout seul.** Il repère le jargon que vous ne connaissez pas, sans un clic.
+- **Il retrouve le passage.** Un clic, et la vidéo YouTube se rouvre juste avant la phrase.
+- **Il garde le son chez vous.** Tout est transcrit sur votre ordinateur, gratuitement.
+- **Il passe vos entretiens avec vous.** Une réponse ou une anti-sèche tirée de votre CV, dès que la question tombe.
+- **Il est gratuit, code compris.** Open source, licence MIT. Il marche avec votre abonnement Claude ou ChatGPT.
+
+## Un serveur MCP dans le ventre
+
+Jargonoth est aussi un serveur MCP. Branchez-y Claude ou Codex : ils cherchent, lisent et recoupent toutes vos écoutes. Même quand sa fenêtre est fermée.
+
+```bash
+claude mcp add --scope user jargonoth -- "…\jargonoth.exe" mcp
+```
+
+Une seule ligne, une seule fois. L'app vous donne la commande exacte, prête à copier, pour chaque application. Testé avec Claude Code et Codex. Toute application qui accepte un serveur MCP local peut s'y brancher.
+
+> **Qu'est-ce qu'on a décidé pour les clients débités deux fois ?**<br>
+> Mardi, à 4 min 12 : l'idempotence passe après la refonte du logo. Personne n'a parlé de les rembourser.
+>
+> **Dans quelle vidéo on parlait de synérèse ?**<br>
+> « L'omelette, niveau doctorat », à 12 min 35. Voici le lien vers le passage.
+>
+> **Fais-moi une fiche de révision sur la vidéo Kubernetes.**<br>
+> Cinq notions, avec la minute de chacune : pod, ingress, rollout, sidecar, probe. On commence par le pod ?
+
+*Exemples inventés*
+
+### Cinq outils, tous en lecture seule
+
+| | |
+|---|---|
+| `list_listenings` | Vos écoutes, avec leurs dates, leurs titres et les termes expliqués |
+| `search_listenings` | Tous les passages où un sujet a été évoqué |
+| `read_listening` | Une écoute entière : ce qui a été dit, ce qui a été expliqué, à quelle minute |
+| `list_interviews` | Vos profils, CV et annonces, si vous les partagez |
+| `read_interview_document` | Un de ces documents, en entier |
+
+- **Fermé au départ.** Vous ouvrez vos réunions et vidéos, ou tout, entretiens compris.
+- **Ce qu'ils lisent part chez eux.** Les paroles des autres participants aussi. Les réunions confidentielles, jamais enregistrées, restent hors de portée.
+
 ## Ses trois terrains de chasse
 
 - **Vos réunions.** Point technique, codir, appel client : il explique le terme et vous propose une question à poser.
@@ -35,21 +79,6 @@ Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinat
 **Il comprend l'anglais.** Écoutez une réunion en anglais et lisez l'explication en français. L'inverse marche aussi.
 
 <br clear="right">
-
-## Interrogez sa mémoire
-
-Branchez Claude ou Codex sur vos écoutes, par MCP : une commande à copier, une seule fois. Ensuite, posez vos questions comme d'habitude.
-
-> **Qu'est-ce qu'on a décidé pour les clients débités deux fois ?**<br>
-> Mardi, à 4 min 12 : l'idempotence passe après la refonte du logo. Personne n'a parlé de les rembourser.
->
-> **Dans quelle vidéo on parlait de synérèse ?**<br>
-> « L'omelette, niveau doctorat », à 12 min 35. Voici le lien vers le passage.
-
-*Exemples inventés*
-
-- **Fermé au départ.** Vous ouvrez vos réunions et vidéos, ou tout, entretiens compris.
-- **Ce qu'ils lisent part chez eux.** Les paroles des autres participants aussi. Les réunions confidentielles, jamais enregistrées, restent hors de portée.
 
 ## Après, il vous rend tout
 

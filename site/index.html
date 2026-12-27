@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jargonoth : il dévore le jargon, vous suivez enfin.</title>
-<meta name="description" content="Réunions, vidéos YouTube, podcasts : Jargonoth explique en direct les mots qui vous échappent, et vous souffle des réponses en entretien. Claude et Codex peuvent relire ses écoutes par MCP. Gratuit et open source, pour Windows.">
+<meta name="description" content="Réunions, vidéos YouTube, podcasts : Jargonoth explique en direct les mots qui vous échappent, et vous souffle des réponses en entretien. Serveur MCP intégré : Claude et Codex relisent vos écoutes. Gratuit et open source, pour Windows.">
 <meta property="og:title" content="Jargonoth">
-<meta property="og:description" content="Réunions, vidéos, entretiens : il dévore le jargon, vous suivez enfin.">
+<meta property="og:description" content="Il explique le jargon de vos réunions et vidéos en direct. Serveur MCP intégré pour Claude et Codex. Gratuit et open source.">
 <meta property="og:image" content="https://gregorybabonaux.github.io/jargonoth/media/partage.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -26,7 +26,7 @@
         <h1>Jargonoth</h1>
         <p class="tag" data-t="tag">Il dévore le jargon, vous suivez enfin.</p>
         <p class="lede" data-t="lede"></p>
-        <div class="go"><a class="btn" href="https://github.com/GregoryBabonaux/jargonoth/releases/latest" data-t="download">Télécharger pour Windows</a><span data-t="free"></span></div>
+        <div class="go"><a class="btn" href="https://github.com/GregoryBabonaux/jargonoth/releases/latest" data-t="download">Télécharger pour Windows</a><a class="btn second" href="#mcp" data-t="mcpBtn">Voir le serveur MCP</a><span data-t="free"></span></div>
         <p class="notice" id="notice" data-t="notice" hidden></p>
       </div>
       <div class="scene">
@@ -53,6 +53,42 @@
     </div>
 
     <section>
+      <h2 data-t="pointsTitle"></h2>
+      <div class="points">
+        <a class="star" href="#mcp"><h3 data-t="p0"></h3><p data-t="p0p"></p><b data-t="mcpBtn"></b></a>
+        <div><h3 data-t="p1"></h3><p data-t="p1p"></p></div>
+        <div><h3 data-t="p2"></h3><p data-t="p2p"></p></div>
+        <div><h3 data-t="p3"></h3><p data-t="p3p"></p></div>
+        <div><h3 data-t="p4"></h3><p data-t="p4p"></p></div>
+        <div class="wide"><h3 data-t="p5"></h3><p data-t="p5p"></p></div>
+        <div class="wide"><h3 data-t="p6"></h3><p data-t="p6p"></p></div>
+      </div>
+    </section>
+
+    <section id="mcp">
+      <div class="memory">
+        <div>
+          <h2 data-t="askTitle"></h2>
+          <p class="sub" data-t="askText"></p>
+          <pre><code>claude mcp add --scope user jargonoth -- "…\jargonoth.exe" mcp</code></pre>
+          <p class="sub" data-t="cmdNote"></p>
+          <p class="sub" data-t="works"></p>
+        </div>
+        <div class="talk">
+          <p class="q" data-t="q1"></p><p class="a" data-t="a1"></p>
+          <p class="q" data-t="q2"></p><p class="a" data-t="a2"></p>
+          <p class="q" data-t="q3"></p><p class="a" data-t="a3"></p>
+          <small data-t="example"></small>
+        </div>
+        <div class="tools">
+          <h3 data-t="toolsTitle"></h3>
+          <dl><dt>list_listenings</dt><dd data-t="o1"></dd><dt>search_listenings</dt><dd data-t="o2"></dd><dt>read_listening</dt><dd data-t="o3"></dd><dt>list_interviews</dt><dd data-t="o4"></dd><dt>read_interview_document</dt><dd data-t="o5"></dd></dl>
+        </div>
+        <dl class="rules"><div><dt data-t="m1"></dt><dd data-t="m1p"></dd></div><div><dt data-t="m2"></dt><dd data-t="m2p"></dd></div></dl>
+      </div>
+    </section>
+
+    <section>
       <h2 data-t="usesTitle"></h2>
       <ul class="uses"><li><b data-t="u1"></b><span data-t="u1p"></span></li><li><b data-t="u2"></b><span data-t="u2p"></span></li><li><b data-t="u3"></b><span data-t="u3p"></span></li></ul>
     </section>
@@ -63,21 +99,6 @@
         <dl><dt data-t="d1"></dt><dd data-t="d1p"></dd><dt data-t="d2"></dt><dd data-t="d2p"></dd><dt data-t="d3"></dt><dd data-t="d3p"></dd><dt data-t="d4"></dt><dd data-t="d4p"></dd></dl>
       </div>
       <img src="media/overlay.png" width="960" height="1148" data-alt="overlayAlt" alt="">
-    </section>
-
-    <section>
-      <div class="memory">
-        <div>
-          <h2 data-t="askTitle"></h2>
-          <p class="sub" data-t="askText"></p>
-          <dl><dt data-t="m1"></dt><dd data-t="m1p"></dd><dt data-t="m2"></dt><dd data-t="m2p"></dd></dl>
-        </div>
-        <div class="talk">
-          <p class="q" data-t="q1"></p><p class="a" data-t="a1"></p>
-          <p class="q" data-t="q2"></p><p class="a" data-t="a2"></p>
-          <small data-t="example"></small>
-        </div>
-      </div>
     </section>
 
     <section class="pair flip">
