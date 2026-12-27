@@ -152,6 +152,7 @@ pub fn run(
     let meeting = options.meeting.is_some();
     let confidential = options.meeting.as_ref().is_some_and(|c| c.confidential);
     let live_at_start = options.live.enabled();
+    let interface = cfg.admin.interface.clone();
     let (tx, mut rx) = unbounded_channel::<UiEvent>();
 
     tauri::Builder::default()
@@ -271,6 +272,7 @@ pub fn run(
                 meeting,
                 confidential,
                 live: live_at_start,
+                language: interface,
                 quit: overlay.quit_shortcut.clone(),
             };
             tauri::async_runtime::spawn(async move {

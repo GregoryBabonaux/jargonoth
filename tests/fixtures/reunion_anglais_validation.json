@@ -1,0 +1,65 @@
+{
+ "name": "Réunion en anglais, validation",
+ "kind": "codir",
+ "description": "Jeu de validation en anglais, écrit avant la consigne. Personnes et entreprises inventées. expect : card (une carte est utile), none ou either. term : la carte doit contenir l'une de ces formes. keep : la ligne « À retenir » doit contenir chacun de ces éléments.",
+ "segments": [
+  {
+   "text": "Hi all, thanks for joining on short notice.",
+   "expect": "none"
+  },
+  {
+   "text": "Our net revenue retention dropped to 94 percent this quarter.",
+   "expect": "card",
+   "term": [
+    "retention",
+    "rétention",
+    "NRR"
+   ]
+  },
+  {
+   "text": "I sent the slides last night.",
+   "expect": "none"
+  },
+  {
+   "text": "If we draw on the revolver again, we might trip the leverage covenant.",
+   "expect": "card",
+   "term": [
+    "covenant",
+    "revolver"
+   ]
+  },
+  {
+   "text": "The buyer wants an earn-out on a third of the price.",
+   "expect": "card",
+   "term": [
+    "earn-out",
+    "earnout",
+    "earn out"
+   ]
+  },
+  {
+   "text": "Is anyone else hearing an echo?",
+   "expect": "none"
+  },
+  {
+   "text": "Fine, it's approved. Marcus freezes hiring until March.",
+   "expect": "card",
+   "keep": [
+    "Marcus"
+   ]
+  },
+  {
+   "text": "We should probably capitalize the development costs rather than expense them.",
+   "expect": "card",
+   "term": [
+    "capitaliz",
+    "capitalis",
+    "immobilis"
+   ]
+  },
+  {
+   "text": "Great, talk to you Monday.",
+   "expect": "none"
+  }
+ ]
+}

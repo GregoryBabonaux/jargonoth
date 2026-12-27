@@ -1,0 +1,60 @@
+{
+ "name": "Réunion en anglais",
+ "kind": "technique",
+ "description": "Jeu de réglage en anglais. Personnes et entreprises inventées. expect : card (une carte est utile), none ou either. term : la carte doit contenir l'une de ces formes. keep : la ligne « À retenir » doit contenir chacun de ces éléments.",
+ "segments": [
+  {
+   "text": "Morning everyone, can you all hear me?",
+   "expect": "none"
+  },
+  {
+   "text": "We're still seeing duplicate charges, because the payment endpoint isn't idempotent.",
+   "expect": "card",
+   "term": [
+    "idempoten"
+   ]
+  },
+  {
+   "text": "Yeah, I saw the ticket.",
+   "expect": "none"
+  },
+  {
+   "text": "My suggestion is to ship it behind a feature flag and turn it on for five percent of users first.",
+   "expect": "card",
+   "term": [
+    "feature flag"
+   ]
+  },
+  {
+   "text": "The nightly job got slower since we lost the materialized view.",
+   "expect": "card",
+   "term": [
+    "materialized view",
+    "vue matérialisée"
+   ]
+  },
+  {
+   "text": "Sorry, I was on mute.",
+   "expect": "none"
+  },
+  {
+   "text": "Okay, agreed then, Priya rolls back the release before Thursday.",
+   "expect": "card",
+   "keep": [
+    "Priya"
+   ]
+  },
+  {
+   "text": "We could add backpressure on the queue so the workers don't drown.",
+   "expect": "card",
+   "term": [
+    "backpressure",
+    "back pressure"
+   ]
+  },
+  {
+   "text": "Let's take five minutes.",
+   "expect": "none"
+  }
+ ]
+}

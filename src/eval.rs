@@ -174,8 +174,10 @@ pub async fn run(cfg: &Config, files: &[PathBuf], passes: u32, backend_name: &st
 
     for set in &sets {
         let context = (!set.context.trim().is_empty()).then_some(set.context.as_str());
-        let system =
-            prompt::system_prompt(cfg.assistant.style, cfg.assistant.detection, context, false);
+        let system = prompt::for_language(
+            prompt::system_prompt(cfg.assistant.style, cfg.assistant.detection, context, false),
+            &cfg.stt.language,
+        );
 
         // Un backend par jeu : le process claude est lié à son system prompt.
         let backend = match backend_name {

@@ -14,9 +14,6 @@
 
 Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers.
 
-> [!NOTE]
-> For now, Jargonoth only listens to and explains French. Help teaching it your language is welcome.
-
 <div align="center"><img src="site/media/demo-en.gif" alt="It devours the jargon. You finally keep up." width="825"></div>
 
 ## Its three hunting grounds
@@ -60,7 +57,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 
 ## Its weaknesses
 
-- It listens, explains and displays in French only.
+- It only listens, explains and shows its menus in English or French.
 - On Mac it compiles and its tests pass, but nobody has tried it yet.
 - Without an NVIDIA card, transcription on the computer is slow.
 - It hears the computer, not your microphone: your own sentences escape it.

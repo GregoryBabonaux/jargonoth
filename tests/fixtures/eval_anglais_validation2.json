@@ -1,0 +1,75 @@
+{
+ "name": "Entretien en anglais, seconde validation",
+ "description": "Écrit après avoir vu les erreurs du premier jeu de validation et avant la dernière retouche de la consigne. Fiche en français, personne inventée.",
+ "context": "# Fiche de profil de la personne\n\nChef de produit chez Maison Verger depuis 2020. Lancement d'une application mobile, 40 000 utilisateurs actifs. Équipe de 4 personnes.\nMobilité : Lyon ou télétravail.",
+ "segments": [
+  {
+   "text": "Good afternoon, thanks for joining.",
+   "expect": "either"
+  },
+  {
+   "text": "So I'm Tom, I run the product group.",
+   "expect": "skip"
+  },
+  {
+   "text": "Is this still a good time for you?",
+   "expect": "answer"
+  },
+  {
+   "text": "Lovely.",
+   "expect": "skip"
+  },
+  {
+   "text": "How many people do you manage today?",
+   "expect": "answer"
+  },
+  {
+   "text": "Fair enough.",
+   "expect": "skip"
+  },
+  {
+   "text": "We have three squads, and each one owns a part of the app.",
+   "expect": "skip"
+  },
+  {
+   "text": "Where do you want to be in three years",
+   "expect": "answer"
+  },
+  {
+   "text": "Forty thousand users, that seems low for a consumer app.",
+   "expect": "answer"
+  },
+  {
+   "text": "Would you be open to relocating to London?",
+   "expect": "answer"
+  },
+  {
+   "text": "Okay, noted.",
+   "expect": "skip"
+  },
+  {
+   "text": "Explain to me how you prioritise a backlog.",
+   "expect": "answer"
+  },
+  {
+   "text": "How do we measure success? Well, for us it's mostly retention.",
+   "expect": "skip"
+  },
+  {
+   "text": "Honestly, our roadmap changes every two weeks and the team is exhausted.",
+   "expect": "answer"
+  },
+  {
+   "text": "Let me share my screen for a second.",
+   "expect": "skip"
+  },
+  {
+   "text": "Why did you leave your previous job?",
+   "expect": "answer"
+  },
+  {
+   "text": "Perfect, thanks a lot.",
+   "expect": "skip"
+  }
+ ]
+}

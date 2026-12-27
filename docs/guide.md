@@ -57,6 +57,18 @@ La page Réglages fixe qui explique et qui repère les sujets, en réunion et en
 - Codex est lancé sans vos outils personnels (serveurs MCP, `notify`, extensions). Un fichier `~/.codex/AGENTS.md`, lui, reste lu : Réglages le signale.
 - « Non testé » veut dire que l'app n'a pas été mesurée avec ce modèle.
 
+## Langues
+
+Dans la page Réglages, « Dans quelles langues ? ». Les trois choix sont indépendants : on peut écouter une réunion en anglais et lire les explications en français.
+
+| Réglage | Choix | Dans `config.toml` |
+|---|---|---|
+| Ce que vous écoutez | français, anglais, automatique | `[stt] language` : `fr`, `en`, `auto` |
+| Les explications | français, anglais | `[meeting] language` : `fr`, `en` |
+| L'application, et les fiches et dossiers d'entretien | français, anglais | `[admin] interface` : `fr`, `en`, `auto` |
+
+En automatique, la transcription prend environ 0,2 s de plus par phrase sur une carte NVIDIA. Le modèle « Spécialisé français » ne convient pas pour écouter de l'anglais. En entretien, la réponse suit la langue de la question. Au premier lancement, les trois réglages prennent la langue de l'ordinateur : français, sinon anglais. L'aide en ligne de commande reste en français.
+
 ## Transcription : sur votre machine ou chez OpenRouter
 
 Le choix se fait dans la page Réglages. Il vaut pour les entretiens, les réunions et les vidéos, à partir de l'écoute suivante.
@@ -226,10 +238,10 @@ Le premier affiche la suggestion que l'app proposerait pour une phrase. Le secon
 | Section | À quoi ça sert |
 |---|---|
 | `[vad]` | découpage de la parole en segments |
-| `[stt]` | transcription : `backend` (`local` ou `openrouter`), modèle |
+| `[stt]` | transcription : `backend` (`local` ou `openrouter`), modèle, langue écoutée |
 | `[llm]` | backends, mode course, délai avant bascule |
 | `[assistant]` | fichier de contexte, fenêtre de transcript, pré-filtre local |
-| `[meeting]` | IA des réunions et vidéos, ses modèles, durée sur laquelle porte une carte |
+| `[meeting]` | IA des réunions et vidéos, ses modèles, langue des explications, durée sur laquelle porte une carte |
 | `[screen]` | capture d'écran : fenêtre, zone, taille |
 | `[overlay]` | fenêtre flottante et raccourcis |
 | `[admin]` | dossier des profils et sessions, modèle qui rédige les fiches |

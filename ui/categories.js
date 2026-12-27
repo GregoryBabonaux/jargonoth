@@ -11,11 +11,13 @@ const EXAMPLE = {
   ask: { label: "À demander", text: "Peut-on livrer l'export plus tard, pour garder la date prévue ?" },
   dig: { label: "À creuser", text: "Le client crée dix vraies factures avec le logiciel et compare le résultat avec sa comptabilité." },
 };
-const exampleFields = (dig) => [...EXAMPLE.fields, dig ? EXAMPLE.dig : EXAMPLE.ask];
+const exampleFields = (dig) => [...EXAMPLE.fields, dig ? EXAMPLE.dig : EXAMPLE.ask].map((f) => ({ ...f, text: t(f.text) }));
 
 /** Une explication (`title` : le sujet, si elle ne le dit pas), dessinée comme dans la petite fenêtre qui s'affiche pendant la visio. */
 function explained(fields, title = "") {
   const text = (label) => fields.find((f) => f.label === label)?.text;
+  /** Titre de la ligne, dans la langue de la carte. */
+  const lead = (label, french) => fields.find((f) => f.label === label)?.lead || french;
   const understand = text("À comprendre") ?? "";
   const cut = understand.indexOf(" = ");
   const box = el("div", { className: "explained" });
@@ -26,9 +28,9 @@ function explained(fields, title = "") {
   };
   add("", cut > 0 ? understand.slice(cut + 3) : understand);
   add("more", text("L'enjeu"));
-  add("last", text("À demander"), "Vous pourriez demander");
-  add("last", text("À creuser"), "Par exemple");
-  add("last", text("À retenir"), "Décision prise");
+  add("last", text("À demander"), lead("À demander", "Vous pourriez demander"));
+  add("last", text("À creuser"), lead("À creuser", "Par exemple"));
+  add("last", text("À retenir"), lead("À retenir", "Décision prise"));
   if (!box.childElementCount) box.append(el("p", { textContent: "Rien à expliquer dans cette phrase : Jargonoth n'afficherait rien." }));
   return box;
 }
@@ -44,10 +46,10 @@ function categoryRemoval({ id, name }, confirm) {
     try {
       await invoke("delete_category", { id });
       await show("demarrer");
-      say(`« ${name} » est supprimé.`, true);
+      say(t("« {} » est supprimé.", t(name)), true);
     } catch (error) { say(String(error)); }
   }, confirm);
-  button.title = `Supprimer ${name}`;
+  button.title = t("Supprimer {}", t(name));
   return button;
 }
 
@@ -76,11 +78,11 @@ async function showStart() {
     let detail = "";
     if (c.confidential) {
       detail = el("small", { className: "with", innerHTML: LOCK });
-      detail.append(online ? "Confidentiel : choisissez la transcription sur cet ordinateur dans Réglages" : "Confidentiel : rien n'est enregistré");
+      detail.append(t(online ? "Confidentiel : choisissez la transcription sur cet ordinateur dans Réglages" : "Confidentiel : rien n'est enregistré"));
     }
     return el("li", {}, tile(c.name, c.description, listen(c.id), detail, blocked),
       el("div", { className: "edit" },
-        el("button", { className: "btn quiet", type: "button", textContent: "Modifier", ariaLabel: `Modifier ${c.name}`, onclick: () => show("categorie", c.id) }),
+        el("button", { className: "btn quiet", type: "button", textContent: "Modifier", ariaLabel: t("Modifier {}", t(c.name)), onclick: () => show("categorie", c.id) }),
         categoryRemoval(c, "Confirmer")));
   };
   const actions = el("div", { className: "row" },
@@ -101,7 +103,7 @@ async function showStart() {
     el("p", { className: "said" }, "Quelqu'un dit : ", el("q", { textContent: EXAMPLE.said })),
     perched(explained(exampleFields(false))),
     el("p", { className: "legend", textContent: "Dans une petite fenêtre, par-dessus la visio ou la vidéo, quand vous cliquez sur « Expliquer », ou de lui-même si vous activez les explications automatiques." }),
-    el("p", { className: "legend" }, `Explications par ${PROVIDERS[ready.usual][0]}, son transcrit ${voice}. `,
+    el("p", { className: "legend" }, t("Explications par {}, son transcrit {}. ", PROVIDERS[ready.usual][0], t(voice)),
       el("button", { className: "btn quiet", type: "button", textContent: "Changer", onclick: () => show("reglages") })));
   if (!known.trim()) {
     guide.append(el("p", { className: "legend" }, "Pour qu'il n'explique pas ce que vous savez déjà, ",
@@ -131,8 +133,8 @@ async function showCategory(id) {
 
   const question = (title, why, input) => el("div", { className: "question" },
     el("label", {}, el("span", { textContent: title }), el("small", { className: "why", textContent: why }), input));
-  const name = el("input", { className: "line", value: before.name, maxLength: 60, required: true, placeholder: "Point client" });
-  const description = el("input", { className: "line", value: before.description, maxLength: 120, placeholder: "Suivi de projet du jeudi" });
+  const name = el("input", { className: "line", value: t(before.name), maxLength: 60, required: true, placeholder: "Point client" });
+  const description = el("input", { className: "line", value: t(before.description), maxLength: 120, placeholder: "Suivi de projet du jeudi" });
   const instructions = el("textarea", { className: "known", value: before.instructions, maxLength: 2000, rows: 5,
     placeholder: "Je suis chef de projet, pas développeur. Explique surtout les délais, le budget et le contrat." });
   const ends = el("fieldset", { className: "question" },
@@ -150,7 +152,7 @@ async function showCategory(id) {
     dig: $("input[value=dig]", ends).checked, confidential: secret.checked });
 
   // ---- l'aperçu
-  const said = el("textarea", { className: "known", rows: 3, value: EXAMPLE.said, maxLength: 1000 });
+  const said = el("textarea", { className: "known", rows: 3, value: t(EXAMPLE.said), maxLength: 1000 });
   const card = el("div", { ariaLive: "polite" });
   const status = el("p", { className: "legend" });
   const attempt = el("button", { className: "btn", type: "button", textContent: "Voir l'explication" });
@@ -158,9 +160,9 @@ async function showCategory(id) {
   const drawExample = () => {
     tried = false;
     card.replaceChildren(explained(exampleFields(read().dig)));
-    status.textContent = "Exemple tout prêt. Changez la phrase ou vos consignes, puis cliquez pour voir la vraie explication.";
+    status.textContent = t("Exemple tout prêt. Changez la phrase ou vos consignes, puis cliquez pour voir la vraie explication.");
   };
-  const stale = () => { status.textContent = tried ? "Vous avez changé quelque chose : cliquez à nouveau pour voir la différence." : "Cliquez pour voir la vraie explication, avec votre phrase et vos consignes."; };
+  const stale = () => { status.textContent = t(tried ? "Vous avez changé quelque chose : cliquez à nouveau pour voir la différence." : "Cliquez pour voir la vraie explication, avec votre phrase et vos consignes."); };
   for (const input of [said, instructions]) input.oninput = stale;
   ends.onchange = () => {
     drawExample();
@@ -171,7 +173,7 @@ async function showCategory(id) {
     const trial = await invoke("try_category", { category: read(), said: said.value.trim() });
     card.replaceChildren(explained(trial.fields));
     tried = true;
-    status.textContent = `Obtenu en ${seconds(trial.card_ms)}. ${trial.subject ? `En mode automatique, il aurait repéré : ${trial.subject}.` : "En mode automatique, il n'aurait rien signalé ici."}`;
+    status.textContent = `${t("Obtenu en {}.", seconds(trial.card_ms))} ${trial.subject ? t("En mode automatique, il aurait repéré : {}.", trial.subject) : t("En mode automatique, il n'aurait rien signalé ici.")}`;
   });
   drawExample();
 
@@ -193,13 +195,13 @@ async function showCategory(id) {
     event.preventDefault();
     if (before.confidential && !secret.checked && !saveButton.dataset.armed) {
       saveButton.dataset.armed = "1";
-      saveButton.textContent = "Confirmer : ce contenu n'est plus confidentiel";
+      saveButton.textContent = t("Confirmer : ce contenu n'est plus confidentiel");
       return;
     }
     try {
       await invoke("save_category", { category: read() });
       await show("demarrer");
-      say(`« ${name.value.trim()} » est ${id ? "enregistré" : "ajouté"}.`, true);
+      say(t(id ? "« {} » est enregistré." : "« {} » est ajouté.", name.value.trim()), true);
     } catch (error) { say(String(error)); }
   };
 

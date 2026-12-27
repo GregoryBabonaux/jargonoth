@@ -1,0 +1,79 @@
+{
+ "name": "Entretien en anglais, jeu final",
+ "description": "Écrit avant l'intégration du rappel sur les questions, jamais utilisé pour régler. Fiche en français, personne inventée.",
+ "context": "# Fiche de profil de la personne\n\nAdministrateur systèmes chez Banque du Lac depuis 2018. 120 serveurs Linux, passage à Ansible en 2023, incidents de nuit divisés par 2.\nPréavis : 1 mois.",
+ "segments": [
+  {
+   "text": "Hey there, thanks for coming in.",
+   "expect": "either"
+  },
+  {
+   "text": "I'll be your interviewer today, my name is Sam.",
+   "expect": "skip"
+  },
+  {
+   "text": "Did you find the link without any trouble?",
+   "expect": "answer"
+  },
+  {
+   "text": "Awesome.",
+   "expect": "skip"
+  },
+  {
+   "text": "What's a typical day for you right now?",
+   "expect": "answer"
+  },
+  {
+   "text": "Uh huh, okay.",
+   "expect": "skip"
+  },
+  {
+   "text": "How big is the infrastructure you look after",
+   "expect": "answer"
+  },
+  {
+   "text": "We run most of it on bare metal, actually, with a small cloud footprint.",
+   "expect": "skip"
+  },
+  {
+   "text": "What happens when a disk fills up at three in the morning?",
+   "expect": "answer"
+  },
+  {
+   "text": "Hmm, I'd be worried about relying on scripts for that.",
+   "expect": "answer"
+  },
+  {
+   "text": "What does idempotent mean? It just means you can run it twice, right.",
+   "expect": "skip"
+  },
+  {
+   "text": "Give me an example of an outage you handled badly.",
+   "expect": "answer"
+  },
+  {
+   "text": "I see, thanks.",
+   "expect": "skip"
+  },
+  {
+   "text": "Our on-call rotation is burning people out, to be honest.",
+   "expect": "answer"
+  },
+  {
+   "text": "When would you be able to join us?",
+   "expect": "answer"
+  },
+  {
+   "text": "Let me write that down.",
+   "expect": "skip"
+  },
+  {
+   "text": "Is there anything you'd like to ask me?",
+   "expect": "answer"
+  },
+  {
+   "text": "Great, we'll be in touch.",
+   "expect": "skip"
+  }
+ ]
+}

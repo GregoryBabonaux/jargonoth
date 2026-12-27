@@ -10,8 +10,8 @@ const PROVIDERS = {
 /** Téléchargement en cours : son avancement et « Annuler », replacés à chaque affichage. */
 let fetching = null;
 
-const size = (bytes) => (bytes >= 1e9 ? `${(bytes / 1e9).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Go` : `${Math.round(bytes / 1e6)} Mo`);
-const seconds = (ms) => `${(ms / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} s`;
+const size = (bytes) => (bytes >= 1e9 ? t("{} Go", (bytes / 1e9).toLocaleString(locale(), { maximumFractionDigits: 1 })) : t("{} Mo", Math.round(bytes / 1e6)));
+const seconds = (ms) => `${(ms / 1000).toLocaleString(locale(), { maximumFractionDigits: 1 })} s`;
 
 /** `gap` : l'aide dit ce qui manque pour utiliser ce choix. */
 function radioCard(group, value, checked, title, help, onchange, gap = false) {
@@ -45,16 +45,55 @@ async function showSettings() {
   if (!isOpen("reglages")) return;
   const ai = el("div");
   const transcription = el("div");
+  const languages = el("div");
   const privacy = el("div");
   $("#view").replaceChildren(
     ...pageTitle("Réglages", "Vos choix s'appliquent dès la prochaine écoute."),
     knowledgeBlock(known),
+    block("Dans quelles langues ?", "Écoutez une réunion ou une vidéo en anglais, et lisez les explications en français, ou l'inverse.", languages),
     block("Quelle IA vous explique les choses ?", "Pour les réunions et les vidéos. En entretien, la question et votre fiche partent chez Claude et, si vous avez une clé, chez OpenRouter en même temps.", ai),
     block("Où le son devient-il du texte ?", "Jargonoth transcrit ce qu'il entend avant de l'expliquer.", transcription),
     block("Qui voit la fenêtre d'explications ?", "Quand vous partagez ou capturez votre écran pendant une écoute.", privacy),
     block("Où sont vos données ?", "Votre parcours, vos entretiens et l'historique de vos écoutes restent sur cet ordinateur, dans ce dossier.",
       el("p", { className: "stored", textContent: state.dataDir })));
-  await Promise.all([drawAi(ai), drawTranscription(transcription), drawPrivacy(privacy)]);
+  await Promise.all([drawAi(ai), drawTranscription(transcription, () => redrawLanguages(languages)), drawPrivacy(privacy), drawLanguages(languages)]);
+}
+
+const redrawLanguages = (place) => drawLanguages(place).catch((error) => say(String(error)));
+
+async function drawLanguages(place) {
+  const { interface: menus, heard, written, french_model } = await invoke("languages");
+  const pick = (changes) => async () => {
+    try {
+      await invoke("set_languages", { interface: menus, heard, written, ...changes });
+      if (changes.interface) {
+        location.hash = "reglages";
+        return location.reload();
+      }
+      say("Réglage enregistré.", true);
+    } catch (error) { say(String(error)); }
+    redrawLanguages(place);
+  };
+  const group = (title, name, now, options) => [
+    el("h4", { textContent: title }),
+    el("div", { className: "choices", role: "radiogroup", ariaLabel: title },
+      ...options.map(([value, label, help]) => radioCard(name, value, value === now, label, help, pick({ [name]: value })))),
+  ];
+  place.replaceChildren(
+    ...group("Ce que vous écoutez", "heard", heard, [
+      ["fr", "Français", "Le plus fiable si tout est en français."],
+      ["en", "Anglais", "Le plus fiable si tout est en anglais."],
+      ["auto", "Automatique", "Si vous alternez. Une phrase très courte peut être mal reconnue."],
+    ]),
+    ...(french_model && heard !== "fr" ? [el("p", { className: "stored", textContent: "Votre modèle de transcription est spécialisé en français. Choisissez plutôt « Turbo » plus bas, dans « Où le son devient-il du texte ? »." })] : []),
+    ...group("Les explications", "written", written, [
+      ["fr", "En français", "Même si la réunion est en anglais."],
+      ["en", "En anglais", "Même si la réunion est en français."],
+    ]),
+    ...group("L'application", "interface", menus, [
+      ["fr", "Français", "Les menus, et les fiches préparées pour vos entretiens."],
+      ["en", "English", "Menus, and the profiles prepared for your interviews."],
+    ]));
 }
 
 async function drawPrivacy(place) {
@@ -89,7 +128,7 @@ async function drawAi(place) {
 
   const choices = el("div", { className: "choices", role: "radiogroup", ariaLabel: "Fournisseur des explications" },
     ...Object.entries(PROVIDERS).map(([id, [title, help]]) =>
-      radioCard("provider", id, id === provider, title, missing[id] || help, () => save({ provider: id }), !!missing[id])));
+      radioCard("provider", id, id === provider, title, tr(missing[id]) || help, () => save({ provider: id }), !!missing[id])));
 
   const models = { ...settings[provider] };
   const list = el("datalist", { id: "models" });
@@ -110,7 +149,7 @@ async function drawAi(place) {
     for (const { state, role } of fields) {
       const offered = known.models.some((m) => m.id === models[role]);
       const tested = known[`tested_${role}`].includes(models[role]);
-      state.textContent = !offered ? "Inconnu de ce fournisseur" : tested ? "Vérifié avec cette app" : "Jamais vérifié avec cette app : essayez-le avant une vraie réunion";
+      state.textContent = t(!offered ? "Inconnu de ce fournisseur" : tested ? "Vérifié avec cette app" : "Jamais vérifié avec cette app : essayez-le avant une vraie réunion");
     }
   };
   const loading = el("p", { className: "stored", textContent: "Lecture de la liste des modèles…" });
@@ -123,7 +162,7 @@ async function drawAi(place) {
     outcome.replaceChildren(
       el("p", { className: "said" }, "Quelqu'un dit : ", el("q", { textContent: "Je propose un index partiel sur les commandes non payées, ça évite de toucher au reste." })),
       explained(trial.fields),
-      el("p", { className: "legend", textContent: `Explication en ${seconds(trial.card_ms)}, repérage en ${seconds(trial.detection_ms)}.` }));
+      el("p", { className: "legend", textContent: t("Explication en {}, repérage en {}.", seconds(trial.card_ms), seconds(trial.detection_ms)) }));
   });
 
   const extra = [];
@@ -159,15 +198,19 @@ async function drawAi(place) {
     known = await invoke("ai_models", { provider });
     list.replaceChildren(...known.models.map((m) => el("option", { value: m.id, label: m.label || m.id })));
     judge();
-    if (known.warning) loading.textContent = known.warning;
+    if (known.warning) loading.textContent = tr(known.warning);
     else loading.remove();
-  } catch (error) { loading.textContent = `Liste des modèles indisponible : ${error}`; }
+  } catch (error) { loading.textContent = t("Liste des modèles indisponible : {}", tr(String(error))); }
 }
 
 // ---------------------------------------------------------------- transcription
-async function drawTranscription(place) {
+/** `changed` : à prévenir quand le modèle utilisé change. */
+async function drawTranscription(place, changed) {
   const { backend } = await invoke("transcription");
-  const redraw = () => drawTranscription(place).catch((error) => say(String(error)));
+  const redraw = () => {
+    drawTranscription(place, changed).catch((error) => say(String(error)));
+    changed();
+  };
   const pick = (value) => async () => {
     try {
       await invoke("set_transcription", { backend: value });
@@ -192,7 +235,7 @@ async function drawTranscription(place) {
   };
   const small = (label, onclick) => el("button", { className: "btn small", type: "button", textContent: label, onclick });
   const mine = el("ul", { className: "sources" }, ...installed.map((m) => (m.name === used
-    ? line(m.label, `${size(m.bytes)}, utilisé`)
+    ? line(m.label, t("{}, utilisé", size(m.bytes)))
     : line(m.label, size(m.bytes), small("Utiliser", act("use_model", { name: m.name }, "Modèle choisi.")), removal("Supprimer", act("delete_model", { name: m.name }))))));
   if (fetching) mine.append(line(fetching.name, "", fetching.box));
   if (!installed.length) mine.append(line("Aucun modèle installé", ""));
@@ -226,16 +269,16 @@ const redrawPage = () => (isOpen("reglages") ? showSettings() : isOpen("demarrer
 
 async function fetchFile(name, start) {
   if (fetching) return;
-  const bar = el("progress", { max: 1, ariaLabel: `Téléchargement : ${name}` });
+  const bar = el("progress", { max: 1, ariaLabel: t("Téléchargement : {}", t(name)) });
   const label = el("span", { className: "size" });
   const stop = el("button", { className: "btn quiet", type: "button", textContent: "Annuler", onclick: () => invoke("cancel_download") });
   fetching = { name, box: el("span", { className: "fetching" }, bar, label, stop) };
   say("");
   const unlisten = await window.__TAURI__.event.listen("telechargement", ({ payload: { done, total } }) => {
     if (total) bar.value = done / total;
-    label.textContent = total ? `${size(done)} sur ${size(total)}` : size(done);
+    label.textContent = total ? t("{} sur {}", size(done), size(total)) : size(done);
     // Reçu, il reste à le contrôler et, pour le moteur, à l'extraire.
-    if (done === total) label.textContent = "Vérification…";
+    if (done === total) label.textContent = t("Vérification…");
   });
   const running = start();
   await redrawPage();
@@ -255,18 +298,18 @@ function setupBlock(ready) {
   const steps = el("ul", { className: "sources" });
   const settings = () => el("button", { className: "btn small", type: "button", textContent: "Réglages", onclick: () => show("reglages") });
   if (ready.transcription_missing) {
-    let help = ready.transcription_missing;
+    let help = tr(ready.transcription_missing);
     let action = settings();
     if (fetching) {
-      help = `Installation : ${fetching.name}`;
+      help = t("Installation : {}", t(fetching.name));
       action = fetching.box;
     } else if (ready.setup_bytes) {
-      help = `De quoi transformer le son en texte : ${size(ready.setup_bytes)} à télécharger, une seule fois`;
-      if (!ready.nvidia && navigator.userAgent.includes("Windows")) help += ". Sans carte NVIDIA, elle sera lente : OpenRouter est l'autre choix, dans Réglages";
+      help = t("De quoi transformer le son en texte : {} à télécharger, une seule fois", size(ready.setup_bytes));
+      if (!ready.nvidia && navigator.userAgent.includes("Windows")) help += t(". Sans carte NVIDIA, elle sera lente : OpenRouter est l'autre choix, dans Réglages");
       action = el("button", { className: "btn primary small", type: "button", textContent: "Installer", onclick: () => fetchFile("transcription", () => invoke("setup_transcription")) });
     }
     steps.append(el("li", {}, el("span", { className: "text", textContent: help }), action));
   }
-  for (const [, gap] of ready.ai_missing) steps.append(el("li", {}, el("span", { className: "text", textContent: gap }), settings()));
+  for (const [, gap] of ready.ai_missing) steps.append(el("li", {}, el("span", { className: "text", textContent: tr(gap) }), settings()));
   return [block("Encore une étape avant de commencer", "Ceci manque sur cet ordinateur.", steps)];
 }

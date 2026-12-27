@@ -573,7 +573,10 @@ async fn suggest(
     let system = match system_file {
         Some(path) => std::fs::read_to_string(path)
             .with_context(|| format!("lecture de {}", path.display()))?,
-        None => prompt::system_prompt(cfg.assistant.style, cfg.assistant.detection, context, false),
+        None => prompt::for_language(
+            prompt::system_prompt(cfg.assistant.style, cfg.assistant.detection, context, false),
+            &cfg.stt.language,
+        ),
     };
     if dump_system {
         println!("{system}");

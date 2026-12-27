@@ -12,7 +12,7 @@ use futures::StreamExt;
 use tokio::sync::Notify;
 
 use crate::categories::Category;
-use crate::config::Config;
+use crate::config::{Config, Written};
 use crate::llm::ai::Ai;
 use crate::llm::{LlmBackend, LlmEvent, Prompt};
 
@@ -148,7 +148,7 @@ impl Detector {
         let provider = cfg.meeting.provider_for(category.confidential);
         Ok(Self {
             backend: Ai::alone(cfg, provider, &cfg.meeting.models(provider).detection)?,
-            system: system_prompt(category),
+            system: system_prompt(category, cfg.meeting.language),
             live,
             pending: Vec::new(),
             signalled: Vec::new(),
@@ -236,12 +236,16 @@ impl Detector {
     }
 }
 
-fn system_prompt(category: &Category) -> String {
+fn system_prompt(category: &Category, language: Written) -> String {
+    let base = match language {
+        Written::Fr => SYSTEM.to_string(),
+        Written::En => format!("{SYSTEM}\nÉcris le sujet en anglais, après « SUJET : »."),
+    };
     if category.instructions.is_empty() {
-        return SYSTEM.to_string();
+        return base;
     }
     format!(
-        "{SYSTEM}\n\nCONSIGNES DE LA PERSONNE pour ce type d'écoute ({}). Elles précisent quoi \
+        "{base}\n\nCONSIGNES DE LA PERSONNE pour ce type d'écoute ({}). Elles précisent quoi \
          signaler ; la réponse garde la forme ci-dessus :\n{}",
         category.name, category.instructions
     )
@@ -258,10 +262,21 @@ fn prompt(system: &str, profile: &str, signalled: &str, earlier: &str, last: &st
 }
 
 /// Un repérage isolé, pour essayer un modèle.
-pub async fn detect_once(ai: &Ai, category: &Category, line: &str) -> Result<Option<String>> {
+pub async fn detect_once(
+    ai: &Ai,
+    category: &Category,
+    language: Written,
+    line: &str,
+) -> Result<Option<String>> {
     let raw = ask(
         ai,
-        prompt(&system_prompt(category), "non renseigné", "rien", "", line),
+        prompt(
+            &system_prompt(category, language),
+            "non renseigné",
+            "rien",
+            "",
+            line,
+        ),
     )
     .await?;
     Ok(parse_subject(&raw))
@@ -286,9 +301,10 @@ mod tests {
     #[test]
     fn instructions_reach_the_detection() {
         let mut category = categories::originals().remove(0);
-        assert_eq!(system_prompt(&category), SYSTEM);
+        assert_eq!(system_prompt(&category, Written::Fr), SYSTEM);
+        assert!(system_prompt(&category, Written::En).contains("en anglais"));
         category.instructions = "Signale les délais.".into();
-        assert!(system_prompt(&category).ends_with("Signale les délais."));
+        assert!(system_prompt(&category, Written::Fr).ends_with("Signale les délais."));
     }
 
     #[test]

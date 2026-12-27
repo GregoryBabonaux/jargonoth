@@ -15,7 +15,7 @@
 Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor.
 
 > [!NOTE]
-> Bisher hört und erklärt Jargonoth nur Französisch. Hilfe beim Beibringen deiner Sprache ist willkommen.
+> Bisher versteht und erklärt Jargonoth nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen. Hilfe beim Beibringen deiner Sprache ist willkommen.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="Es frisst den Jargon. Du kommst endlich mit." width="825"></div>
 
@@ -60,7 +60,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 
 ## Seine Schwächen
 
-- Es hört, erklärt und zeigt alles nur auf Französisch.
+- Es versteht und erklärt nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen.
 - Auf dem Mac kompiliert es und die Tests laufen durch, aber noch niemand hat es ausprobiert.
 - Ohne NVIDIA-Karte ist die Transkription auf dem Computer langsam.
 - Es hört den Computer, nicht dein Mikrofon: Deine eigenen Sätze entgehen ihm.

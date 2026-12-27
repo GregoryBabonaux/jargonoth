@@ -1,0 +1,75 @@
+{
+ "name": "Entretien en anglais",
+ "description": "Jeu de réglage, écrit avant tout réglage. Interlocuteur anglophone, personne inventée. expect : answer, skip ou either (hors calcul).",
+ "context": "",
+ "segments": [
+  {
+   "text": "Hi, thanks for taking the time today.",
+   "expect": "either"
+  },
+  {
+   "text": "I'm Laura, I lead the platform team here.",
+   "expect": "skip"
+  },
+  {
+   "text": "Can you hear me okay?",
+   "expect": "answer"
+  },
+  {
+   "text": "Great, perfect.",
+   "expect": "skip"
+  },
+  {
+   "text": "So, to start, could you walk me through your last project?",
+   "expect": "answer"
+  },
+  {
+   "text": "Got it, that makes sense.",
+   "expect": "skip"
+  },
+  {
+   "text": "Our stack is mostly TypeScript and Postgres, with a bit of Go.",
+   "expect": "skip"
+  },
+  {
+   "text": "How would you prevent two workers from processing the same job",
+   "expect": "answer"
+  },
+  {
+   "text": "Right, exactly.",
+   "expect": "skip"
+  },
+  {
+   "text": "And why not just use a lock in Redis?",
+   "expect": "answer"
+  },
+  {
+   "text": "I'm not convinced that scales, honestly.",
+   "expect": "answer"
+  },
+  {
+   "text": "Tell me about a time you disagreed with your manager.",
+   "expect": "answer"
+  },
+  {
+   "text": "Okay, let's move on.",
+   "expect": "skip"
+  },
+  {
+   "text": "What's the difference between a process and a thread? Well, basically a process has its own memory, so",
+   "expect": "skip"
+  },
+  {
+   "text": "We've been struggling with flaky tests for months, and nobody owns the problem.",
+   "expect": "answer"
+  },
+  {
+   "text": "We'll get back to you by the end of next week.",
+   "expect": "either"
+  },
+  {
+   "text": "Do you have any questions for me?",
+   "expect": "answer"
+  }
+ ]
+}

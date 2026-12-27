@@ -1,0 +1,53 @@
+{
+ "name": "Direct en anglais",
+ "kind": "technique",
+ "description": "Repérage dans une réunion en anglais, jeu de réglage. Personnes et entreprises inventées. Mêmes étiquettes que direct_technique.json.",
+ "profil": "Chef de projet, à l'aise avec la gestion de projet et Excel. Connaît mal le vocabulaire des développeurs.",
+ "segments": [
+  {
+   "text": "Hey, good to see everyone."
+  },
+  {
+   "text": "So the sprint ends Friday and we're a bit behind schedule.",
+   "connu": [
+    "sprint"
+   ]
+  },
+  {
+   "text": "The main issue is a race condition in the checkout, two requests update the same order.",
+   "expliquer": [
+    "race condition"
+   ]
+  },
+  {
+   "text": "Right, that makes sense."
+  },
+  {
+   "text": "I updated the Gantt chart and the budget sheet.",
+   "connu": [
+    "gantt"
+   ]
+  },
+  {
+   "text": "We also want to put a reverse proxy in front of the old service.",
+   "expliquer": [
+    "proxy"
+   ]
+  },
+  {
+   "text": "How long would that take?"
+  },
+  {
+   "text": "Maybe three days, four at most."
+  },
+  {
+   "text": "And we need to rotate the secrets, the API keys are two years old.",
+   "libre": [
+    "secret|key|rotat"
+   ]
+  },
+  {
+   "text": "Alright, let's grab lunch."
+  }
+ ]
+}

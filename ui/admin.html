@@ -18,15 +18,18 @@
   </div>
 </main>
 
+<script src="langue.js"></script>
 <script src="reglages.js"></script>
 <script src="categories.js"></script>
 <script src="historique.js"></script>
 <script>
 const invoke = (command, args) => window.__TAURI__.core.invoke(command, args);
 const $ = (selector, root = document) => root.querySelector(selector);
+/** Les textes de l'app passés ici sont traduits ; ceux de la personne ne sont pas dans le dictionnaire. */
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
-  for (const child of children) node.append(child);
+  for (const key of ["textContent", "placeholder", "ariaLabel", "title"]) if (typeof props[key] === "string") node[key] = t(props[key]);
+  for (const child of children) node.append(typeof child === "string" ? t(child) : child);
   return node;
 };
 
@@ -48,7 +51,7 @@ function say(text, ok = false) {
   clearTimeout(fading);
   if (text && ok) fading = setTimeout(() => say(""), 5000);
   const box = $("#message");
-  $("span", box).textContent = text;
+  $("span", box).textContent = tr(text);
   box.className = text ? (ok ? "show ok" : "show") : "";
 }
 $("#dismiss").onclick = () => say("");
@@ -58,7 +61,7 @@ async function during(button, label, action) {
   const before = button.textContent;
   button.disabled = true;
   button.classList.add("busy");
-  button.textContent = label;
+  button.textContent = t(label);
   try {
     return await action();
   } catch (error) {
@@ -81,7 +84,7 @@ async function refresh() {
 function drawMenu() {
   $("#menu").replaceChildren(...Object.entries(VIEWS).map(([view, label]) => {
     const button = el("button", { type: "button", innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[view]}"/></svg>`, onclick: () => show(view) });
-    button.append(label);
+    button.append(t(label));
     button.setAttribute("aria-current", view === (PARENT[state.view] ?? state.view) ? "page" : "false");
     return el("li", {}, button);
   }));
@@ -111,11 +114,12 @@ const pageTitle = (title, lede) => [
 
 /** Suppression en deux clics, sans boîte de dialogue. */
 function removal(label, action, confirm = "Confirmer la suppression") {
+  label = t(label);
   const button = el("button", { className: "btn quiet danger", type: "button", textContent: label });
   button.onclick = async () => {
     if (button.dataset.armed) return action();
     button.dataset.armed = "1";
-    button.textContent = confirm;
+    button.textContent = t(confirm);
     setTimeout(() => { delete button.dataset.armed; button.textContent = label; }, 4000);
   };
   return button;
@@ -177,7 +181,7 @@ async function showProfile(slug) {
     sources.append(el("li", {},
       el("span", { className: "kind", textContent: source.kind }),
       el("span", { className: "name", textContent: source.title, title: source.origin }),
-      el("span", { className: "size", textContent: `${source.chars.toLocaleString("fr-FR")} caractères` }),
+      el("span", { className: "size", textContent: t("{} caractères", source.chars.toLocaleString(locale())) }),
       removal("Retirer", async () => {
         await invoke("remove_source", { profile: slug, id: source.id });
         await refresh();
@@ -196,7 +200,7 @@ async function showProfile(slug) {
         const data = await toBase64(file);
         await invoke("add_file", { profile: slug, name: file.name, data });
       } catch (error) {
-        say(`${file.name} : ${error}`);
+        say(`${file.name} : ${tr(String(error))}`);
       }
     }
     await refresh();
@@ -274,7 +278,7 @@ function toBase64(file) {
 async function showSessions() {
   const list = el("ul", { className: "cards" }, ...state.sessions.map((s) => {
     const owner = state.profiles.find((p) => p.slug === s.profile);
-    const detail = [state.profiles.length > 1 && owner?.name, s.dossier_chars ? "dossier prêt" : "à préparer"].filter(Boolean).join(", ");
+    const detail = [state.profiles.length > 1 && owner?.name, t(s.dossier_chars ? "dossier prêt" : "à préparer")].filter(Boolean).join(", ");
     return el("li", {}, el("button", { className: "card", type: "button", onclick: () => show("entretiens", s.slug) },
       el("strong", { textContent: s.title }), el("small", { textContent: detail })));
   }));
@@ -299,10 +303,10 @@ async function showSessions() {
   const mine = el("ul", { className: "cards" }, ...state.profiles.map((p) => el("li", {},
     el("button", { className: "card", type: "button", onclick: () => show("parcours", p.slug) },
       el("strong", { textContent: p.name }),
-      el("small", { textContent: `${p.sources.length} document${p.sources.length > 1 ? "s" : ""}, ${p.fiche_chars ? "fiche prête" : "fiche à rédiger avant votre premier entretien"}` })))));
+      el("small", { textContent: `${p.sources.length} document${p.sources.length > 1 ? "s" : ""}, ${t(p.fiche_chars ? "fiche prête" : "fiche à rédiger avant votre premier entretien")}` })))));
   const title = el("input", { className: "line", placeholder: "Poste, entreprise", ariaLabel: "Titre du nouvel entretien", required: true });
   const owner = el("select", { className: "line", ariaLabel: "Parcours du nouvel entretien", hidden: state.profiles.length < 2 },
-    ...state.profiles.map((p) => el("option", { value: p.slug, textContent: `pour ${p.name}` })));
+    ...state.profiles.map((p) => el("option", { value: p.slug, textContent: t("pour {}", p.name) })));
   const form = el("form", { className: "new" }, title, owner, el("button", { className: "btn", textContent: "Créer l'entretien" }));
   form.onsubmit = async (event) => {
     event.preventDefault();
@@ -334,10 +338,10 @@ async function showSession(slug) {
       show("entretiens");
     }));
   const lede = el("p", { className: "lede", textContent: profile
-    ? `Entretien préparé pour ${profile.name}.`
+    ? t("Entretien préparé pour {}.", profile.name)
     : "Le parcours utilisé pour cet entretien a été supprimé." });
   if (profile && !profile.fiche_chars) {
-    lede.append(" Il manque sa fiche : ", el("button", { className: "btn quiet", type: "button", textContent: "rédigez-la d'abord", onclick: () => show("parcours", profile.slug) }));
+    lede.append(t(" Il manque sa fiche : "), el("button", { className: "btn quiet", type: "button", textContent: "rédigez-la d'abord", onclick: () => show("parcours", profile.slug) }));
   }
 
   // étape 1 : fiche de poste
@@ -425,6 +429,15 @@ async function showSession(slug) {
 }
 
 // ---------------------------------------------------------------- ouverture
+/** Au tout premier lancement, prend la langue de l'ordinateur. */
+async function startLanguage() {
+  const now = await invoke("languages");
+  if (now.interface === "auto") {
+    now.interface = navigator.language.startsWith("fr") ? "fr" : "en";
+    await invoke("set_languages", { interface: now.interface, heard: now.interface, written: now.interface });
+  }
+  speak(now.interface);
+}
 // Fin d'une écoute : la fenêtre revient, avec ce qui l'a interrompue le cas échéant.
 window.__TAURI__.event.listen("retour", async ({ payload }) => {
   if (payload) say(payload);
@@ -432,10 +445,12 @@ window.__TAURI__.event.listen("retour", async ({ payload }) => {
   // « Je connais déjà » a pu compléter ce que la page affiche.
   else if (state.view === "demarrer") show("demarrer");
 });
-refresh()
-  .then(() => show("demarrer"))
+startLanguage()
+  .then(refresh)
+  // Après un changement de langue, la page se recharge et revient aux réglages.
+  .then(() => show(VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "demarrer"))
   .then(() => invoke("startup_error"))
-  .then((error) => { if (error) say(`Réglages illisibles, valeurs par défaut utilisées. ${error}`); })
+  .then((error) => { if (error) say(t("Réglages illisibles, valeurs par défaut utilisées. {}", error)); })
   .catch((error) => say(String(error)));
 </script>
 </body>

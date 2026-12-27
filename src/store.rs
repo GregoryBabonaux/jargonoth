@@ -155,6 +155,12 @@ fn write_text(path: &Path, text: &str) -> Result<()> {
     std::fs::write(path, text).with_context(|| format!("écriture de {}", path.display()))
 }
 
+/// Titre de la dernière section d'une fiche, dans chaque langue.
+const UNKNOWNS: [&str; 2] = [
+    "## Ce que les documents ne disent pas",
+    "## What the documents do not say",
+];
+
 /// Sépare la fiche de sa dernière section, « Ce que les documents ne disent pas ».
 ///
 /// Dans cette section, une ligne est complétée quand la personne a écrit quelque chose après
@@ -162,7 +168,7 @@ fn write_text(path: &Path, text: &str) -> Result<()> {
 /// restent des informations inconnues, quelle que soit la façon dont le modèle les a écrites
 /// (avec ou sans case à cocher).
 fn split_unknowns(fiche: &str) -> (String, String) {
-    let Some(start) = fiche.find("## Ce que les documents ne disent pas") else {
+    let Some(start) = UNKNOWNS.iter().find_map(|title| fiche.find(title)) else {
         return (fiche.to_string(), String::new());
     };
     let known = fiche[..start].trim_end().to_string();
@@ -618,6 +624,10 @@ mod tests {
         assert!(known.starts_with("## En bref\nLead dev."));
         assert!(known.contains("## Précisions apportées par la personne\n- Préavis : 3 mois, négociable à 2.\n- Raison de partir : je veux encadrer une équipe plus grande."));
         assert!(!known.contains("Prétentions"));
+
+        let (_, unknown) =
+            split_unknowns("## In short\nDev.\n\n## What the documents do not say\n- Notice:\n");
+        assert_eq!(unknown, "- Notice");
 
         let (known, unknown) = split_unknowns("## En bref\nLead dev.");
         assert_eq!(

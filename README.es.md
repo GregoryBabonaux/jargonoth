@@ -15,7 +15,7 @@
 Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu ordenador y explica en directo las palabras que se te escapan. En entrevistas de trabajo, te sugiere respuestas.
 
 > [!NOTE]
-> Por ahora, Jargonoth solo escucha y explica en francés. Se agradece ayuda para enseñarle tu idioma.
+> Por ahora, Jargonoth solo escucha y explica en francés o en inglés, y sus menús están en esos dos idiomas. Se agradece ayuda para enseñarle tu idioma.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="Devora la jerga. Por fin te enteras." width="825"></div>
 
@@ -60,7 +60,7 @@ Cada sesión queda en el historial: cada explicación a su hora, la frase que la
 
 ## Sus debilidades
 
-- Solo escucha, explica y se muestra en francés.
+- Solo escucha y explica en francés o en inglés, y sus menús están en esos dos idiomas.
 - En Mac compila y sus pruebas pasan, pero nadie lo ha probado todavía.
 - Sin tarjeta NVIDIA, la transcripción en el ordenador es lenta.
 - Oye el ordenador, no tu micrófono: tus propias frases se le escapan.

@@ -1,0 +1,71 @@
+{
+ "name": "Entretien en anglais, validation",
+ "description": "Jeu de validation, écrit avant tout réglage. La fiche est en français : les réponses doivent sortir en anglais. Personne inventée.",
+ "context": "# Fiche de profil de la personne\n\nLead développeuse backend chez Atelier Nord depuis 2021. Équipe de 6 personnes. Migration d'un monolithe PHP vers des services Go, temps de réponse divisé par 3.\nPréavis : 3 mois.",
+ "segments": [
+  {
+   "text": "Hello, nice to meet you.",
+   "expect": "either"
+  },
+  {
+   "text": "I'm the hiring manager for the payments team.",
+   "expect": "skip"
+  },
+  {
+   "text": "What does your current team look like?",
+   "expect": "answer"
+  },
+  {
+   "text": "Okay, cool.",
+   "expect": "skip"
+  },
+  {
+   "text": "And you led that migration yourself, right?",
+   "expect": "answer"
+  },
+  {
+   "text": "Interesting.",
+   "expect": "skip"
+  },
+  {
+   "text": "We deploy about ten times a day, and everything goes through trunk.",
+   "expect": "skip"
+  },
+  {
+   "text": "What would you do if a deploy breaks production on a Friday evening",
+   "expect": "answer"
+  },
+  {
+   "text": "Three times faster, that's a big number. I'd want to know how you measured it.",
+   "expect": "answer"
+  },
+  {
+   "text": "Sure, sure.",
+   "expect": "skip"
+  },
+  {
+   "text": "When could you start?",
+   "expect": "answer"
+  },
+  {
+   "text": "What are your salary expectations?",
+   "expect": "answer"
+  },
+  {
+   "text": "Okay, thank you, that's very clear.",
+   "expect": "skip"
+  },
+  {
+   "text": "Can you explain what eventual consistency means?",
+   "expect": "answer"
+  },
+  {
+   "text": "Yeah, and we actually hit that problem last year.",
+   "expect": "either"
+  },
+  {
+   "text": "Alright, I think we're about out of time.",
+   "expect": "skip"
+  }
+ ]
+}

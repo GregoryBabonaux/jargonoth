@@ -11,7 +11,7 @@ use reqwest::multipart::{Form, Part};
 use serde::Deserialize;
 
 use crate::audio::vad::SAMPLE_RATE;
-use crate::config::{SttBackend, SttConfig};
+use crate::config::{AUTO, SttBackend, SttConfig};
 
 pub const API_KEY_VAR: &str = "OPENROUTER_API_KEY";
 
@@ -135,8 +135,11 @@ impl SttClient {
             .context("type MIME du segment")?;
         let mut form = Form::new()
             .part("file", file)
-            .text("model", self.cfg.model.clone())
-            .text("language", self.cfg.language.clone());
+            .text("model", self.cfg.model.clone());
+        // OpenRouter reconnaît la langue quand elle n'est pas donnée ; whisper-server veut « auto ».
+        if self.cfg.language != AUTO || self.local.is_some() {
+            form = form.text("language", self.cfg.language.clone());
+        }
         if self.cfg.zero_retention && self.local.is_none() {
             // Sans fournisseur conforme, l'appel échoue au lieu de partir ailleurs.
             form = form.text("provider", r#"{"zdr":true,"data_collection":"deny"}"#);

@@ -72,6 +72,13 @@ const MARKERS: &[&str] = &[
     "is it",
     "tell me",
     "explain",
+    "describe",
+    "walk me",
+    "talk me",
+    "give me",
+    "show me",
+    "i'd like you",
+    "any questions",
 ];
 
 /// Suffixes d'inversion sujet-verbe (« avez-vous », « peut-on », « a-t-il »).
@@ -197,6 +204,27 @@ const BACKCHANNEL: &[&str] = &[
     "et",
     "absolument",
     "certes",
+    // anglais
+    "yes",
+    "yeah",
+    "no",
+    "right",
+    "sure",
+    "great",
+    "good",
+    "perfect",
+    "thanks",
+    "thank",
+    "you",
+    "i",
+    "see",
+    "got",
+    "it",
+    "fine",
+    "alright",
+    "cool",
+    "exactly",
+    "interesting",
 ];
 
 /// Vrai si le segment n'est qu'un accusé de réception : rien à quoi réagir.
@@ -269,6 +297,18 @@ pub fn question_is_grounded(question: &str, segment: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn english_is_filtered_like_french() {
+        for text in ["Okay, great.", "Yeah, I see.", "Got it, thank you."] {
+            assert!(is_backchannel(text), "{text}");
+        }
+        assert!(!is_backchannel("You sure?"));
+        assert!(!is_backchannel("I'm not convinced"));
+        for text in ["Walk me through your last project", "Describe a hard bug"] {
+            assert!(may_contain_question(text), "{text}");
+        }
+    }
 
     #[test]
     fn question_mark_is_enough() {

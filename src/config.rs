@@ -1,7 +1,7 @@
 use crate::style::{Detection, Style};
 use std::path::Path;
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -28,6 +28,9 @@ pub struct AdminConfig {
     pub openrouter_model: String,
     /// Durée maximale d'une génération.
     pub timeout_s: u64,
+    /// Langue des menus et des fiches : `fr`, `en`, ou `auto` jusqu'au premier lancement, qui prend
+    /// celle de l'ordinateur.
+    pub interface: String,
 }
 
 impl Default for AdminConfig {
@@ -37,6 +40,7 @@ impl Default for AdminConfig {
             claude_model: "sonnet".to_string(),
             openrouter_model: "anthropic/claude-sonnet-5.5".to_string(),
             timeout_s: 180,
+            interface: "fr".to_string(),
         }
     }
 }
@@ -168,6 +172,26 @@ pub struct MeetingConfig {
     pub detection_model: String,
     pub codex: ModelPair,
     pub openrouter: ModelPair,
+    /// Langue des explications.
+    pub language: Written,
+}
+
+/// Langue dans laquelle les explications sont écrites.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Written {
+    #[default]
+    Fr,
+    En,
+}
+
+impl Written {
+    fn id(self) -> &'static str {
+        match self {
+            Self::Fr => "fr",
+            Self::En => "en",
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -240,6 +264,7 @@ impl Default for MeetingConfig {
                 "anthropic/claude-sonnet-5.5",
                 "anthropic/claude-sonnet-5.5",
             ),
+            language: Written::default(),
         }
     }
 }
@@ -366,6 +391,7 @@ pub struct SttConfig {
     pub backend: SttBackend,
     pub endpoint: String,
     pub model: String,
+    /// Langue parlée (`fr`, `en`…), ou `auto`.
     pub language: String,
     pub warmup: bool,
     pub timeout_ms: u64,
@@ -485,6 +511,30 @@ pub fn save_stt_backend(path: &Path, backend: SttBackend) -> Result<()> {
     save_values(path, &[(&["stt", "backend"], backend.id().into())])
 }
 
+/// Langues proposées dans Réglages pour ce qui est écouté.
+const HEARD: [&str; 3] = ["fr", "en", AUTO];
+/// La transcription reconnaît elle-même la langue.
+pub const AUTO: &str = "auto";
+
+pub fn save_languages(
+    path: &Path,
+    interface: Written,
+    heard: &str,
+    written: Written,
+) -> Result<()> {
+    if !HEARD.contains(&heard) {
+        bail!("langue inconnue : « {heard} »");
+    }
+    save_values(
+        path,
+        &[
+            (&["admin", "interface"], interface.id().into()),
+            (&["stt", "language"], heard.into()),
+            (&["meeting", "language"], written.id().into()),
+        ],
+    )
+}
+
 pub fn save_content_protected(path: &Path, hidden: bool) -> Result<()> {
     save_values(path, &[(&["overlay", "content_protected"], hidden.into())])
 }
@@ -511,6 +561,28 @@ mod tests {
         // Ligne à ligne : l'enregistrement remplace les fins de ligne Windows.
         let saved = std::fs::read_to_string(&path).unwrap();
         assert!(saved.lines().eq(include_str!("../config.toml").lines()));
+        std::fs::remove_file(&path).unwrap();
+    }
+
+    #[test]
+    fn languages_are_saved_and_checked() {
+        let path = std::env::temp_dir().join(format!("visio-langues-{}.toml", std::process::id()));
+        std::fs::write(&path, include_str!("../config.toml")).unwrap();
+        assert_eq!(Config::load(&path).unwrap().meeting.language, Written::Fr);
+        // Livré « auto » ; un réglage d'avant ce choix reste en français.
+        assert_eq!(Config::load(&path).unwrap().admin.interface, "auto");
+        assert_eq!(Config::default().admin.interface, "fr");
+        save_languages(&path, Written::En, "auto", Written::En).unwrap();
+        assert!(save_languages(&path, Written::Fr, "xx", Written::Fr).is_err());
+        let cfg = Config::load(&path).unwrap();
+        assert_eq!(
+            (
+                &*cfg.admin.interface,
+                &*cfg.stt.language,
+                cfg.meeting.language
+            ),
+            ("en", "auto", Written::En)
+        );
         std::fs::remove_file(&path).unwrap();
     }
 

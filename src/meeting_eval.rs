@@ -10,7 +10,7 @@ use futures::StreamExt;
 use serde::Deserialize;
 
 use crate::categories::{self, Category};
-use crate::config::{Config, Provider};
+use crate::config::{Config, Provider, Written};
 use crate::detect::normalize;
 use crate::llm::ai::Ai;
 use crate::llm::openrouter::OpenRouterBackend;
@@ -127,6 +127,24 @@ fn defects(passage: &Passage, heard: &str, card: &[Field]) -> Vec<String> {
     out
 }
 
+/// Lignes écrites dans l'autre langue, d'après les petits mots les plus courants.
+fn wrong_language(card: &[Field], expected: Written) -> Vec<String> {
+    const FR: [&str; 8] = ["le", "la", "les", "des", "une", "est", "et", "pour"];
+    const EN: [&str; 8] = ["the", "of", "is", "and", "to", "for", "it", "that"];
+    let count = |text: &str, list: &[&str]| {
+        let text = text.to_lowercase();
+        let words = text.split(|c: char| !c.is_alphanumeric());
+        words.filter(|w| list.contains(w)).count()
+    };
+    card.iter()
+        .filter(|f| match expected {
+            Written::Fr => count(&f.text, &EN) > count(&f.text, &FR),
+            Written::En => count(&f.text, &FR) > count(&f.text, &EN),
+        })
+        .map(|f| format!("« {} » dans la mauvaise langue", f.label))
+        .collect()
+}
+
 pub async fn run(
     cfg: &Config,
     files: &[PathBuf],
@@ -163,7 +181,7 @@ pub async fn run(
             let (set, shared) = (&sets[d], &shared);
             async move {
                 let lines = window(&set.segments, i, cfg.meeting.card_window_s as f64);
-                let system = meeting::system_prompt(Some(&set.kind));
+                let system = meeting::system_prompt(cfg, Some(&set.kind));
                 let started = Instant::now();
                 let mut first = None;
                 let progress = |_| {
@@ -175,8 +193,16 @@ pub async fn run(
                 };
                 let card = match ai {
                     Ok(ai) => {
-                        meeting::generate(&ai, &system, &lines, &Shown::default(), None, progress)
-                            .await
+                        meeting::generate(
+                            &ai,
+                            &system,
+                            &lines,
+                            &Shown::default(),
+                            None,
+                            cfg.meeting.language,
+                            progress,
+                        )
+                        .await
                     }
                     Err(err) => Err(err),
                 };
@@ -210,7 +236,8 @@ pub async fn run(
                 }
             };
             total += 1;
-            let defects = defects(passage, heard, card);
+            let mut defects = defects(passage, heard, card);
+            defects.extend(wrong_language(card, cfg.meeting.language));
             ok += usize::from(defects.is_empty());
             extra +=
                 usize::from(passage.keep.is_empty() && card.iter().any(|f| f.label == REMEMBER));

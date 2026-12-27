@@ -105,6 +105,8 @@ pub enum UiEvent {
         confidential: bool,
         /// « En direct » actif dès l'ouverture.
         live: bool,
+        /// Langue des boutons et des messages.
+        language: String,
     },
     /// Efface les suggestions affichées.
     Clear,

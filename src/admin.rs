@@ -8,7 +8,7 @@ use base64::Engine;
 use serde::Serialize;
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
-use crate::config::{self, Config, SttBackend};
+use crate::config::{self, Config, SttBackend, Written};
 use crate::extract;
 use crate::generate::Generator;
 use crate::history;
@@ -96,6 +96,42 @@ fn transcription(state: tauri::State<AdminState>) -> CommandResult<Transcription
 #[tauri::command]
 fn set_transcription(state: tauri::State<AdminState>, backend: SttBackend) -> CommandResult<()> {
     text(config::save_stt_backend(&state.config_path, backend))
+}
+
+#[derive(Serialize)]
+struct Languages {
+    interface: String,
+    heard: String,
+    written: Written,
+    /// Le modèle utilisé sur cet ordinateur ne connaît bien que le français.
+    french_model: bool,
+}
+
+#[tauri::command]
+fn languages(state: tauri::State<AdminState>) -> CommandResult<Languages> {
+    let cfg = text(Config::load(&state.config_path))?;
+    Ok(Languages {
+        french_model: cfg.stt.backend == SttBackend::Local
+            && cfg.stt.local.model.contains("french"),
+        interface: cfg.admin.interface,
+        heard: cfg.stt.language,
+        written: cfg.meeting.language,
+    })
+}
+
+#[tauri::command]
+fn set_languages(
+    state: tauri::State<AdminState>,
+    interface: Written,
+    heard: String,
+    written: Written,
+) -> CommandResult<()> {
+    text(config::save_languages(
+        &state.config_path,
+        interface,
+        &heard,
+        written,
+    ))
 }
 
 /// La petite fenêtre est-elle absente des captures et des partages d'écran ?
@@ -372,6 +408,8 @@ pub fn run(config_path: PathBuf) -> Result<()> {
             start,
             transcription,
             set_transcription,
+            languages,
+            set_languages,
             overlay_hidden,
             set_overlay_hidden,
             create_profile,
@@ -452,6 +490,7 @@ mod tests {
         };
         let scripts = [
             names(include_str!("../ui/admin.html")),
+            names(include_str!("../ui/langue.js")),
             names(include_str!("../ui/reglages.js")),
             names(include_str!("../ui/categories.js")),
             names(include_str!("../ui/historique.js")),

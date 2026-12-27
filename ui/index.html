@@ -218,6 +218,7 @@
   </footer>
 </div>
 
+<script src="langue.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 // blocks : les réponses de la prise de parole en cours, dans l'ordre d'arrivée.
@@ -311,7 +312,7 @@ function render() {
     if (count > 1 && !el.hidden) {
       const step = document.createElement("div");
       step.className = "step";
-      step.textContent = count === 2 ? (i === 0 ? "D'abord" : "Ensuite") : `${i + 1} sur ${count}`;
+      step.textContent = count === 2 ? t(i === 0 ? "D'abord" : "Ensuite") : t("{} sur {}", i + 1, count);
       el.prepend(step);
     }
     current.appendChild(el);
@@ -356,7 +357,7 @@ function showLive(on) {
   state.live = on;
   $("live").setAttribute("aria-checked", on);
   $("live").classList.remove("confirm");
-  $("live").textContent = "Expliquer automatiquement ce que je ne connais sans doute pas";
+  $("live").textContent = t("Expliquer automatiquement ce que je ne connais sans doute pas");
 }
 
 function toggleLive() {
@@ -364,7 +365,7 @@ function toggleLive() {
   // En écoute confidentielle, presque toute la réunion partirait chez Anthropic (ou OpenAI) : un second clic le confirme.
   if (!state.live && state.confidential && !button.classList.contains("confirm")) {
     button.classList.add("confirm");
-    button.textContent = `Toute la réunion sera envoyée à ${$("mode").textContent}. Cliquez encore pour accepter.`;
+    button.textContent = t("Toute la réunion sera envoyée à {}. Cliquez encore pour accepter.", $("mode").textContent);
     setTimeout(() => button.classList.contains("confirm") && showLive(false), 6000);
     return;
   }
@@ -375,6 +376,8 @@ function toggleLive() {
 /** Une explication du fil : le sujet en titre, puis un texte suivi, sans rubriques. */
 function drawEntry(entry) {
   const text = (label) => entry.fields.find((f) => f.label === label)?.text;
+  /** Titre de la ligne, dans la langue de la carte. */
+  const lead = (label, french) => entry.fields.find((f) => f.label === label)?.lead || french;
   const understand = text("À comprendre") ?? "";
   const cutAt = understand.indexOf(" = ");
   if (cutAt > 0) entry.title = understand.slice(0, cutAt);
@@ -383,7 +386,7 @@ function drawEntry(entry) {
     if (!content) return;
     const el = document.createElement(tag);
     if (cls) el.className = cls;
-    if (title) el.append(Object.assign(document.createElement("b"), { textContent: title }));
+    if (title) el.append(Object.assign(document.createElement("b"), { textContent: t(title) }));
     el.append(content);
     parts.push(el);
     return el;
@@ -394,7 +397,7 @@ function drawEntry(entry) {
     const head = add("h2", "", title);
     if (!entry.writing) {
       const know = document.createElement("button");
-      know.textContent = "Je connais déjà";
+      know.textContent = t("Je connais déjà");
       know.onclick = () => knowEntry(entry);
       head.append(know);
     }
@@ -402,10 +405,10 @@ function drawEntry(entry) {
   // Tant que « = » n'est pas arrivé, ce début est le titre en train de s'écrire.
   add("p", "", cutAt > 0 ? understand.slice(cutAt + 3) : entry.writing ? "" : understand);
   add("p", "more", text("L'enjeu"));
-  add("p", "", text("À creuser"), "Par exemple");
-  add("p", "", text("À demander"), "Vous pourriez demander");
-  add("p", "", text("À retenir"), "Décision prise");
-  if (entry.writing && !entry.fields.length) add("p", "wait", "Explication en cours…");
+  add("p", "", text("À creuser"), lead("À creuser", "Par exemple"));
+  add("p", "", text("À demander"), lead("À demander", "Vous pourriez demander"));
+  add("p", "", text("À retenir"), lead("À retenir", "Décision prise"));
+  if (entry.writing && !entry.fields.length) add("p", "wait", t("Explication en cours…"));
   entry.el.replaceChildren(...parts);
 }
 
@@ -441,7 +444,7 @@ function removeEntry(entry) {
 function knowEntry(entry) {
   window.__TAURI__?.core.invoke("know_topic", { subject: entry.title }).then(
     () => updateFeed(() => removeEntry(entry)),
-    (err) => { $("timing").textContent = err; },
+    (err) => { $("timing").textContent = tr(String(err)); },
   );
 }
 
@@ -471,7 +474,7 @@ const feedHandlers = {
   card({ id, fields, note }) {
     if (id === 0) $("explain").disabled = false;
     $("timing").textContent = note
-      ? (id === 0 || !note.startsWith("Rien") ? note : "")
+      ? (id === 0 || !note.startsWith("Rien") ? tr(note) : "")
       : "";
     updateFeed(() => {
       const entry = writingEntry(id);
@@ -493,40 +496,41 @@ const feedHandlers = {
 const handlers = {
   status({ text }) {
     // Le nom du haut-parleur reste au survol : seul un problème mérite d'être lu.
-    $("status").textContent = state.meeting ? text.replace(/^À l'écoute : .*/i, "écoute l'ordinateur") : text;
-    document.querySelector("header").title = text;
+    $("status").textContent = state.meeting ? tr(text.replace(/^À l'écoute : .*/i, "écoute l'ordinateur")) : tr(text);
+    document.querySelector("header").title = tr(text);
     const listening = /^(à l'écoute|lecture)/i.test(text);
     $("dot").className = listening ? "listening" : "";
     if (listening) $("explain").disabled = false;
     // La barre du haut coupe les textes longs : une panne doit se lire en entier.
     if (state.meeting && text.startsWith("Arrêt")) {
       $("explain").disabled = true;
-      $("heard").textContent = text;
+      $("heard").textContent = tr(text);
       $("heard").classList.add("failing");
     }
   },
-  settings({ opacity, toggle, mode, style, clear, card, quit, meeting, confidential, live }) {
+  settings({ opacity, toggle, mode, style, clear, card, quit, meeting, confidential, live, language }) {
+    speak(language);
     document.documentElement.style.setProperty("--opacity", opacity);
     $("hints").innerHTML =
-      `${meeting ? "" : `${kbd(style)} réponse ou anti-sèche · `}${kbd(card)} expliquer ce qui vient d'être dit<br>${kbd(toggle)} masquer · ${kbd(mode)} backend · ${kbd(clear)} effacer · ${kbd(quit)} quitter`;
+      `${meeting ? "" : `${kbd(style)} ${t("réponse ou anti-sèche")} · `}${kbd(card)} ${t("expliquer ce qui vient d'être dit")}<br>${kbd(toggle)} ${t("masquer")} · ${kbd(mode)} backend · ${kbd(clear)} ${t("effacer")} · ${kbd(quit)} ${t("quitter")}`;
     state.meeting = meeting;
     state.confidential = confidential;
     showLive(live);
     $("actions").hidden = !meeting;
     if (meeting) {
-      $("empty").firstChild.textContent = "J'écoute. Un mot, un chiffre ou un raisonnement vous échappe ? Cliquez sur « Expliquer ce qui vient d'être dit ».";
-      $("hints").innerHTML = `Au clavier : ${kbd(card)} expliquer, ${kbd(toggle)} masquer cette fenêtre.`;
+      $("empty").firstChild.textContent = t("J'écoute. Un mot, un chiffre ou un raisonnement vous échappe ? Cliquez sur « Expliquer ce qui vient d'être dit ».");
+      $("hints").innerHTML = t("Au clavier : {} expliquer, {} masquer cette fenêtre.", kbd(card), kbd(toggle));
     }
   },
   style({ style }) {
     const cheat = style === "antiseche";
-    $("style").textContent = cheat ? "anti-sèche" : "réponse";
+    $("style").textContent = t(cheat ? "anti-sèche" : "réponse");
     $("style").classList.toggle("cheat", cheat);
     $("style").hidden = false;
   },
   mode({ mode }) {
     // En réunion, seul compte qui reçoit le texte.
-    $("mode").textContent = state.meeting ? { claude: "Claude", codex: "Codex", openrouter: "OpenRouter" }[mode.split(" ")[0]] ?? mode : mode;
+    $("mode").textContent = state.meeting ? { claude: "Claude", codex: "Codex", openrouter: "OpenRouter" }[mode.split(" ")[0]] ?? mode : tr(mode);
     $("mode").hidden = false;
   },
   segment({ text }) {
@@ -540,8 +544,8 @@ const handlers = {
     // Sans transcription, rien ne s'affichera : le dire en clair, et le garder visible.
     const credits = /402|credits/i.test(error);
     $("heard").textContent = credits
-      ? "Transcription refusée : crédits OpenRouter insuffisants. Aucune suggestion ne sortira."
-      : `Transcription en échec : ${String(error).slice(0, 160)}`;
+      ? t("Transcription refusée : crédits OpenRouter insuffisants. Aucune suggestion ne sortira.")
+      : t("Transcription en échec : {}", tr(String(error)).slice(0, 160));
     $("heard").classList.add("failing");
   },
   suggestion_start({ index, turn, style }) {
@@ -567,24 +571,24 @@ const handlers = {
     const block = state.blocks.find((b) => b.index === index);
     if (!block) return;
     block.raw = "";
-    block.note = `reprise par ${backend}`;
+    block.note = t("reprise par {}", backend);
     render();
   },
   suggestion_end({ index, first_ms }) {
     if (!state.blocks.some((b) => b.index === index)) return;
-    $("timing").textContent = `affiché ${(first_ms / 1000).toFixed(1)} s après la fin de la question`;
+    $("timing").textContent = t("affiché {} s après la fin de la question", (first_ms / 1000).toFixed(1));
     $("dot").className = "listening";
     fitWindow();
   },
   card_start() {
-    $("timing").textContent = "Carte en préparation…";
+    $("timing").textContent = t("Carte en préparation…");
     $("explain").disabled = true;
     $("dot").className = "busy";
   },
   card({ fields, note, first_ms }) {
     $("explain").disabled = false;
     $("dot").className = "listening";
-    $("timing").textContent = note || `carte affichée ${(first_ms / 1000).toFixed(1)} s après la demande`;
+    $("timing").textContent = tr(note) || t("carte affichée {} s après la demande", (first_ms / 1000).toFixed(1));
     if (!fields.length) return fitWindow();
     handlers.card_part({ fields });
     state.blocks[0].writing = false;
@@ -594,7 +598,7 @@ const handlers = {
     // La carte en cours d'écriture se complète sur place, sans passer en retrait.
     if (last && last.raw.trim() && !last.writing) state.previous = { raw: last.raw, style: last.style };
     // Même rendu que l'anti-sèche : un titre repérable, puis son texte.
-    const raw = fields.map((f) => `- ${f.label} : ${f.text}`).join("\n");
+    const raw = fields.map((f) => `- ${f.lead || f.label} : ${f.text}`).join("\n");
     state.turn = null;
     state.blocks = [{ index: null, raw, note: "", style: "antiseche", writing: true }];
     render();

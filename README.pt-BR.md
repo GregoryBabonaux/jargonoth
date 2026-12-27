@@ -15,7 +15,7 @@
 Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Em entrevistas de emprego, ele sugere respostas.
 
 > [!NOTE]
-> Por enquanto, o Jargonoth só escuta e explica em francês. Ajuda para ensinar o seu idioma é bem-vinda.
+> Por enquanto, o Jargonoth só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas. Ajuda para ensinar o seu idioma é bem-vinda.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="Ele devora o jargão. Você finalmente acompanha." width="825"></div>
 
@@ -60,7 +60,7 @@ Cada sessão fica no histórico: cada explicação no seu horário, a frase que 
 
 ## Suas fraquezas
 
-- Ele só escuta, explica e aparece em francês.
+- Ele só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas.
 - No Mac, ele compila e os testes passam, mas ninguém o experimentou ainda.
 - Sem placa NVIDIA, a transcrição no computador é lenta.
 - Ele ouve o computador, não o seu microfone: suas próprias frases escapam a ele.

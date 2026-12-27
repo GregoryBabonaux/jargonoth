@@ -259,6 +259,62 @@ pub fn system_prompt(
     with_context(parts.join("\n\n"), context)
 }
 
+/// Ajouté quand on n'écoute pas du français : sans lui, le modèle se tait devant des questions en
+/// anglais ou y répond en français.
+const OTHER_LANGUAGE: &str = "\
+LANGUE. Le dernier segment peut être en anglais. L'étape 1 s'y applique exactement de la même façon, \
+et toute la forme B, ligne « Q: » comprise, est écrite dans la langue du DERNIER SEGMENT, même si ces \
+consignes, le contexte ou le reste de la transcription sont en français. Un fait du contexte est \
+traduit, avec ses chiffres exacts. Les crochets aussi sont dans cette langue.
+
+Appellent une réaction en anglais, comme leurs équivalents français :
+- une question, même simple, pratique ou de politesse (« is now a good time? », « is my screen showing? », \
+« is the sound alright? ») : la personne doit y répondre, même par trois mots ;
+- une question complète à laquelle il manque seulement le « ? » (« how do you handle retries », « what \
+would you change ») : elle n'est pas inachevée ;
+- une demande (« talk me through… », « give me an example of… », « I'd like you to… ») ;
+- un doute ou une objection (« that sounds expensive », « I'm a bit worried about… ») ;
+- un problème que l'interlocuteur expose de son côté (« our onboarding is a mess », « we keep missing \
+our deadlines »).
+Avant d'écrire SKIP, relis le dernier segment : s'il contient une question ou une demande faite à la \
+personne (« you », « your »), et que l'interlocuteur n'y répond pas lui-même, SKIP est une erreur. Tu \
+n'as pas à savoir la réponse : si elle dépend de la personne, écris ce que dit le contexte, ou une \
+trame à crochets.
+N'appellent aucune réaction : « okay », « sounds good », « fair enough », une présentation, une \
+annonce, ou une question à laquelle l'interlocuteur commence lui-même à répondre.
+
+Exemple. Dernier segment : « Is my screen showing? »
+Q: Is my screen showing?
+Yes, I can see it fine.
+
+Exemple. Dernier segment : « How long have you been in that role? »
+Q: How long in that role?
+I've been in this role for [number of years], and [what changed over that time].
+
+Exemple. Dernier segment : « How do you handle retries when a call fails »
+Q: How do you handle failed calls?
+<la réponse, en anglais>
+
+Exemple. Dernier segment : « Our onboarding is a mess, new people take months to get going. »
+Q: Slow onboarding for new hires
+<la réponse, en anglais>
+
+Exemple. Dernier segment : « What's a webhook? So it's basically a call that »
+SKIP";
+
+/// Collé à une phrase où l'app repère elle-même une question. Mesuré en anglais avec Haiku : 22
+/// questions sur 23 reçoivent une réponse, contre 17 sans ce rappel.
+const REMINDER: &str = "\n\n(Ce segment semble contenir une question ou une demande. SKIP seulement \
+si l'interlocuteur y répond lui-même dans ce segment ; sinon, forme B, dans la langue du segment.)";
+
+/// Consigne pour ce qui est écouté. En français, elle est inchangée.
+pub fn for_language(system: String, heard: &str) -> String {
+    match heard {
+        "fr" => system,
+        _ => format!("{system}\n\n{OTHER_LANGUAGE}"),
+    }
+}
+
 const SCREEN_RULES: &str = "\
 Une capture d'écran est jointe au dernier segment. Elle montre l'écran de la personne au moment \
 où le segment s'est terminé : souvent ce qui est partagé pendant la visio (code, document, slide). \
@@ -302,6 +358,10 @@ pub fn build(
     }
     user.push_str("\nDERNIER SEGMENT :\n");
     user.push_str(last_segment.trim());
+    // Seule une écoute qui n'est pas en français finit par ce complément.
+    if system.ends_with(OTHER_LANGUAGE) && crate::detect::may_contain_question(last_segment) {
+        user.push_str(REMINDER);
+    }
     Prompt {
         system: system.to_string(),
         user,
@@ -484,6 +544,21 @@ mod tests {
             shown.push_str(&out);
         }
         (shown, gate.skipped())
+    }
+
+    #[test]
+    fn only_french_keeps_the_original_prompt() {
+        assert_eq!(for_language("x".into(), "fr"), "x");
+        for heard in ["en", "auto"] {
+            assert!(for_language("x".into(), heard).ends_with(OTHER_LANGUAGE));
+        }
+        let reminded = |heard, segment: &str| {
+            let system = for_language("x".into(), heard);
+            build(&system, &[], segment, &[]).user.ends_with(REMINDER)
+        };
+        assert!(reminded("en", "How big is it"));
+        assert!(!reminded("en", "Awesome."));
+        assert!(!reminded("fr", "Comment ça marche ?"));
     }
 
     #[test]

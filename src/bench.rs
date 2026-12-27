@@ -230,11 +230,14 @@ pub async fn run(cfg: &Config, wav: &Path, runs: u32) -> Result<()> {
     } else {
         None
     };
-    let system = prompt::system_prompt(
-        cfg.assistant.style,
-        cfg.assistant.detection,
-        context.as_deref(),
-        false,
+    let system = prompt::for_language(
+        prompt::system_prompt(
+            cfg.assistant.style,
+            cfg.assistant.detection,
+            context.as_deref(),
+            false,
+        ),
+        &cfg.stt.language,
     );
 
     // Chaque variante a ses propres process et connexions.

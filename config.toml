@@ -23,6 +23,7 @@ backend = "local"
 # Réglages d'OpenRouter.
 endpoint = "https://openrouter.ai/api/v1/audio/transcriptions"
 model = "mistralai/voxtral-mini-transcribe-3-0"
+# Langue écoutée : "fr", "en", ou "auto" pour la reconnaître. Se choisit aussi dans la page Réglages.
 language = "fr"
 # Appel à blanc au démarrage (le premier appel d'une session est plus lent).
 warmup = true
@@ -109,6 +110,8 @@ claude_model = "claude-opus-5-6"
 # Modèle qui lit chaque phrase quand « En direct » est actif, pour repérer les sujets à expliquer.
 # Mesuré : aussi juste qu'Opus et deux fois moins gourmand. Haiku en rate et signale des évidences.
 detection_model = "claude-sonnet-5-6"
+# Langue des explications : "fr" ou "en". Se choisit aussi dans la page Réglages.
+language = "fr"
 
 # Modèle qui explique (card) et modèle qui repère (detection), pour les deux autres fournisseurs.
 [meeting.codex]
@@ -167,6 +170,9 @@ quit_shortcut = "ctrl+alt+q"     # quitter
 journal = true
 
 [admin]
+# Langue des menus et des fiches : "fr", "en", ou "auto" pour prendre celle de l'ordinateur au
+# premier lancement. Se choisit aussi dans la page Réglages.
+interface = "auto"
 # Dossier des profils et des sessions d'entretien (commande `admin`). Non versionné :
 # il contient des données personnelles.
 data_dir = "data"

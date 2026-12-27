@@ -136,6 +136,20 @@ pub struct Generator {
     admin: AdminConfig,
     claude_command: String,
     openrouter_endpoint: String,
+    english: bool,
+}
+
+/// Même consigne, pour un document en anglais. `store` reconnaît le titre de la dernière section.
+fn in_language(system: &str, english: bool) -> String {
+    if !english {
+        return system.to_string();
+    }
+    system.replace(
+        "en Markdown, en français",
+        "en Markdown, en anglais, titres de section compris",
+    ) + "\n\nTout le document est en anglais, même si ce que tu reçois est en français. S'il y a une \
+         section « Ce que les documents ne disent pas », son titre est exactement : \
+         ## What the documents do not say"
 }
 
 impl Generator {
@@ -144,17 +158,20 @@ impl Generator {
             admin: cfg.admin.clone(),
             claude_command: cfg.llm.claude.command.clone(),
             openrouter_endpoint: cfg.llm.openrouter.endpoint.clone(),
+            english: cfg.admin.interface == "en",
         }
     }
 
     pub async fn fiche(&self, name: &str, sources: &[(Source, String)]) -> Result<String> {
         let request = fiche_request(name, sources)?;
-        self.generate(FICHE_SYSTEM, &request).await
+        self.generate(&in_language(FICHE_SYSTEM, self.english), &request)
+            .await
     }
 
     pub async fn dossier(&self, title: &str, fiche: &str, poste: &str) -> Result<String> {
         let request = dossier_request(title, fiche, poste)?;
-        self.generate(DOSSIER_SYSTEM, &request).await
+        self.generate(&in_language(DOSSIER_SYSTEM, self.english), &request)
+            .await
     }
 
     async fn generate(&self, system: &str, user: &str) -> Result<String> {
@@ -279,6 +296,14 @@ fn check_output(text: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn documents_can_be_written_in_english() {
+        for system in [FICHE_SYSTEM, DOSSIER_SYSTEM] {
+            assert_eq!(in_language(system, false), system);
+            assert!(!in_language(system, true).contains("Markdown, en français"));
+        }
+    }
 
     fn source(title: &str, kind: &str) -> Source {
         Source {

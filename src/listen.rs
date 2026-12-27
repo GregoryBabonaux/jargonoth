@@ -426,11 +426,14 @@ impl Assistant {
         };
         let has_context = context.as_deref().is_some_and(|c| !c.trim().is_empty());
         let systems = Arc::new(Style::ALL.map(|s| {
-            prompt::system_prompt(
-                s,
-                cfg.assistant.detection,
-                context.as_deref(),
-                cfg.screen.enabled,
+            prompt::for_language(
+                prompt::system_prompt(
+                    s,
+                    cfg.assistant.detection,
+                    context.as_deref(),
+                    cfg.screen.enabled,
+                ),
+                &cfg.stt.language,
             )
         }));
         tracing::info!(

@@ -57,7 +57,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 
 ## Ses faiblesses
 
-- Il n'écoute, n'explique et ne s'affiche qu'en français.
+- Il écoute et explique en français ou en anglais. Ses menus existent dans ces deux langues.
 - Sur Mac, il compile et ses tests passent, mais personne ne l'a encore essayé.
 - Sans carte NVIDIA, la transcription sur l'ordinateur est lente.
 - Il entend l'ordinateur, pas votre micro : vos propres phrases lui échappent.

@@ -10,7 +10,7 @@ use futures::StreamExt;
 use serde::Serialize;
 
 use crate::categories::Category;
-use crate::config::{Config, Provider};
+use crate::config::{Config, Provider, Written};
 use crate::detect::normalize;
 use crate::llm::ai::Ai;
 use crate::llm::openrouter::OpenRouterBackend;
@@ -87,11 +87,44 @@ de « À demander : », écris « À creuser : <un exemple concret, ou une nuanc
 le terme expliqué> ». N'y commente ni l'orateur ni l'actualité, ne pose pas de question, et n'écris \
 cette ligne que si tu en es certain. N'écris pas « À retenir ».";
 
-pub fn system_prompt(category: Option<&Category>) -> String {
-    let Some(category) = category else {
-        return SYSTEM.to_string();
+/// Quand on n'écoute pas du français : le terme reste celui que la personne vient d'entendre.
+const HEARD: &str = "\
+La transcription peut être dans une autre langue que la carte. Garde le terme expliqué dans la \
+langue où il a été prononcé, puis donne son sens dans la langue de la carte.";
+
+/// Titres montrés dans la carte. Ceux du français sont dans la page.
+const ENGLISH_LEADS: [&str; 5] = [
+    "To understand",
+    "What is at stake",
+    "You could ask",
+    "For example",
+    "Decision made",
+];
+
+/// Consigne dans les langues choisies. En français des deux côtés, elle est inchangée.
+fn base(cfg: &Config) -> String {
+    let mut out = match cfg.meeting.language {
+        Written::Fr => SYSTEM.to_string(),
+        Written::En => SYSTEM.replace(
+            WRITE_IN_FRENCH,
+            "écris en anglais tout ce qui suit les titres, quelle que soit la langue de la \
+             transcription. Les titres restent en français, exactement comme ci-dessus",
+        ),
     };
-    let mut out = format!("{SYSTEM}\n\nCadre de l'écoute : {}.", category.name);
+    if cfg.stt.language != "fr" {
+        out += &format!("\n\n{HEARD}");
+    }
+    out
+}
+
+const WRITE_IN_FRENCH: &str = "écris en français";
+
+pub fn system_prompt(cfg: &Config, category: Option<&Category>) -> String {
+    let base = base(cfg);
+    let Some(category) = category else {
+        return base;
+    };
+    let mut out = format!("{base}\n\nCadre de l'écoute : {}.", category.name);
     if category.dig {
         out += &format!("\n\n{DIG}");
     }
@@ -110,6 +143,20 @@ pub fn system_prompt(category: Option<&Category>) -> String {
 pub struct Field {
     pub label: &'static str,
     pub text: String,
+    /// Titre à montrer à la place de celui de la page, si la carte n'est pas en français.
+    #[serde(skip_serializing_if = "str::is_empty")]
+    pub lead: &'static str,
+}
+
+/// Donne à la carte les titres de sa langue.
+fn titled(mut card: Vec<Field>, language: Written) -> Vec<Field> {
+    if language == Written::En {
+        for field in &mut card {
+            let rank = LABELS.iter().position(|label| *label == field.label);
+            field.lead = rank.map_or("", |rank| ENGLISH_LEADS[rank]);
+        }
+    }
+    card
 }
 
 pub const UNDERSTAND: &str = "À comprendre";
@@ -146,7 +193,14 @@ pub fn parse_card(raw: &str) -> Vec<Field> {
         let bare = normalize(text);
         !matches!(
             bare.trim_matches([' ', '.', '-', '(', ')']),
-            "" | "rien" | "aucun" | "aucune" | "aucune decision" | "neant"
+            "" | "rien"
+                | "aucun"
+                | "aucune"
+                | "aucune decision"
+                | "neant"
+                | "none"
+                | "nothing"
+                | "no decision"
         )
     });
     // Le modèle écrit parfois « aucune décision prise » au lieu d'omettre la ligne.
@@ -156,7 +210,11 @@ pub fn parse_card(raw: &str) -> Vec<Field> {
             .split([' ', ',', '.', ':'])
             .next()
             .unwrap_or_default();
-        LABELS[*rank] != REMEMBER || !matches!(first, "aucun" | "aucune" | "rien" | "non" | "pas")
+        LABELS[*rank] != REMEMBER
+            || !matches!(
+                first,
+                "aucun" | "aucune" | "rien" | "non" | "pas" | "none" | "nothing"
+            )
     });
     found.sort_by_key(|(rank, _)| *rank);
     found.dedup_by_key(|(rank, _)| *rank);
@@ -165,6 +223,7 @@ pub fn parse_card(raw: &str) -> Vec<Field> {
         .map(|(rank, text)| Field {
             label: LABELS[rank],
             text: text.trim().to_string(),
+            lead: "",
         })
         .collect()
 }
@@ -256,6 +315,7 @@ pub async fn generate<B: LlmBackend>(
     lines: &[String],
     shown: &Shown,
     topic: Option<&str>,
+    language: Written,
     mut progress: impl FnMut(Vec<Field>),
 ) -> Result<Vec<Field>> {
     let (earlier, last) = lines.split_at(just_said(lines));
@@ -286,7 +346,7 @@ pub async fn generate<B: LlmBackend>(
                 let size = part.iter().map(|f| f.text.len()).sum();
                 if size >= shown + REFRESH {
                     shown = size;
-                    progress(part);
+                    progress(titled(part, language));
                 }
             }
             LlmEvent::Restart { .. } => {
@@ -300,7 +360,7 @@ pub async fn generate<B: LlmBackend>(
         let excerpt: String = raw.trim().chars().take(200).collect();
         tracing::debug!("carte vide, sortie du modèle : « {excerpt} »");
     }
-    Ok(card)
+    Ok(titled(card, language))
 }
 
 /// Attente du premier mot avant de passer au secours. Plus longue que pour une suggestion :
@@ -327,6 +387,7 @@ pub struct Cards {
     /// Le même fournisseur, sans secours, pour les cartes que personne n'a demandées.
     unasked: Ai,
     system: String,
+    language: Written,
     transcript: Transcript,
     /// Une carte demandée par la personne est en préparation.
     busy: Arc<AtomicBool>,
@@ -339,7 +400,7 @@ pub struct Cards {
 
 impl Cards {
     pub fn start(cfg: &Config, category: Option<&Category>, mode: Arc<ModeCell>) -> Result<Self> {
-        let system = system_prompt(category);
+        let system = system_prompt(cfg, category);
         let provider = category.map_or(Provider::Claude, |c| {
             cfg.meeting.provider_for(c.confidential)
         });
@@ -365,6 +426,7 @@ impl Cards {
             backend,
             unasked,
             system,
+            language: cfg.meeting.language,
             transcript: Transcript::new(Duration::from_secs(cfg.meeting.card_window_s)),
             busy: Arc::default(),
             topics: 0,
@@ -452,7 +514,7 @@ impl Cards {
             Some(_) => self.unasked.clone(),
             None => self.backend.clone(),
         };
-        let system = self.system.clone();
+        let (system, language) = (self.system.clone(), self.language);
         let history = Arc::clone(&self.shown);
         let known = lock(&history).clone();
         async move {
@@ -476,7 +538,7 @@ impl Cards {
                 let topic = subject.as_deref();
                 tokio::time::timeout(
                     CARD_TIMEOUT,
-                    generate(&backend, &system, &lines, &known, topic, progress),
+                    generate(&backend, &system, &lines, &known, topic, language, progress),
                 )
                 .await
                 .context("pas de réponse du modèle à temps")
@@ -615,6 +677,7 @@ mod tests {
             &["x".to_string()],
             &Shown::default(),
             None,
+            Written::Fr,
             |part| {
                 parts.push(part.into_iter().map(|f| f.text).collect::<Vec<_>>());
             },
@@ -671,15 +734,33 @@ mod tests {
 
     #[test]
     fn prompt_depends_on_the_category() {
+        let cfg = Config::default();
         let [technique, _, video] = &mut originals()[..] else {
             panic!("trois catégories d'origine");
         };
-        assert!(system_prompt(Some(video)).contains("À creuser"));
-        assert!(!system_prompt(Some(technique)).contains("À creuser"));
-        assert!(system_prompt(Some(technique)).contains("Réunion technique"));
-        assert!(!system_prompt(Some(technique)).contains("CONSIGNES DE LA PERSONNE"));
+        assert!(system_prompt(&cfg, Some(video)).contains("À creuser"));
+        assert!(!system_prompt(&cfg, Some(technique)).contains("À creuser"));
+        assert!(system_prompt(&cfg, Some(technique)).contains("Réunion technique"));
+        assert!(!system_prompt(&cfg, Some(technique)).contains("CONSIGNES DE LA PERSONNE"));
         technique.instructions = "Explique surtout le budget.".into();
-        assert!(system_prompt(Some(technique)).ends_with("Explique surtout le budget."));
-        assert_eq!(system_prompt(None), SYSTEM);
+        assert!(system_prompt(&cfg, Some(technique)).ends_with("Explique surtout le budget."));
+        assert_eq!(system_prompt(&cfg, None), SYSTEM);
+    }
+
+    #[test]
+    fn languages_change_the_prompt_and_the_titles() {
+        let mut cfg = Config::default();
+        cfg.stt.language = "en".into();
+        let heard = system_prompt(&cfg, None);
+        assert!(heard.starts_with(SYSTEM) && heard.ends_with(HEARD));
+        cfg.meeting.language = Written::En;
+        let english = system_prompt(&cfg, None);
+        assert!(english.contains("écris en anglais") && !english.contains(WRITE_IN_FRENCH));
+
+        let card = parse_card("À comprendre : a = b\nÀ demander : c?\nÀ retenir : None");
+        assert_eq!(card.len(), 2);
+        let json = |language| serde_json::to_string(&titled(card.clone(), language)).unwrap();
+        assert!(!json(Written::Fr).contains("lead"));
+        assert!(json(Written::En).contains("You could ask"));
     }
 }

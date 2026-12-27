@@ -68,7 +68,7 @@ fr: {
   i3p: "Claude Code ou Codex, installé et connecté à votre compte, ou une clé OpenRouter. Les entretiens demandent Claude Code.",
   limitsTitle: "Ses faiblesses",
   limits: [
-    "Il n'écoute, n'explique et ne s'affiche qu'en français.",
+    "Il écoute et explique en français ou en anglais. Ses menus existent dans ces deux langues.",
     "Sur Mac, il compile et ses tests passent, mais personne ne l'a encore essayé.",
     "Sans carte NVIDIA, la transcription sur l'ordinateur est lente.",
     "Il entend l'ordinateur, pas votre micro : vos propres phrases lui échappent.",
@@ -84,7 +84,7 @@ en: {
   lede: "Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers.",
   download: "Download for Windows",
   free: "Free and open source",
-  notice: "For now, Jargonoth only listens to and explains French. Help teaching it your language is welcome.",
+  notice: "",
   hint: "It's hungry. Click a word.",
   askLabel: "You could ask",
   scenes: [
@@ -145,7 +145,7 @@ en: {
   i3p: "Claude Code or Codex, installed and signed in to your account, or an OpenRouter key. Interviews need Claude Code.",
   limitsTitle: "Its weaknesses",
   limits: [
-    "It listens, explains and displays in French only.",
+    "It only listens, explains and shows its menus in English or French.",
     "On Mac it compiles and its tests pass, but nobody has tried it yet.",
     "Without an NVIDIA card, transcription on the computer is slow.",
     "It hears the computer, not your microphone: your own sentences escape it.",
@@ -161,7 +161,7 @@ es: {
   lede: "Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu ordenador y explica en directo las palabras que se te escapan. En entrevistas de trabajo, te sugiere respuestas.",
   download: "Descargar para Windows",
   free: "Gratis y de código abierto",
-  notice: "Por ahora, Jargonoth solo escucha y explica en francés. Se agradece ayuda para enseñarle tu idioma.",
+  notice: "Por ahora, Jargonoth solo escucha y explica en francés o en inglés, y sus menús están en esos dos idiomas. Se agradece ayuda para enseñarle tu idioma.",
   hint: "Tiene hambre. Haz clic en una palabra.",
   askLabel: "Podrías preguntar",
   scenes: [
@@ -222,7 +222,7 @@ es: {
   i3p: "Claude Code o Codex, instalado y conectado a tu cuenta, o una clave de OpenRouter. Las entrevistas necesitan Claude Code.",
   limitsTitle: "Sus debilidades",
   limits: [
-    "Solo escucha, explica y se muestra en francés.",
+    "Solo escucha y explica en francés o en inglés, y sus menús están en esos dos idiomas.",
     "En Mac compila y sus pruebas pasan, pero nadie lo ha probado todavía.",
     "Sin tarjeta NVIDIA, la transcripción en el ordenador es lenta.",
     "Oye el ordenador, no tu micrófono: tus propias frases se le escapan.",
@@ -238,7 +238,7 @@ de: {
   lede: "Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor.",
   download: "Für Windows herunterladen",
   free: "Kostenlos und Open Source",
-  notice: "Bisher hört und erklärt Jargonoth nur Französisch. Hilfe beim Beibringen deiner Sprache ist willkommen.",
+  notice: "Bisher versteht und erklärt Jargonoth nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen. Hilfe beim Beibringen deiner Sprache ist willkommen.",
   hint: "Es hat Hunger. Klick auf ein Wort.",
   askLabel: "Du könntest fragen",
   scenes: [
@@ -299,7 +299,7 @@ de: {
   i3p: "Claude Code oder Codex, installiert und mit deinem Konto verbunden, oder ein OpenRouter-Schlüssel. Vorstellungsgespräche brauchen Claude Code.",
   limitsTitle: "Seine Schwächen",
   limits: [
-    "Es hört, erklärt und zeigt alles nur auf Französisch.",
+    "Es versteht und erklärt nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen.",
     "Auf dem Mac kompiliert es und die Tests laufen durch, aber noch niemand hat es ausprobiert.",
     "Ohne NVIDIA-Karte ist die Transkription auf dem Computer langsam.",
     "Es hört den Computer, nicht dein Mikrofon: Deine eigenen Sätze entgehen ihm.",
@@ -315,7 +315,7 @@ pt: {
   lede: "Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Em entrevistas de emprego, ele sugere respostas.",
   download: "Baixar para Windows",
   free: "Gratuito e de código aberto",
-  notice: "Por enquanto, o Jargonoth só escuta e explica em francês. Ajuda para ensinar o seu idioma é bem-vinda.",
+  notice: "Por enquanto, o Jargonoth só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas. Ajuda para ensinar o seu idioma é bem-vinda.",
   hint: "Ele está com fome. Clique em uma palavra.",
   askLabel: "Você poderia perguntar",
   scenes: [
@@ -376,7 +376,7 @@ pt: {
   i3p: "Claude Code ou Codex, instalado e conectado à sua conta, ou uma chave do OpenRouter. As entrevistas precisam do Claude Code.",
   limitsTitle: "Suas fraquezas",
   limits: [
-    "Ele só escuta, explica e aparece em francês.",
+    "Ele só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas.",
     "No Mac, ele compila e os testes passam, mas ninguém o experimentou ainda.",
     "Sem placa NVIDIA, a transcrição no computador é lenta.",
     "Ele ouve o computador, não o seu microfone: suas próprias frases escapam a ele.",
@@ -392,7 +392,7 @@ zh: {
   lede: "会议、YouTube 视频、播客：Jargonoth 会听取电脑播放的声音，并实时解释你没听懂的词。求职面试时，它会提示你怎么回答。",
   download: "下载 Windows 版",
   free: "免费、开源",
-  notice: "目前 Jargonoth 只能听懂并解释法语。欢迎帮助它学会你的语言。",
+  notice: "目前 Jargonoth 只能听懂法语和英语，并用这两种语言解释；菜单也只有这两种语言。欢迎帮助它学会你的语言。",
   hint: "它饿了。点一个词喂它。",
   askLabel: "你可以问",
   scenes: [
@@ -453,7 +453,7 @@ zh: {
   i3p: "已安装并登录你账号的 Claude Code 或 Codex，或者一个 OpenRouter 密钥。面试功能需要 Claude Code。",
   limitsTitle: "它的弱点",
   limits: [
-    "听写、解释和界面目前都只有法语。",
+    "目前只能听法语和英语，并用这两种语言解释；菜单也只有这两种语言。",
     "在 Mac 上可以编译，测试也能通过，但还没有人实际试用过。",
     "没有 NVIDIA 显卡时，本机转写会很慢。",
     "它听的是电脑的声音，不是你的麦克风：你自己说的话它听不到。",

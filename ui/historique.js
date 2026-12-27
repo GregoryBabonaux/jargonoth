@@ -5,9 +5,9 @@
 function startedAt(id) {
   const [, y, mo, d, h, mi] = /^(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)/.exec(id) ?? [];
   if (!y) return id;
-  return new Date(Date.UTC(y, mo - 1, d, h, mi)).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return new Date(Date.UTC(y, mo - 1, d, h, mi)).toLocaleString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
-const lasted = (ms) => ms < 60000 ? "moins d'une minute" : ms < 3600000 ? `${Math.round(ms / 60000)} min` : `${Math.floor(ms / 3600000)} h ${String(Math.floor(ms / 60000) % 60).padStart(2, "0")}`;
+const lasted = (ms) => ms < 60000 ? t("moins d'une minute") : ms < 3600000 ? `${Math.round(ms / 60000)} min` : `${Math.floor(ms / 3600000)} h ${String(Math.floor(ms / 60000) % 60).padStart(2, "0")}`;
 const clock = (ms) => {
   const s = Math.floor(ms / 1000), two = (n) => String(n).padStart(2, "0");
   return `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ""}${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
@@ -31,7 +31,7 @@ function renameListening(l, node, done) {
   input.select();
 }
 /** Sous un titre choisi, le type de contenu reste indiqué. */
-const about = (l) => [l.title && l.name, startedAt(l.id), lasted(l.duration_ms)].filter(Boolean).join(", ").replace(/^./, (c) => c.toUpperCase());
+const about = (l) => [l.title && t(l.name), startedAt(l.id), lasted(l.duration_ms)].filter(Boolean).join(", ").replace(/^./, (c) => c.toUpperCase());
 
 async function showHistory() {
   const all = await invoke("history");
@@ -39,7 +39,7 @@ async function showHistory() {
   const subjects = (moments) => {
     const titles = [...new Set(moments.map((m) => m.title).filter(Boolean))];
     if (!moments.length) return "Rien n'a été expliqué";
-    return titles.slice(0, 6).join(", ") + (titles.length > 6 ? ` et ${titles.length - 6} de plus` : "");
+    return titles.slice(0, 6).join(", ") + (titles.length > 6 ? t(" et {} de plus", titles.length - 6) : "");
   };
   $("#view").replaceChildren(
     ...pageTitle("Historique", "Retrouvez ce que Jargonoth vous a expliqué. Tout reste sur cet ordinateur. Les contenus confidentiels n'y sont pas : rien n'en est enregistré."),
@@ -49,7 +49,7 @@ async function showHistory() {
           el("strong", { textContent: l.title || l.name }),
           el("small", { textContent: about(l) }),
           el("small", { className: "subjects", textContent: subjects(l.moments) }));
-        const rename = el("button", { className: "btn quiet edit", type: "button", textContent: "Renommer", ariaLabel: `Renommer ${l.title || l.name}` });
+        const rename = el("button", { className: "btn quiet edit", type: "button", textContent: "Renommer", ariaLabel: t("Renommer {}", l.title || t(l.name)) });
         rename.onclick = () => { rename.remove(); renameListening(l, card, showHistory); };
         return el("li", {}, card, rename);
       }))

@@ -273,13 +273,21 @@ async fn trial(
     let trial = async {
         let detection = Ai::alone(cfg, provider, &models.detection)?;
         let started = Instant::now();
-        let subject = live::detect_once(&detection, category, last).await?;
+        let subject = live::detect_once(&detection, category, cfg.meeting.language, last).await?;
         let detection_ms = started.elapsed().as_millis() as u64;
         let card = Ai::alone(cfg, provider, &models.card)?;
-        let system = meeting::system_prompt(Some(category));
+        let system = meeting::system_prompt(cfg, Some(category));
         let started = Instant::now();
-        let fields =
-            meeting::generate(&card, &system, lines, &Shown::default(), None, |_| {}).await?;
+        let fields = meeting::generate(
+            &card,
+            &system,
+            lines,
+            &Shown::default(),
+            None,
+            cfg.meeting.language,
+            |_| {},
+        )
+        .await?;
         Ok(Trial {
             card_ms: started.elapsed().as_millis() as u64,
             fields,

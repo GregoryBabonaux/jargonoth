@@ -1,0 +1,53 @@
+{
+ "name": "Direct en anglais, validation",
+ "kind": "video",
+ "description": "Repérage dans une vidéo en anglais, écrit avant la consigne. Personnes et entreprises inventées. Mêmes étiquettes que direct_technique.json.",
+ "profil": "À l'aise avec le développement web. Connaît mal la finance.",
+ "segments": [
+  {
+   "text": "Welcome back to the channel, if you're new here, hit subscribe."
+  },
+  {
+   "text": "Today we're talking about how banks actually make money."
+  },
+  {
+   "text": "When you deposit cash, the bank lends most of it out, that's fractional reserve banking.",
+   "expliquer": [
+    "fractional|reserve"
+   ]
+  },
+  {
+   "text": "It sounds a little crazy, I know."
+  },
+  {
+   "text": "I built a small web app with a REST API to show the numbers.",
+   "connu": [
+    "rest|api"
+   ]
+  },
+  {
+   "text": "Now, when the yield curve inverts, people start to panic.",
+   "expliquer": [
+    "yield"
+   ]
+  },
+  {
+   "text": "And honestly, they're not always wrong."
+  },
+  {
+   "text": "The other thing is duration risk, that's what killed a bank a few years ago.",
+   "expliquer": [
+    "duration"
+   ]
+  },
+  {
+   "text": "You can click the button on the page to refresh the chart.",
+   "connu": [
+    "button|chart|page"
+   ]
+  },
+  {
+   "text": "Anyway, let me know in the comments what you think."
+  }
+ ]
+}
