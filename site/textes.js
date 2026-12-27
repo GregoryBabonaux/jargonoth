@@ -1,6 +1,7 @@
 // Textes de la page, par langue. `scenes` : les phrases de la démonstration. Entre crochets dans `said` : les mots à dévorer, dans l'ordre de `words`.
 const TEXTES = {
 fr: {
+  by: "Un projet de Grégory Babonaux",
   source: "Code source",
   tag: "Il dévore le jargon, vous suivez enfin.",
   lede: "Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. En entretien d'embauche, il vous souffle des réponses.",
@@ -77,6 +78,7 @@ fr: {
   footer: "Licence MIT. Projet indépendant, sans lien avec Anthropic, OpenAI ni OpenRouter.",
 },
 en: {
+  by: "A project by Grégory Babonaux",
   source: "Source code",
   tag: "It devours the jargon. You finally keep up.",
   lede: "Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers.",
@@ -153,6 +155,7 @@ en: {
   footer: "MIT License. Independent project, not affiliated with Anthropic, OpenAI or OpenRouter.",
 },
 es: {
+  by: "Un proyecto de Grégory Babonaux",
   source: "Código fuente",
   tag: "Devora la jerga. Por fin te enteras.",
   lede: "Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu ordenador y explica en directo las palabras que se te escapan. En entrevistas de trabajo, te sugiere respuestas.",
@@ -229,6 +232,7 @@ es: {
   footer: "Licencia MIT. Proyecto independiente, sin relación con Anthropic, OpenAI ni OpenRouter.",
 },
 de: {
+  by: "Ein Projekt von Grégory Babonaux",
   source: "Quellcode",
   tag: "Es frisst den Jargon. Du kommst endlich mit.",
   lede: "Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor.",
@@ -305,6 +309,7 @@ de: {
   footer: "MIT-Lizenz. Unabhängiges Projekt, ohne Verbindung zu Anthropic, OpenAI oder OpenRouter.",
 },
 pt: {
+  by: "Um projeto de Grégory Babonaux",
   source: "Código-fonte",
   tag: "Ele devora o jargão. Você finalmente acompanha.",
   lede: "Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Em entrevistas de emprego, ele sugere respostas.",
@@ -381,6 +386,7 @@ pt: {
   footer: "Licença MIT. Projeto independente, sem vínculo com Anthropic, OpenAI ou OpenRouter.",
 },
 zh: {
+  by: "Grégory Babonaux 的项目",
   source: "源代码",
   tag: "它吞下行话，你终于跟得上了。",
   lede: "会议、YouTube 视频、播客：Jargonoth 会听取电脑播放的声音，并实时解释你没听懂的词。求职面试时，它会提示你怎么回答。",

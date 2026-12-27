@@ -8,6 +8,8 @@
 
 [Français](README.md) | [English](README.en.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | 简体中文
 
+[Grégory Babonaux 的项目](https://www.babonaux.com)
+
 </div>
 
 会议、YouTube 视频、播客：Jargonoth 会听取电脑播放的声音，并实时解释你没听懂的词。求职面试时，它会提示你怎么回答。

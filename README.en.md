@@ -8,6 +8,8 @@
 
 [Français](README.md) | English | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
+[A project by Grégory Babonaux](https://www.babonaux.com)
+
 </div>
 
 Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers.

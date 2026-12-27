@@ -11,7 +11,7 @@ a { color: var(--action); text-underline-offset: 3px; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
 h1, h2 { font-family: var(--gothic); font-weight: 700; margin: 0; text-wrap: balance; }
 
-.top { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 22px; padding-top: 20px; font-size: 16px; }
+.top { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 22px; padding-top: 20px; font-size: 16px; }
 .top select { font: inherit; color: inherit; padding: 6px 10px; border: 1.5px solid #8fa5a1; border-radius: 8px; background: var(--sheet); }
 
 /* ---------- ouverture ---------- */
@@ -72,6 +72,7 @@ ol.steps li::before { content: counter(s); display: block; font: 700 68px/0.9 va
 ol.steps b { display: block; font-size: 20px; }
 ul.limits { margin: 24px 0 0; padding: 0 0 0 1.1em; max-width: 68ch; }
 ul.limits li { margin-bottom: 10px; }
+footer p { margin: 6px 0 0; }
 footer { margin-top: 96px; padding: 26px 0 40px; border-top: 1.5px solid var(--rule); color: var(--slate); font-size: 16px; }
 
 @media (max-width: 860px) {

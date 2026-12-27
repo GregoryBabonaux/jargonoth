@@ -8,6 +8,8 @@
 
 [Français](README.md) | [English](README.en.md) | [Español](README.es.md) | Deutsch | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
+[Ein Projekt von Grégory Babonaux](https://www.babonaux.com)
+
 </div>
 
 Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor.

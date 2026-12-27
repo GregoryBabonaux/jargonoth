@@ -8,6 +8,8 @@
 
 [Français](README.md) | [English](README.en.md) | Español | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
+[Un proyecto de Grégory Babonaux](https://www.babonaux.com)
+
 </div>
 
 Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu ordenador y explica en directo las palabras que se te escapan. En entrevistas de trabajo, te sugiere respuestas.

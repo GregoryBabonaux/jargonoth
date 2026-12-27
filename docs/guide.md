@@ -8,7 +8,7 @@ Jargonoth écoute le son de votre ordinateur et affiche une petite fenêtre par-
 | devant une vidéo YouTube, un podcast, un cours en ligne | l'explication, et un exemple concret | page Démarrer, « Vidéo ou conférence », puis lancez la vidéo |
 | en entretien d'embauche | une réponse à dire ou une anti-sèche, tirée de votre parcours | page Entretiens, avec votre CV et l'annonce |
 
-Présentation rapide : [README](../README.md).
+Présentation rapide : [README](../README.md). Un projet de Grégory Babonaux : [babonaux.com](https://www.babonaux.com).
 
 Windows. Sous macOS (14.6 ou plus), l'app compile et ses tests passent, mais elle n'a pas encore été essayée sur un Mac.
 
