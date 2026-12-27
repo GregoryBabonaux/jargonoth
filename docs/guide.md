@@ -24,7 +24,7 @@ Au premier lancement, la page Démarrer liste ce qui manque et l'installe en un 
 | Codex | l'app Codex ou son CLI, connecté à votre abonnement ChatGPT |
 | OpenRouter | une clé, à saisir dans Réglages, et du crédit |
 
-Les entretiens et la rédaction des fiches utilisent toujours Claude, avec OpenRouter en secours.
+Les entretiens demandent Claude. Si une clé OpenRouter est enregistrée, chaque question part aux deux en même temps et la réponse la plus rapide s'affiche (`race = false` dans `[llm]` : Claude d'abord, OpenRouter seulement s'il échoue). La rédaction des fiches utilise Claude, avec OpenRouter en secours.
 
 Profils, réglages, modèles et clé sont dans `%LOCALAPPDATA%\com.jargonoth.desktop`. Une mise à jour (relancer un `setup.exe` plus récent) n'y touche pas. La désinstallation non plus, sauf si vous cochez la suppression des données : sans cela, il reste jusqu'à 2 Go à supprimer à la main.
 
@@ -214,7 +214,7 @@ Le premier affiche la suggestion que l'app proposerait pour une phrase. Le secon
 ## Ce qui part où
 
 - **Audio** : il reste sur la machine avec la transcription `local`. Avec `openrouter`, chaque segment de parole y est envoyé.
-- **Texte** : la transcription des 3 dernières minutes et votre `context.md` partent chez Anthropic (via `claude`) et chez OpenRouter à chaque question possible, en entretien. En réunion et en vidéo, ils partent chez l'IA choisie dans Réglages (OpenAI avec Codex).
+- **Texte** : la transcription des 3 dernières minutes et votre `context.md` partent, en entretien et à chaque question possible, chez Anthropic (via `claude`) et, si une clé est enregistrée, chez OpenRouter en même temps. En réunion et en vidéo, ils partent chez l'IA choisie dans Réglages (OpenAI avec Codex).
 - **Vos documents** : le CV, les articles et la fiche de poste partent chez Anthropic (ou OpenRouter en secours) quand vous faites rédiger une fiche ou un dossier. Ensuite, la fiche et le dossier accompagnent chaque question.
 - **Écran** : rien par défaut. Avec `--screen`, une capture part à chaque appel. Limitez-la à une fenêtre (`window_title`) et à une zone (`region`) dans `[screen]`, et vérifiez le résultat avec `shot`.
 - **Overlay** : sous Windows, il est exclu des captures et des partages d'écran, sauf si vous choisissez « Tout le monde » dans Réglages (`content_protected`). Sous macOS, ce n'est pas garanti : partagez une fenêtre plutôt que l'écran.

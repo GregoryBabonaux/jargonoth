@@ -335,8 +335,7 @@ fn main() -> Result<()> {
             confidential,
             llm::openrouter::api_key().is_some(),
         ),
-        None if cfg.llm.race => Mode::Race,
-        None => Mode::Claude,
+        None => interview_mode(cfg.llm.race, llm::openrouter::api_key().is_some()),
     });
 
     let runtime = tokio::runtime::Builder::new_multi_thread()
@@ -353,6 +352,15 @@ fn main() -> Result<()> {
         }
     }
     result
+}
+
+/// En entretien, sans clé OpenRouter, Claude répond seul.
+fn interview_mode(race: bool, has_key: bool) -> Mode {
+    match (has_key, race) {
+        (false, _) => Mode::ClaudeOnly,
+        (true, true) => Mode::Race,
+        (true, false) => Mode::Claude,
+    }
 }
 
 /// En réunion, pas de course : OpenRouter la gagne toujours, avec des cartes moins justes. Sans clé,
@@ -685,6 +693,14 @@ mod tests {
         assert!(auto_journal(&cfg, &args("app --reunion x overlay"), false));
         assert!(!auto_journal(&cfg, &args("app --reunion x overlay"), true));
         assert!(!auto_journal(&cfg, &args("app --wav a.wav overlay"), false));
+    }
+
+    #[test]
+    fn an_interview_works_without_an_openrouter_key() {
+        assert_eq!(interview_mode(true, false), Mode::ClaudeOnly);
+        assert_eq!(interview_mode(false, false), Mode::ClaudeOnly);
+        assert_eq!(interview_mode(true, true), Mode::Race);
+        assert_eq!(interview_mode(false, true), Mode::Claude);
     }
 
     #[test]

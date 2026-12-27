@@ -46,7 +46,7 @@
 | | |
 |---|---|
 | **声音** | 留在你的电脑上，并在本机转成文字。你也可以选择在线转写，对电脑的负担更小。 |
-| **文字** | 发送给你选择的 AI：Claude、Codex 或 OpenRouter。自动模式下，几乎是整段对话。面试时始终使用 Claude（OpenRouter 备用），你的个人资料也会一并发送。 |
+| **文字** | 发送给你选择的 AI：Claude、Codex 或 OpenRouter。自动模式下，几乎是整段对话。面试时，文字和你的个人资料会发送给 Claude；如果你有 OpenRouter 密钥，也会同时发送给 OpenRouter，显示最先返回的回答。 |
 | **保密会议** | 不保存任何内容，也不经过 OpenRouter。文字仍会发送给 Claude；经你允许，也可以发送给 Codex。 |
 | **其他与会者** | 他们不知道它在听。请告诉他们：在一些国家，这是法律要求。 |
 
@@ -54,7 +54,7 @@
 
 1. **安装**：无需管理员权限。安装程序没有数字签名，Windows 会显示警告。 [下载 Windows 版](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **让它长大**：首次启动时，点一下即可安装转写组件：有 NVIDIA 显卡需 1.3 GB，没有则需 0.6 GB。
-3. **给它一个大脑**：已安装并登录你账号的 Claude Code 或 Codex，或者一个 OpenRouter 密钥。
+3. **给它一个大脑**：已安装并登录你账号的 Claude Code 或 Codex，或者一个 OpenRouter 密钥。面试功能需要 Claude Code。
 
 ## 它的弱点
 

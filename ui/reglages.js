@@ -49,7 +49,7 @@ async function showSettings() {
   $("#view").replaceChildren(
     ...pageTitle("Réglages", "Vos choix s'appliquent dès la prochaine écoute."),
     knowledgeBlock(known),
-    block("Quelle IA vous explique les choses ?", "Pour les réunions et les vidéos. Les entretiens utilisent toujours Claude, avec OpenRouter en secours.", ai),
+    block("Quelle IA vous explique les choses ?", "Pour les réunions et les vidéos. En entretien, la question et votre fiche partent chez Claude et, si vous avez une clé, chez OpenRouter en même temps.", ai),
     block("Où le son devient-il du texte ?", "Jargonoth transcrit ce qu'il entend avant de l'expliquer.", transcription),
     block("Qui voit la fenêtre d'explications ?", "Quand vous partagez ou capturez votre écran pendant une écoute.", privacy),
     block("Où sont vos données ?", "Votre parcours, vos entretiens et l'historique de vos écoutes restent sur cet ordinateur, dans ce dossier.",

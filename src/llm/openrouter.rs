@@ -43,7 +43,7 @@ impl OpenRouterBackend {
         Self::with_key(cfg, api_key)
     }
 
-    /// Pour un secours facultatif : sans clé, seul un appel échoue (refusé par OpenRouter).
+    /// Pour un secours facultatif : sans clé, un appel échoue avant tout envoi.
     pub fn optional(cfg: OpenRouterConfig) -> Result<Self> {
         Self::with_key(cfg, api_key().unwrap_or_default())
     }
@@ -63,6 +63,9 @@ impl LlmBackend for OpenRouterBackend {
     }
 
     async fn stream(&self, prompt: Prompt) -> Result<EventStream> {
+        if self.api_key.is_empty() {
+            bail!("openrouter : aucune clé, rien n'est envoyé");
+        }
         let user_content = match &prompt.image {
             // Format vérifié le 2026-11-11 : bloc image_url en data URL avant le texte.
             Some(shot) => serde_json::json!([
@@ -195,6 +198,24 @@ pub fn parse_sse_line(line: &str) -> SseItem {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn without_a_key_nothing_is_sent() {
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        server.set_nonblocking(true).unwrap();
+        let cfg = OpenRouterConfig {
+            endpoint: format!("http://{}", server.local_addr().unwrap()),
+            ..Default::default()
+        };
+        let backend = OpenRouterBackend::with_key(cfg, String::new()).unwrap();
+        let prompt = Prompt {
+            system: String::new(),
+            user: "secret".into(),
+            image: None,
+        };
+        assert!(backend.stream(prompt).await.is_err());
+        assert!(server.accept().is_err(), "aucune connexion attendue");
+    }
 
     #[test]
     fn content_delta() {

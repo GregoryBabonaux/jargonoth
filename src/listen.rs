@@ -471,7 +471,7 @@ impl Assistant {
                 }
             });
         }
-        let openrouter = Arc::new(OpenRouterBackend::from_env(cfg.llm.openrouter.clone())?);
+        let openrouter = Arc::new(OpenRouterBackend::optional(cfg.llm.openrouter.clone())?);
         let backend = Arc::new(SwitchBackend::new(
             mode,
             claude,

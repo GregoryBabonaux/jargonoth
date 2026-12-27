@@ -46,7 +46,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 | | |
 |---|---|
 | **The sound** | It stays on your computer, where it is transcribed. You can pick online transcription instead, lighter on the machine. |
-| **The text** | It goes to the AI you choose: Claude, Codex or OpenRouter. In automatic mode, that is almost the whole conversation. In interviews, it is always Claude, with OpenRouter as a backup, and your profile goes along. |
+| **The text** | It goes to the AI you choose: Claude, Codex or OpenRouter. In automatic mode, that is almost the whole conversation. In interviews, it goes with your profile to Claude and, if you have a key, to OpenRouter at the same time: the fastest answer is shown. |
 | **Confidential meetings** | Nothing is saved and nothing goes through OpenRouter. The text still goes to Claude, or to Codex if you allow it. |
 | **The other people** | They don't know it is listening. Tell them: in some countries, you have to. |
 
@@ -54,7 +54,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 
 1. **Install it.** No administrator rights needed. The installer isn't signed, so Windows will show a warning. [Download for Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **Let it grow.** On first launch, one click installs transcription: 1.3 GB with an NVIDIA card, 0.6 GB without.
-3. **Give it a brain.** Claude Code or Codex, installed and signed in to your account, or an OpenRouter key.
+3. **Give it a brain.** Claude Code or Codex, installed and signed in to your account, or an OpenRouter key. Interviews need Claude Code.
 
 ## Its weaknesses
 

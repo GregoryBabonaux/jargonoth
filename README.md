@@ -43,7 +43,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 | | |
 |---|---|
 | **Le son** | Il reste sur votre ordinateur, où il est transcrit. Vous pouvez choisir une transcription en ligne, plus légère pour la machine. |
-| **Le texte** | Il part chez l'IA que vous choisissez : Claude, Codex ou OpenRouter. En mode automatique, c'est presque toute la conversation. En entretien, c'est toujours Claude, avec OpenRouter en secours, et votre fiche part avec. |
+| **Le texte** | Il part chez l'IA que vous choisissez : Claude, Codex ou OpenRouter. En mode automatique, c'est presque toute la conversation. En entretien, il part avec votre fiche chez Claude et, si vous avez une clé, chez OpenRouter en même temps : la réponse la plus rapide s'affiche. |
 | **Les réunions confidentielles** | Rien n'est enregistré et rien ne passe par OpenRouter. Le texte part quand même chez Claude, ou chez Codex si vous l'autorisez. |
 | **Les autres participants** | Ils ne savent pas qu'il écoute. Prévenez-les : selon le pays, c'est une obligation. |
 
@@ -51,7 +51,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 
 1. **Installez-le.** Pas besoin d'être administrateur. L'installateur n'est pas signé : Windows affichera un avertissement. [Télécharger pour Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **Laissez-le grandir.** Au premier lancement, un clic installe la transcription : 1,3 Go avec une carte NVIDIA, 0,6 Go sinon.
-3. **Donnez-lui un cerveau.** Claude Code ou Codex, installé et connecté à votre compte, ou une clé OpenRouter.
+3. **Donnez-lui un cerveau.** Claude Code ou Codex, installé et connecté à votre compte, ou une clé OpenRouter. Les entretiens demandent Claude Code.
 
 ## Ses faiblesses
 

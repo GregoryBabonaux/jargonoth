@@ -46,7 +46,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 | | |
 |---|---|
 | **Der Ton** | Er bleibt auf deinem Computer und wird dort in Text umgewandelt. Alternativ geht das online, was den Rechner schont. |
-| **Der Text** | Er geht an die KI deiner Wahl: Claude, Codex oder OpenRouter. Im Automatikmodus ist das fast das ganze Gespräch. Im Vorstellungsgespräch ist es immer Claude, mit OpenRouter als Reserve, und dein Profil geht mit. |
+| **Der Text** | Er geht an die KI deiner Wahl: Claude, Codex oder OpenRouter. Im Automatikmodus ist das fast das ganze Gespräch. Im Vorstellungsgespräch geht er mit deinem Profil an Claude und, falls du einen Schlüssel hast, gleichzeitig an OpenRouter: Die schnellste Antwort wird angezeigt. |
 | **Vertrauliche Meetings** | Nichts wird gespeichert, nichts läuft über OpenRouter. Der Text geht trotzdem an Claude, oder an Codex, wenn du es erlaubst. |
 | **Die anderen im Call** | Sie wissen nicht, dass es mithört. Sag es ihnen: In manchen Ländern ist das Pflicht. |
 
@@ -54,7 +54,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 
 1. **Installieren.** Ohne Administratorrechte. Der Installer ist nicht signiert, Windows zeigt daher eine Warnung. [Für Windows herunterladen](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **Wachsen lassen.** Beim ersten Start installiert ein Klick die Transkription: 1,3 GB mit NVIDIA-Karte, sonst 0,6 GB.
-3. **Gib ihm ein Gehirn.** Claude Code oder Codex, installiert und mit deinem Konto verbunden, oder ein OpenRouter-Schlüssel.
+3. **Gib ihm ein Gehirn.** Claude Code oder Codex, installiert und mit deinem Konto verbunden, oder ein OpenRouter-Schlüssel. Vorstellungsgespräche brauchen Claude Code.
 
 ## Seine Schwächen
 

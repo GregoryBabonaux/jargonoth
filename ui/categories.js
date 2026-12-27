@@ -100,7 +100,7 @@ async function showStart() {
     el("h3", { textContent: "Ce que Jargonoth affichera" }),
     el("p", { className: "said" }, "Quelqu'un dit : ", el("q", { textContent: EXAMPLE.said })),
     perched(explained(exampleFields(false))),
-    el("p", { className: "legend", textContent: "Dans une petite fenêtre au-dessus de votre visio, quand vous cliquez sur « Expliquer », ou de lui-même si vous activez les explications automatiques." }),
+    el("p", { className: "legend", textContent: "Dans une petite fenêtre, par-dessus la visio ou la vidéo, quand vous cliquez sur « Expliquer », ou de lui-même si vous activez les explications automatiques." }),
     el("p", { className: "legend" }, `Explications par ${PROVIDERS[ready.usual][0]}, son transcrit ${voice}. `,
       el("button", { className: "btn quiet", type: "button", textContent: "Changer", onclick: () => show("reglages") })));
   if (!known.trim()) {
