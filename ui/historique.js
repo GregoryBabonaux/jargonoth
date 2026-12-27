@@ -30,6 +30,43 @@ function renameListening(l, node, done) {
   input.focus();
   input.select();
 }
+/** Bouton qui ouvre la vidéo dans le navigateur, à cet endroit s'il est connu. */
+function watchButton(l, spot, label) {
+  const video = l.videos[spot?.video];
+  if (!video?.youtube) return "";
+  const at = spot.at_s ?? null;
+  return el("button", {
+    className: "btn quiet watch", type: "button", textContent: at === null ? t(label) : `${t(label)} (${clock(at * 1000)})`,
+    onclick: () => invoke("open_video", { youtube: video.youtube, at }).catch((error) => say(String(error))),
+  });
+}
+/** Les vidéos écoutées et leur adresse, à coller quand elle n'a pas été trouvée. */
+function videosOf(l, done) {
+  const line = (video, i) => {
+    const item = el("li", {});
+    const paste = el("button", { className: "btn quiet", type: "button", textContent: video.youtube ? "Changer l'adresse" : "Ajouter l'adresse de la vidéo YouTube" });
+    paste.onclick = () => {
+      const input = el("input", { type: "text", className: "line", placeholder: "https://www.youtube.com/watch?v=…", ariaLabel: "Adresse de la vidéo", value: video.youtube ? `https://www.youtube.com/watch?v=${video.youtube}` : "" });
+      const form = el("form", { className: "renaming" }, input, el("button", { className: "btn", textContent: "Enregistrer" }),
+        el("button", { className: "btn quiet", type: "button", textContent: "Annuler", onclick: done }));
+      input.onkeydown = (event) => { if (event.key === "Escape") done(); };
+      form.onsubmit = async (event) => {
+        event.preventDefault();
+        try {
+          await invoke("set_video", { id: l.id, title: video.title, address: input.value });
+          await done();
+        } catch (error) { say(String(error)); }
+      };
+      item.replaceChildren(form, ...(video.title ? [] : [el("small", { textContent: "Les passages seront retrouvés à peu près, comme si la vidéo avait démarré avec l'écoute. Si elle avait déjà commencé, collez l'adresse avec sa minute (« Copier l'URL de la vidéo à partir de cet instant »)." })]));
+      input.focus();
+    };
+    const name = [video.title, video.channel].filter(Boolean).join(", ");
+    item.append(name ? el("span", { textContent: name }) : "", watchButton(l, { video: i }, "Ouvrir la vidéo"), paste);
+    return item;
+  };
+  if (l.interview) return "";
+  return el("ul", { className: "videos" }, ...(l.videos.length ? l.videos : [{ title: "", channel: "", youtube: "" }]).map(line));
+}
 /** Sous un titre choisi, le type de contenu reste indiqué. */
 const about = (l) => [l.title && t(l.name), startedAt(l.id), lasted(l.duration_ms)].filter(Boolean).join(", ").replace(/^./, (c) => c.toUpperCase());
 
@@ -67,7 +104,8 @@ async function showListening(id) {
       m.said ? el("p", { className: "said" }, el("q", { textContent: m.said })) : "",
       m.reply
         ? el("div", { className: "explained" }, el("h4", { textContent: m.title || "Réponse proposée" }), el("p", { className: "reply", textContent: m.reply }))
-        : explained(m.fields, m.title)));
+        : explained(m.fields, m.title),
+      watchButton(l, m.spot, "Revoir ce passage")));
   const heard = el("details", { className: "more" },
     el("summary", { textContent: "Tout ce qui a été entendu" }),
     el("ol", { className: "heard" }, ...l.heard.map((h) => el("li", {}, time(h), el("span", { textContent: h.text })))));
@@ -92,6 +130,7 @@ async function showListening(id) {
         } catch (error) { say(String(error)); }
       })),
     el("p", { className: "lede", textContent: `${about(l)}.` }),
+    videosOf(l, () => showListening(id)),
     el("div", { className: "beside" }, el("div", {}, moments, heard), index));
   $("main").scrollTop = 0;
 }

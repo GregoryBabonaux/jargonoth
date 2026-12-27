@@ -39,7 +39,7 @@ Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu orde
 
 ## Después, te lo devuelve todo
 
-Cada sesión queda en el historial: cada explicación a su hora, la frase que la provocó y todo lo que se oyó. Conéctalo a Claude o Codex por MCP y pídeles un resumen o una decisión tomada. Viene desactivado: lo que leen se envía a sus servidores.
+Cada sesión queda en el historial: cada explicación a su hora, la frase que la provocó y todo lo que se oyó. Si era un vídeo de YouTube, un clic lo reabre en ese momento. Conéctalo a Claude o Codex por MCP y pídeles un resumen o una decisión tomada. Viene desactivado: lo que leen se envía a sus servidores.
 
 <img src="site/media/historique.png" alt="La página de historial, en francés: una sesión releída, explicación por explicación." width="825">
 

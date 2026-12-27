@@ -375,6 +375,21 @@ fn rename_listening(
 }
 
 #[tauri::command]
+fn set_video(
+    state: tauri::State<AdminState>,
+    id: String,
+    title: String,
+    address: String,
+) -> CommandResult<()> {
+    text(history::set_video(&state.data_dir, &id, &title, &address))
+}
+
+#[tauri::command(async)]
+fn open_video(youtube: String, at: Option<u64>) -> CommandResult<()> {
+    text(crate::video::open(&youtube, at))
+}
+
+#[tauri::command]
 fn delete_listening(state: tauri::State<AdminState>, id: String) -> CommandResult<()> {
     text(history::delete(&state.data_dir, &id))
 }
@@ -457,6 +472,8 @@ pub fn run(config_path: PathBuf) -> Result<()> {
             history,
             past_listening,
             rename_listening,
+            set_video,
+            open_video,
             delete_listening,
             settings::ai_settings,
             settings::save_ai,

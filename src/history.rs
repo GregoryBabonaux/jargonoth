@@ -10,10 +10,15 @@ use serde_json::Value;
 
 use crate::store::timestamp;
 use crate::ui::UiEvent;
+use crate::video;
 
 /// Phrases rappelées avec une explication : celles qui la précèdent.
 const SAID_BEFORE: usize = 3;
 const MAX_TITLE: usize = 120;
+/// Retard possible entre un changement dans la vidéo et sa ligne de journal.
+const NOTED_LATE_MS: u64 = 2500;
+/// Un passage revu commence un peu avant sa première phrase.
+const LEAD_MS: f64 = 2000.0;
 /// Début de la ligne de journal qui donne l'intitulé d'un entretien.
 pub const INTERVIEW: &str = "Entretien : ";
 
@@ -30,6 +35,34 @@ pub struct Listening {
     pub duration_ms: u64,
     pub moments: Vec<Moment>,
     pub heard: Vec<Heard>,
+    pub videos: Vec<Video>,
+}
+
+/// Une vidéo écoutée.
+#[derive(Debug, Serialize)]
+pub struct Video {
+    /// Vide si seule l'adresse est connue, parce qu'elle a été collée.
+    pub title: String,
+    pub channel: String,
+    /// Identifiant YouTube, vide s'il est inconnu.
+    pub youtube: String,
+}
+
+/// Un endroit d'une vidéo.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Spot {
+    /// Rang dans [`Listening::videos`].
+    pub video: usize,
+    /// Inconnue pour un direct.
+    pub at_s: Option<u64>,
+}
+
+/// Où en était la vidéo à un instant de l'écoute.
+struct Mark {
+    t_ms: u64,
+    video: usize,
+    position_ms: Option<u64>,
+    rate: f64,
 }
 
 /// Une explication, ou une réponse soufflée en entretien.
@@ -42,6 +75,11 @@ pub struct Moment {
     /// Lignes de l'explication, telles qu'affichées pendant l'écoute.
     pub fields: Value,
     pub reply: String,
+    /// Où revoir ce passage.
+    pub spot: Option<Spot>,
+    /// Début des phrases rappelées.
+    #[serde(skip)]
+    from_ms: u64,
     #[serde(skip)]
     key: (bool, u64),
     #[serde(skip)]
@@ -52,6 +90,9 @@ pub struct Moment {
 pub struct Heard {
     pub t_ms: u64,
     pub text: String,
+    pub spot: Option<Spot>,
+    #[serde(skip)]
+    from_ms: u64,
 }
 
 fn folder(data_dir: &Path) -> PathBuf {
@@ -126,16 +167,40 @@ pub fn read(data_dir: &Path, id: &str) -> Result<Listening> {
 
 /// Ligne de journal qui donne son titre à une écoute.
 pub fn title(text: &str) -> UiEvent {
-    let words: Vec<&str> = text.split_whitespace().collect();
     UiEvent::Title {
-        text: words.join(" ").chars().take(MAX_TITLE).collect(),
+        text: one_line(text),
     }
+}
+
+fn one_line(text: &str) -> String {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    words.join(" ").chars().take(MAX_TITLE).collect()
 }
 
 /// Ajoute le nouveau titre à la fin du journal, sans réécrire le reste. Vide : retire le titre.
 pub fn rename(data_dir: &Path, id: &str, new: &str) -> Result<()> {
+    append(data_dir, id, &title(new))
+}
+
+/// Donne son adresse à la vidéo de ce titre, ou à l'écoute entière si le titre est vide. Une
+/// adresse vide l'oublie.
+pub fn set_video(data_dir: &Path, id: &str, title: &str, address: &str) -> Result<()> {
+    let (youtube, start_s) = if address.trim().is_empty() {
+        Default::default()
+    } else {
+        video::parse_address(address).context("ce n'est pas l'adresse d'une vidéo YouTube")?
+    };
+    let event = UiEvent::VideoAddress {
+        title: title.to_string(),
+        youtube,
+        start_s,
+    };
+    append(data_dir, id, &event)
+}
+
+fn append(data_dir: &Path, id: &str, event: &UiEvent) -> Result<()> {
     let path = existing(data_dir, id)?;
-    let line = serde_json::to_string(&title(new))?;
+    let line = serde_json::to_string(event)?;
     std::fs::OpenOptions::new()
         .append(true)
         .open(&path)
@@ -158,7 +223,9 @@ pub(crate) fn parse(id: &str, journal: &str) -> Listening {
         duration_ms: 0,
         moments: Vec::new(),
         heard: Vec::new(),
+        videos: Vec::new(),
     };
+    let mut marks: Vec<Mark> = Vec::new();
     // Dans le doute, c'est un entretien : seule une réunion ou une vidéo se nomme « Écoute : ». Les
     // versions 0.1.0 à 0.1.2 nommaient aussi un entretien ainsi, mais il laisse d'autres traces.
     let mut named = false;
@@ -191,7 +258,38 @@ pub(crate) fn parse(id: &str, journal: &str) -> Listening {
             "segment" => out.heard.push(Heard {
                 t_ms: number("t_ms"),
                 text: text("text").to_string(),
+                spot: None,
+                from_ms: number("t_ms").saturating_sub(number("total_ms") + number("audio_ms")),
             }),
+            "video" => {
+                let video = out.video(text("title"));
+                out.videos[video].channel = one_line(text("channel"));
+                out.videos[video].youtube = text("youtube").to_string();
+                let rate = event["rate"].as_f64().unwrap_or_default();
+                let since = number("since_ms");
+                let played = (since as f64 * rate) as u64;
+                marks.push(Mark {
+                    t_ms: number("t_ms").saturating_sub(since),
+                    video,
+                    position_ms: event["position_ms"]
+                        .as_u64()
+                        .map(|p| p.saturating_sub(played)),
+                    rate,
+                });
+            }
+            "video_address" => {
+                let video = out.video(text("title"));
+                out.videos[video].youtube = text("youtube").to_string();
+                // Aucune vidéo repérée : elle est supposée lue sans pause depuis le début.
+                if text("title").is_empty() {
+                    marks = vec![Mark {
+                        t_ms: 0,
+                        video,
+                        position_ms: Some(number("start_s") * 1000),
+                        rate: 1.0,
+                    }];
+                }
+            }
             "topic" => {
                 out.moment((false, number("id")), number("t_ms")).title =
                     text("subject").to_string()
@@ -239,11 +337,62 @@ pub(crate) fn parse(id: &str, journal: &str) -> Listening {
             moment.title = question.trim().to_string();
             moment.reply = reply.trim().to_string();
         }
+        moment.spot = spot(&marks, moment.from_ms);
+    }
+    for heard in &mut out.heard {
+        heard.spot = spot(&marks, heard.from_ms);
+    }
+    if let [only] = out.videos.as_slice()
+        && out.title.is_empty()
+        && !only.youtube.is_empty()
+    {
+        out.title = only.title.clone();
     }
     out
 }
 
+/// Où en était la vidéo quand on a entendu cela. Rien si elle était en pause : le son venait
+/// d'ailleurs.
+fn spot(marks: &[Mark], t_ms: u64) -> Option<Spot> {
+    let position = |mark: &Mark| {
+        let since = t_ms as f64 - mark.t_ms as f64;
+        mark.position_ms.map(|p| p as f64 + since * mark.rate)
+    };
+    let next = marks.partition_point(|m| m.t_ms <= t_ms);
+    let current = next
+        .checked_sub(1)
+        .map(|i| &marks[i])
+        .filter(|m| m.rate > 0.0);
+    // Une vidéo vient de démarrer, et sa ligne de journal n'était pas encore écrite.
+    let starting = marks.get(next).filter(|m| {
+        m.rate > 0.0
+            && m.t_ms <= t_ms + NOTED_LATE_MS
+            && current.is_none_or(|c| c.video != m.video)
+            && position(m).is_none_or(|p| p >= -LEAD_MS)
+    });
+    let mark = starting.or(current)?;
+    Some(Spot {
+        video: mark.video,
+        at_s: position(mark).map(|p| ((p - LEAD_MS).max(0.0) / 1000.0) as u64),
+    })
+}
+
 impl Listening {
+    /// Rang de la vidéo de ce titre, ajoutée au besoin.
+    fn video(&mut self, title: &str) -> usize {
+        // Écrit par un inconnu : une seule ligne, pour ne pas en imiter d'autres auprès d'une IA.
+        let title = one_line(title);
+        let known = self.videos.iter().position(|v| v.title == title);
+        known.unwrap_or_else(|| {
+            self.videos.push(Video {
+                title,
+                channel: String::new(),
+                youtube: String::new(),
+            });
+            self.videos.len() - 1
+        })
+    }
+
     /// Moment en cours d'écriture sous cette clé, ou un nouveau. La clé 0 des explications
     /// demandées resert à chaque demande.
     fn moment(&mut self, key: (bool, u64), t_ms: u64) -> &mut Moment {
@@ -254,6 +403,7 @@ impl Listening {
             self.moments.push(Moment {
                 t_ms,
                 said: said.join(" "),
+                from_ms: self.heard.get(from).map_or(t_ms, |h| h.from_ms),
                 key,
                 ..Moment::default()
             });
@@ -297,6 +447,76 @@ mod tests {
             ]
         );
         assert_eq!(l.heard.len(), 2);
+    }
+
+    #[test]
+    fn a_passage_leads_back_to_the_video() {
+        let said = |t: u64| {
+            format!(r#"{{"kind":"segment","t_ms":{t},"text":"x","audio_ms":3000,"total_ms":1000}}"#)
+        };
+        let video = |t: u64, title: &str, id: &str, at: &str, rate: f64| {
+            format!(
+                r#"{{"kind":"video","t_ms":{t},"title":"{title}","channel":"C","youtube":"{id}","position_ms":{at},"rate":{rate}}}"#
+            )
+        };
+        let spots = |lines: &[String]| -> Vec<Option<(usize, Option<u64>)>> {
+            let l = parse("x", &lines.join("\n"));
+            l.heard
+                .iter()
+                .map(|h| h.spot.as_ref().map(|s| (s.video, s.at_s)))
+                .collect()
+        };
+        let lines = [
+            said(5_000), // avant la vidéo
+            // Reconnue à 14 s, elle jouait depuis 10 s.
+            video(14_000, "A", "aaaaaaaaaaa", "5000", 1.0).replace("}", ",\"since_ms\":4000}"),
+            said(15_000), // dit à 11 s, soit 2 s dans la vidéo
+            said(34_000), // dit à 30 s, soit 21 s dans la vidéo
+            video(40_000, "A", "aaaaaaaaaaa", "31000", 2.0),
+            said(54_000),
+            video(60_000, "A", "aaaaaaaaaaa", "71000", 0.0),
+            said(74_000), // en pause
+            video(80_000, "B", "bbbbbbbbbbb", "1500", 1.0),
+            said(83_000), // dit à 79 s, avant que B soit noté
+            video(90_000, "Direct", "ddddddddddd", "null", 1.0),
+            said(104_000),
+        ];
+        assert_eq!(
+            spots(&lines),
+            [
+                None,
+                Some((0, Some(0))),
+                Some((0, Some(19))),
+                Some((0, Some(49))),
+                None,
+                Some((1, Some(0))),
+                Some((2, None)),
+            ]
+        );
+
+        let named = r#"{"kind":"status","t_ms":0,"text":"Écoute : Vidéo"}"#.to_string();
+        let one = parse(
+            "x",
+            &[named.clone(), video(1, "A", "aaaaaaaaaaa", "0", 1.0)].join("\n"),
+        );
+        assert_eq!((one.name.as_str(), one.title.as_str()), ("Vidéo", "A"));
+
+        // Adresse collée après coup, deux fois.
+        let dir = std::env::temp_dir().join(format!("jargonoth-video-{}", std::process::id()));
+        let path = new_path(&dir).unwrap();
+        std::fs::write(&path, [named, said(34_000)].join("\n")).unwrap();
+        let id = path.file_stem().unwrap().to_str().unwrap().to_string();
+        let paste = |address: &str| set_video(&dir, &id, "", address);
+        assert!(paste("https://exemple.fr").is_err());
+        paste("https://youtu.be/aaaaaaaaaaa").unwrap();
+        paste("https://youtu.be/bbbbbbbbbbb?t=60").unwrap();
+        let l = read(&dir, &id).unwrap();
+        assert_eq!((l.videos.len(), l.title.as_str()), (1, ""));
+        assert_eq!(l.videos[0].youtube, "bbbbbbbbbbb");
+        assert_eq!(l.heard[0].spot.as_ref().unwrap().at_s, Some(88));
+        paste(" ").unwrap();
+        assert_eq!(read(&dir, &id).unwrap().videos[0].youtube, "");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

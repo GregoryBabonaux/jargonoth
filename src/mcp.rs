@@ -9,7 +9,7 @@ use anyhow::{Context, Result, bail};
 use serde_json::{Value, json};
 
 use crate::config::{Config, Shared};
-use crate::history::{self, Listening};
+use crate::history::{self, Listening, Spot};
 use crate::store::{Store, slugify};
 
 const MODERN: &str = "2026-07-28";
@@ -191,7 +191,8 @@ fn tools() -> Value {
             "read_listening",
             "Read a listening",
             "Read one listening in order: what was heard and the explanations given, with their \
-             time. Long ones come in pages.",
+             time. For a YouTube video, also the time in the video: add &t=SECONDSs to its address \
+             to link to a passage. Long ones come in pages.",
             json!({
                 "id": { "type": "string", "description": "Id given by list_listenings or search_listenings" },
                 "only": { "type": "string", "enum": ["heard", "explanations"], "description": "Default: both" },
@@ -265,6 +266,9 @@ fn list(library: &Library, args: &Value) -> Result<String> {
         out += &format!("- {}\n", heading(l));
         let terms: Vec<&str> = l.moments.iter().map(|m| m.title.as_str()).collect();
         let terms: Vec<&str> = terms.into_iter().filter(|t| !t.is_empty()).collect();
+        for video in videos(l) {
+            out += &format!("  {video}\n");
+        }
         if !terms.is_empty() {
             let what = if l.interview {
                 "questions"
@@ -316,11 +320,29 @@ fn clock(t_ms: u64) -> String {
     format!("{}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
 }
 
+/// Une ligne par vidéo écoutée, numérotées comme dans [`passages`].
+fn videos(l: &Listening) -> Vec<String> {
+    let line = |(i, v): (usize, &history::Video)| {
+        let mut line = format!("video {}:", i + 1);
+        if !v.title.is_empty() {
+            line += &format!(" « {} »", v.title);
+        }
+        if !v.channel.is_empty() {
+            line += &format!(" by {}", v.channel);
+        }
+        if !v.youtube.is_empty() {
+            line += &format!(" {}", crate::video::address(&v.youtube));
+        }
+        line
+    };
+    l.videos.iter().enumerate().map(line).collect()
+}
+
 /// Ce qui a été entendu et expliqué, dans l'ordre. Une ligne par passage.
 fn passages(l: &Listening, heard: bool, explained: bool) -> Vec<String> {
-    let mut lines: Vec<(u64, String)> = Vec::new();
+    let mut lines: Vec<(u64, &Option<Spot>, String)> = Vec::new();
     if heard {
-        lines.extend(l.heard.iter().map(|h| (h.t_ms, h.text.clone())));
+        lines.extend(l.heard.iter().map(|h| (h.t_ms, &h.spot, h.text.clone())));
     }
     if explained {
         lines.extend(l.moments.iter().map(|m| {
@@ -339,14 +361,21 @@ fn passages(l: &Listening, heard: bool, explained: bool) -> Vec<String> {
             } else {
                 format!("[explained by Jargonoth] {}", fields.join(" / "))
             };
-            (m.t_ms, text)
+            (m.t_ms, &m.spot, text)
         }));
     }
-    lines.sort_by_key(|(t_ms, _)| *t_ms);
+    lines.sort_by_key(|(t_ms, ..)| *t_ms);
     let one_line = |text: &str| text.split_whitespace().collect::<Vec<_>>().join(" ");
     lines
         .iter()
-        .map(|(t_ms, text)| format!("[{}] {}", clock(*t_ms), one_line(text)))
+        .map(|(t_ms, spot, text)| {
+            let spot = spot.as_ref().map(|s| match s.at_s {
+                Some(at) => format!(", video {} at {}", s.video + 1, clock(at * 1000)),
+                None => format!(", video {}", s.video + 1),
+            });
+            let spot = spot.unwrap_or_default();
+            format!("[{}{spot}] {}", clock(*t_ms), one_line(text))
+        })
         .collect()
 }
 
@@ -379,7 +408,8 @@ fn search(library: &Library, args: &Value) -> Result<String> {
     for l in &library.listenings {
         let found: Vec<String> = passages(l, true, true)
             .into_iter()
-            .filter(|p| has(p))
+            // Sans l'heure ni le numéro de la vidéo, que personne n'a dits.
+            .filter(|p| has(p.split_once("] ").map_or(p, |(_, text)| text)))
             .collect();
         if found.is_empty() && !has(&format!("{} {}", l.name, l.title)) {
             continue;
@@ -389,6 +419,9 @@ fn search(library: &Library, args: &Value) -> Result<String> {
             continue;
         }
         out += &format!("{}\n", heading(l));
+        for video in videos(l) {
+            out += &format!("  {video}\n");
+        }
         for passage in found.iter().take(limit - shown) {
             out += &format!("  {passage}\n");
         }
@@ -416,7 +449,8 @@ fn read(library: &Library, args: &Value) -> Result<String> {
         Some("explanations") => (false, true),
         Some(other) => bail!("only: heard or explanations is expected, not {other:?}"),
     };
-    page(&heading(l), &passages(l, heard, explained), args)
+    let lines = [videos(l), passages(l, heard, explained)].concat();
+    page(&heading(l), &lines, args)
 }
 
 /// La page demandée, coupée entre deux lignes tant qu'aucune ne dépasse une page à elle seule.
@@ -679,6 +713,28 @@ mod tests {
         let page = |n: usize| read(&all, &json!({"id":"2026-01-01_0000","page":n})).unwrap();
         assert!(page(1).contains("page 1 of 2") && !page(1).contains("fin"));
         assert!(page(2).contains("fin"));
+    }
+
+    #[test]
+    fn a_video_comes_with_its_address_and_times() {
+        let l = history::parse(
+            "2026-01-01_0000",
+            r#"{"kind":"status","t_ms":0,"text":"Écoute : Vidéo"}
+{"kind":"video","t_ms":0,"title":"Les\n index","channel":"Ada\n","youtube":"aaaaaaaaaaa","position_ms":60000,"rate":1}
+{"kind":"segment","t_ms":9000,"text":"Un index accélère la lecture."}"#,
+        );
+        let library = only(vec![l]);
+        let about = "video 1: « Les index » by Ada https://www.youtube.com/watch?v=aaaaaaaaaaa";
+        let passage = "[0:00:09, video 1 at 0:01:07] Un index";
+        let text = read(&library, &json!({"id":"2026-01-01_0000"})).unwrap();
+        assert!(text.contains(about) && text.contains(passage), "{text}");
+        assert!(list(&library, &json!({})).unwrap().contains(about));
+        let find = |query: &str| search(&library, &json!({"query":query})).unwrap();
+        assert!(find("index").contains(about) && find("index").contains(passage));
+        assert!(
+            !find("video").contains(passage),
+            "mot du repère, pas entendu"
+        );
     }
 
     #[test]

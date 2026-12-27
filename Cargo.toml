@@ -1,6 +1,6 @@
 [package]
 name = "jargonoth"
-version = "0.1.3"
+version = "0.1.4"
 description = "Explique en direct le jargon des réunions et des vidéos"
 license = "MIT"
 repository = "https://github.com/GregoryBabonaux/jargonoth"
@@ -32,6 +32,9 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 voice_activity_detector = "0.2.1"
 xcap = "0.9.10"
 zip = "9.5.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Foundation_Collections", "Media_Control", "Win32_System_Com", "Win32_System_Ole", "Win32_System_Variant", "Win32_UI_Accessibility", "Win32_UI_WindowsAndMessaging"] }
 
 [dev-dependencies]
 tokio = { version = "1.54.1", features = ["test-util"] }

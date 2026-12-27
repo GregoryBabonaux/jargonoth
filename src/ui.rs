@@ -114,6 +114,28 @@ pub enum UiEvent {
     Title {
         text: String,
     },
+    /// Journal seulement : la vidéo YouTube du navigateur, à chaque changement.
+    #[cfg_attr(not(windows), allow(dead_code))]
+    Video {
+        title: String,
+        channel: String,
+        /// Identifiant de la vidéo.
+        youtube: String,
+        /// Inconnue pour un direct.
+        position_ms: Option<u64>,
+        /// Vitesse de lecture, 0 en pause.
+        rate: f64,
+        /// Depuis combien de temps elle jouait ainsi, avant d'être reconnue.
+        since_ms: u64,
+    },
+    /// Journal seulement : adresse collée par la personne. La dernière compte.
+    VideoAddress {
+        /// Titre de la vidéo repérée, vide si aucune ne l'a été.
+        title: String,
+        youtube: String,
+        /// Où en était la vidéo au début de l'écoute.
+        start_s: u64,
+    },
 }
 
 #[derive(Clone)]
@@ -217,6 +239,8 @@ fn print_event(event: &UiEvent) {
         UiEvent::Settings { .. }
         | UiEvent::Clear
         | UiEvent::Title { .. }
+        | UiEvent::Video { .. }
+        | UiEvent::VideoAddress { .. }
         | UiEvent::CardStart
         | UiEvent::CardPart { .. } => {}
     }

@@ -26,6 +26,7 @@ mod style;
 mod transcript;
 mod ui;
 mod usage;
+mod video;
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -308,6 +309,10 @@ fn main() -> Result<()> {
         let path = history::new_path(std::path::Path::new(&cfg.admin.data_dir))?;
         ui::open_event_log(&path).with_context(|| format!("création de {}", path.display()))?;
         tracing::info!("journal de l'écoute : {}", path.display());
+        #[cfg(windows)]
+        if category.is_some() {
+            video::follow();
+        }
     }
     if let Some(title) = &args.titre {
         ui::log(&history::title(title));

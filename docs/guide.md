@@ -131,6 +131,15 @@ Chaque type de contenu (catégorie) de la page Démarrer se modifie, et vous pou
 
 Elles sont enregistrées dans `data/categories.json`, avec l'identifiant à donner à `--reunion`.
 
+### Revoir un passage d'une vidéo YouTube
+
+Dans l'historique, « Revoir ce passage » rouvre la vidéo quelques secondes avant la phrase expliquée.
+
+- **Sous Windows**, la vidéo est reconnue pendant l'écoute, dans Chrome et Brave (essayés), et en principe Edge, Opera, Vivaldi et Firefox (pas essayés). Son onglet doit être affiché quelques secondes, le temps de lire l'adresse ; ensuite vous pouvez en changer. Les pauses et les sauts sont suivis.
+- **Sous macOS, ou si elle n'a pas été reconnue**, ouvrez l'écoute dans l'historique et collez l'adresse. Le passage est alors approximatif : la vidéo est supposée avoir démarré avec l'écoute, sans pause. Si elle avait déjà commencé, collez une adresse qui contient la minute.
+
+Sont notés dans le journal de l'écoute, sur ce poste : le titre, la chaîne, l'adresse et la position de la vidéo. Les autres onglets et les autres sites ne le sont pas. Rien n'est suivi en entretien ni en écoute confidentielle.
+
 ### Explications automatiques
 
 L'interrupteur « Expliquer automatiquement ce que je ne connais sans doute pas » (coupé au départ, ou `--direct`) fait lire chaque phrase à un modèle rapide, qui repère ce que vous ne connaissez sans doute pas. Le sujet s'affiche aussitôt dans le fil et son explication s'écrit à la suite. Le bouton « Expliquer » reste utilisable en même temps.
@@ -154,7 +163,7 @@ La rubrique **MCP** de l'app ouvre l'accès et donne, pour chaque application, l
 
 Le site claude.ai et le téléphone n'acceptent pas de serveur local.
 
-Cinq outils, tous en lecture seule. Pour les écoutes : `list_listenings` (dates, titres, termes expliqués), `search_listenings` (passages qui contiennent tous les mots donnés) et `read_listening` (une écoute, page par page). Pour les entretiens, si vous les partagez : `list_interviews` et `read_interview_document` (fiche, documents, annonces, dossiers). Une écoute confidentielle n'est jamais enregistrée, donc jamais lisible.
+Cinq outils, tous en lecture seule. Pour les écoutes : `list_listenings` (dates, titres, termes expliqués), `search_listenings` (passages qui contiennent tous les mots donnés) et `read_listening` (une écoute, page par page). Pour une vidéo YouTube reconnue, l'adresse et la minute de chaque passage sont données aussi. Pour les entretiens, si vous les partagez : `list_interviews` et `read_interview_document` (fiche, documents, annonces, dossiers). Une écoute confidentielle n'est jamais enregistrée, donc jamais lisible.
 
 Le serveur est le programme lui-même, lancé par l'application branchée avec `jargonoth mcp` : la fenêtre de Jargonoth peut rester fermée. Il ne contacte aucun service. Mais ce qu'il donne part chez l'IA qui le demande, paroles des autres participants comprises. Une phrase entendue peut aussi ressembler à un ordre : le serveur prévient l'IA de ne pas la suivre, sans pouvoir le garantir.
 
