@@ -12,7 +12,7 @@
 
 </div>
 
-Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. Are you the one talking? It explains them to the whole room. In job interviews, it suggests answers. Afterwards, ask Claude or Codex what was said.
+Lessons, meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. Teaching a class or giving a talk? It explains them to the whole room. In job interviews, it suggests answers. Afterwards, ask Claude or Codex what was said.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="It devours the jargon. You finally keep up." width="825"></div>
 
@@ -26,6 +26,7 @@ Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound a
 
 - **Built-in MCP server.** Claude and Codex read your meetings, your videos and, if you want, your interviews. Ask for a decision, a summary or revision notes: they search everything it has heard.
 - **It explains to the whole room.** You're presenting or running a meeting: a banner explains the jargon on screen, for everyone to see.
+- **It helps the class keep up.** It explains the words your group doesn't know yet, and leaves the day's lesson to you.
 - **It explains live.** The term, why it matters, the question to ask. In about 2 seconds in our tests.
 - **It hunts on its own.** It spots the jargon you don't know, without a click.
 - **It finds the moment again.** One click, and the YouTube video reopens just before the sentence.
@@ -77,6 +78,29 @@ Someone talks, a difficult word goes by, the explanation appears at the bottom o
 - **One card at a time.** It fades after 20 seconds. In a lesson, the last three words stay on screen below it. A bad explanation goes away in one click.
 - **In the room or on a call.** Say where your audience is: it listens to the microphone, the computer or both. On a call, share your entire screen.
 - **A glossary at the end.** Every word it explained, ready to copy for your audience.
+
+## In class, nobody gets left behind
+
+One unknown word is enough to lose the thread, and raising a hand isn't always easy. Jargonoth explains it on screen while you get on with your lesson.
+
+> **To work it out, start from the tax base.**<br>
+> Tax base: The amount the tax is calculated on.
+>
+> **So why do you think a doctor doesn't charge any?**<br>
+> It keeps quiet. The question is for the class.
+>
+> **And that's what VAT is for.**<br>
+> It leaves this one to you. It's your topic of the day.
+
+*Made-up examples*
+
+- **Before.** Say what the group already knows and which topic you'll explain yourself.
+- **During.** The last three words stay on screen for ten minutes, for anyone who lost the thread.
+- **After.** Tick what has been learned. Next time, it won't explain those words to that group.
+
+**What if you're the one learning?** Online course, video or podcast: it explains the words that lose you, just to you. Afterwards, ask Claude or Codex for revision notes, with the time of each idea.
+
+Tried on recordings of real lessons, not yet with a live class. It may still give away a hint now and then. Tell your students, and check your school's rules if they can be heard.
 
 ## Its five hunting grounds
 

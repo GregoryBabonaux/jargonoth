@@ -19,6 +19,7 @@ function speak(lang) {
   film.setAttribute("aria-label", t.filmTitle);
   if (film.getAttribute("src") !== `${cut}.mp4`) Object.assign(film, { src: `${cut}.mp4`, poster: `${cut}.jpg` });
   openHall(t);
+  openClass(t);
   askLabel = t.askLabel;
   $("#notice").hidden = !t.notice;
   $("#limits").replaceChildren(...t.limits.map((text) => Object.assign(document.createElement("li"), { textContent: text })));

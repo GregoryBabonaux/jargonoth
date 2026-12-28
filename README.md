@@ -12,7 +12,7 @@ Français | [English](README.en.md) | [Español](README.es.md) | [Deutsch](READM
 
 </div>
 
-Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. C'est vous qui parlez ? Il les explique à toute la salle. En entretien d'embauche, il vous souffle des réponses. Ensuite, demandez à Claude ou à Codex ce qui s'est dit.
+Cours, réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. Vous donnez un cours ou une conférence ? Il les explique à toute la salle. En entretien d'embauche, il vous souffle des réponses. Ensuite, demandez à Claude ou à Codex ce qui s'est dit.
 
 <div align="center"><img src="site/media/demo-fr.gif" alt="Il dévore le jargon, vous suivez enfin." width="825"></div>
 
@@ -26,6 +26,7 @@ Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinat
 
 - **Serveur MCP intégré.** Claude et Codex lisent vos réunions, vos vidéos et, si vous le voulez, vos entretiens. Demandez une décision, un résumé, une fiche de révision : ils vont chercher dans tout ce qu'il a entendu.
 - **Il explique à toute la salle.** Vous présentez ou vous animez une réunion : un bandeau explique le jargon à l'écran, sous les yeux de tous.
+- **Il aide la classe à suivre.** Il explique les mots que votre groupe ne connaît pas encore, et vous laisse la leçon du jour.
 - **Il explique en direct.** Le terme, l'enjeu, la question à poser. En 2 secondes environ lors de nos essais.
 - **Il chasse tout seul.** Il repère le jargon que vous ne connaissez pas, sans un clic.
 - **Il retrouve le passage.** Un clic, et la vidéo YouTube se rouvre juste avant la phrase.
@@ -77,6 +78,29 @@ Quelqu'un parle, un mot difficile passe, l'explication s'affiche en bas de l'éc
 - **Une carte à la fois.** Elle s'efface au bout de 20 secondes. En cours, les trois derniers mots restent affichés dessous. Une explication ratée se retire d'un clic.
 - **Dans la pièce ou en visio.** Dites où est votre public : il écoute le micro, l'ordinateur ou les deux. En visio, partagez l'écran entier.
 - **Un glossaire à la fin.** Tous les mots expliqués, prêts à copier pour votre public.
+
+## En cours, personne ne reste sur le carreau
+
+Un mot inconnu suffit pour décrocher, et on n'ose pas toujours lever la main. Jargonoth l'explique à l'écran, et vous gardez le fil de votre cours.
+
+> **Pour la calculer, on part de l'assiette.**<br>
+> Assiette : Le montant sur lequel on calcule la taxe.
+>
+> **Et à votre avis, pourquoi un médecin n'en facture pas ?**<br>
+> Il se tait. La question est pour la classe.
+>
+> **Voilà donc à quoi sert la TVA.**<br>
+> Il vous la laisse. C'est votre notion du jour.
+
+*Exemples inventés*
+
+- **Avant.** Dites ce que le groupe connaît déjà et la notion que vous expliquez vous-même.
+- **Pendant.** Les trois derniers mots restent à l'écran dix minutes, pour qui a perdu le fil.
+- **Après.** Cochez ce qui est acquis. Au prochain cours, il n'explique plus ces mots au groupe.
+
+**Et si c'est vous qui apprenez ?** Cours en ligne, vidéo ou podcast : il vous explique, à vous seul, les mots qui vous échappent. Ensuite, demandez une fiche de révision à Claude ou à Codex, avec la minute de chaque notion.
+
+Essayé sur des enregistrements de vrais cours, pas encore avec une classe en direct. Il peut lui arriver de donner un indice. Prévenez vos élèves, et voyez les règles de votre établissement s'ils peuvent être entendus.
 
 ## Ses cinq terrains de chasse
 

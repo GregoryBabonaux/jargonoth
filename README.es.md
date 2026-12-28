@@ -12,7 +12,7 @@
 
 </div>
 
-Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu ordenador y explica en directo las palabras que se te escapan. ¿Hablas tú? Se las explica a toda la sala. En entrevistas de trabajo, te sugiere respuestas. Después, pregunta a Claude o a Codex qué se dijo.
+Clases, reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu ordenador y explica en directo las palabras que se te escapan. ¿Das una clase o una charla? Se las explica a toda la sala. En entrevistas de trabajo, te sugiere respuestas. Después, pregunta a Claude o a Codex qué se dijo.
 
 > [!NOTE]
 > Por ahora, Jargonoth solo escucha y explica en francés o en inglés, y sus menús están en esos dos idiomas. Se agradece ayuda para enseñarle tu idioma.
@@ -29,6 +29,7 @@ Reuniones, vídeos de YouTube, pódcasts: Jargonoth escucha el sonido de tu orde
 
 - **Servidor MCP integrado.** Claude y Codex leen tus reuniones, tus vídeos y, si quieres, tus entrevistas. Pide una decisión, un resumen o unos apuntes: buscan en todo lo que ha oído.
 - **Explica a toda la sala.** Presentas o diriges una reunión: una banda explica la jerga en pantalla, a la vista de todos.
+- **Ayuda a la clase a seguir.** Explica las palabras que tu grupo aún no conoce y te deja a ti la lección del día.
 - **Explica en directo.** El término, por qué importa y la pregunta que hacer. En unos 2 segundos en nuestras pruebas.
 - **Caza por su cuenta.** Detecta la jerga que no conoces, sin un clic.
 - **Encuentra el momento.** Un clic, y el vídeo de YouTube se reabre justo antes de la frase.
@@ -80,6 +81,29 @@ Alguien habla, pasa una palabra difícil y la explicación aparece al pie de la 
 - **Una tarjeta a la vez.** Desaparece a los 20 segundos. En clase, las tres últimas palabras siguen visibles debajo. Una mala explicación se retira con un clic.
 - **En la sala o por videollamada.** Indica dónde está tu público: escucha el micrófono, el ordenador o ambos. En videollamada, comparte la pantalla completa.
 - **Un glosario al final.** Todas las palabras explicadas, listas para copiar y enviar a tu público.
+
+## En clase, nadie se queda atrás
+
+Basta una palabra desconocida para perder el hilo, y no siempre es fácil levantar la mano. Jargonoth la explica en pantalla mientras tú sigues con la clase.
+
+> **Para calcularlo, partimos de la base imponible.**<br>
+> Base imponible: El importe sobre el que se calcula el impuesto.
+>
+> **¿Y por qué creéis que un médico no lo cobra?**<br>
+> Se calla. La pregunta es para la clase.
+>
+> **Para eso sirve, pues, el IVA.**<br>
+> Te lo deja a ti. Es tu concepto del día.
+
+*Ejemplos inventados*
+
+- **Antes.** Indica lo que el grupo ya sabe y el concepto que explicas tú.
+- **Durante.** Las tres últimas palabras siguen en pantalla diez minutos, para quien haya perdido el hilo.
+- **Después.** Marca lo aprendido. En la próxima clase, ya no explicará esas palabras al grupo.
+
+**¿Y si quien aprende eres tú?** Curso en línea, vídeo o pódcast: te explica solo a ti las palabras que se te escapan. Después, pide a Claude o a Codex unos apuntes, con el minuto de cada idea.
+
+Probado con grabaciones de clases reales, aún no con una clase en directo. Puede que alguna vez dé una pista. Avisa a tus alumnos y consulta las normas de tu centro si se les puede oír.
 
 ## Sus cinco terrenos de caza
 

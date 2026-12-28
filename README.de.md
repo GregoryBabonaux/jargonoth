@@ -12,7 +12,7 @@
 
 </div>
 
-Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Du redest selbst? Dann erklärt es sie dem ganzen Raum. Im Vorstellungsgespräch schlägt es dir Antworten vor. Danach kannst du Claude oder Codex fragen, was gesagt wurde.
+Unterricht, Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Du unterrichtest oder hältst einen Vortrag? Dann erklärt es sie dem ganzen Raum. Im Vorstellungsgespräch schlägt es dir Antworten vor. Danach kannst du Claude oder Codex fragen, was gesagt wurde.
 
 > [!NOTE]
 > Bisher versteht und erklärt Jargonoth nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen. Hilfe beim Beibringen deiner Sprache ist willkommen.
@@ -29,6 +29,7 @@ Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit
 
 - **MCP-Server eingebaut.** Claude und Codex lesen deine Meetings, deine Videos und, wenn du willst, deine Vorstellungsgespräche. Frag nach einer Entscheidung, einer Zusammenfassung oder Lernnotizen: Sie durchsuchen alles, was es gehört hat.
 - **Es erklärt dem ganzen Raum.** Du präsentierst oder leitest ein Meeting: Ein Banner erklärt den Jargon auf dem Bildschirm, für alle sichtbar.
+- **Es hilft der Klasse mitzukommen.** Es erklärt die Wörter, die deine Gruppe noch nicht kennt, und überlässt dir das Thema des Tages.
 - **Es erklärt live.** Der Begriff, warum er zählt und die passende Frage. In unseren Tests in etwa 2 Sekunden.
 - **Es jagt von allein.** Es erkennt den Jargon, den du nicht kennst, ganz ohne Klick.
 - **Es findet die Stelle wieder.** Ein Klick, und das YouTube-Video öffnet sich kurz vor dem Satz.
@@ -80,6 +81,29 @@ Jemand redet, ein schwieriges Wort fällt, unten auf dem Bildschirm erscheint di
 - **Eine Karte nach der anderen.** Sie verschwindet nach 20 Sekunden. Im Unterricht bleiben die letzten drei Wörter darunter stehen. Eine misslungene Erklärung entfernst du mit einem Klick.
 - **Im Raum oder im Videocall.** Sag, wo dein Publikum ist: Es hört das Mikrofon, den Computer oder beides. Teile im Videocall den ganzen Bildschirm.
 - **Am Ende ein Glossar.** Alle erklärten Wörter, bereit zum Kopieren für dein Publikum.
+
+## Im Unterricht bleibt niemand zurück
+
+Ein unbekanntes Wort genügt, um den Faden zu verlieren, und nicht jeder traut sich zu fragen. Jargonoth erklärt es auf dem Bildschirm, während du weiter unterrichtest.
+
+> **Die Vorsteuer holt sich die Firma vom Finanzamt zurück.**<br>
+> Vorsteuer: Die Umsatzsteuer, die eine Firma auf ihre eigenen Einkäufe zahlt.
+>
+> **Und warum stellt ein Arzt wohl keine in Rechnung?**<br>
+> Es schweigt. Die Frage ist für die Klasse.
+>
+> **Dafür ist die Umsatzsteuer also da.**<br>
+> Das überlässt es dir. Es ist dein Thema des Tages.
+
+*Erfundene Beispiele*
+
+- **Vorher.** Sag, was die Gruppe schon kennt und welches Thema du selbst erklärst.
+- **Währenddessen.** Die letzten drei Wörter bleiben zehn Minuten stehen, falls jemand den Faden verloren hat.
+- **Danach.** Hake ab, was sitzt. Beim nächsten Mal erklärt es der Gruppe diese Wörter nicht mehr.
+
+**Und wenn du selbst lernst?** Onlinekurs, Video oder Podcast: Es erklärt nur dir die Wörter, bei denen du aussteigst. Danach bittest du Claude oder Codex um Lernnotizen, mit der Minute zu jedem Begriff.
+
+Mit Aufnahmen von echtem Unterricht erprobt, noch nicht live mit einer Klasse. Ab und zu kann ihm ein Hinweis herausrutschen. Sag deiner Klasse Bescheid und prüfe die Regeln deiner Schule, falls sie zu hören ist.
 
 ## Seine fünf Jagdreviere
 

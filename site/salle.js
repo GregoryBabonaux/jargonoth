@@ -7,6 +7,14 @@ const FACES = `<div class="faces">${face("#b9d8cf", "#e8b48f", "#13201f")}${face
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 let seen = false;
 
+/** Un cours en trois phrases : il explique un mot, puis se tait deux fois. */
+function openClass(t) {
+  const scene = t.roomScenes.find((s) => s.recap), monster = $(".scene svg").outerHTML.replace(/ id="/g, ' class="');
+  const row = (said, answer, hush) => `<div class="turn${hush ? " hush" : ""}"><p class="talks">${said}</p>${monster}<p class="says">${answer}</p></div>`;
+  $("#lesson").innerHTML = row(scene.said.replace("[", "<mark>").replace("]", "</mark>"), `<b>${scene.term}</b>${scene.text}`)
+    + row(t.classAsk, t.classHush, true) + row(t.classTopic, t.classLeave, true);
+}
+
 function openHall(t) {
   $("#halls").replaceChildren(...t.roomScenes.map((scene) => {
     const button = Object.assign(document.createElement("button"), { type: "button", textContent: scene.tab });

@@ -12,7 +12,7 @@
 
 </div>
 
-Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. É você quem fala? Ele as explica para a sala inteira. Em entrevistas de emprego, ele sugere respostas. Depois, pergunte ao Claude ou ao Codex o que foi dito.
+Aulas, reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Vai dar uma aula ou uma palestra? Ele as explica para a sala inteira. Em entrevistas de emprego, ele sugere respostas. Depois, pergunte ao Claude ou ao Codex o que foi dito.
 
 > [!NOTE]
 > Por enquanto, o Jargonoth só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas. Ajuda para ensinar o seu idioma é bem-vinda.
@@ -29,6 +29,7 @@ Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computa
 
 - **Servidor MCP integrado.** O Claude e o Codex leem suas reuniões, seus vídeos e, se você quiser, suas entrevistas. Peça uma decisão, um resumo ou notas de estudo: eles procuram em tudo o que ele ouviu.
 - **Ele explica para a sala inteira.** Você apresenta ou conduz uma reunião: uma faixa explica o jargão na tela, à vista de todos.
+- **Ele ajuda a turma a acompanhar.** Ele explica as palavras que sua turma ainda não conhece e deixa com você o tema do dia.
 - **Ele explica ao vivo.** O termo, por que importa e a pergunta a fazer. Em cerca de 2 segundos nos nossos testes.
 - **Ele caça sozinho.** Ele identifica o jargão que você não conhece, sem nenhum clique.
 - **Ele reencontra o trecho.** Um clique, e o vídeo do YouTube reabre logo antes da frase.
@@ -80,6 +81,29 @@ Alguém fala, passa uma palavra difícil e a explicação aparece na parte de ba
 - **Um cartão por vez.** Ele some depois de 20 segundos. Em aula, as três últimas palavras continuam visíveis embaixo. Uma explicação ruim sai com um clique.
 - **Na sala ou em chamada.** Diga onde está seu público: ele escuta o microfone, o computador ou os dois. Em chamada, compartilhe a tela inteira.
 - **Um glossário no final.** Todas as palavras explicadas, prontas para copiar e enviar ao seu público.
+
+## Na aula, ninguém fica para trás
+
+Basta uma palavra desconhecida para perder o fio, e nem sempre é fácil levantar a mão. O Jargonoth explica na tela enquanto você continua a aula.
+
+> **Para calcular, partimos da alíquota.**<br>
+> Alíquota: A porcentagem cobrada sobre o valor.
+>
+> **E por que vocês acham que um livro não paga?**<br>
+> Ele fica quieto. A pergunta é para a turma.
+>
+> **Então é para isso que serve o ICMS.**<br>
+> Ele deixa com você. É o seu tema do dia.
+
+*Exemplos inventados*
+
+- **Antes.** Diga o que a turma já conhece e o conceito que você mesmo vai explicar.
+- **Durante.** As três últimas palavras ficam na tela por dez minutos, para quem perdeu o fio.
+- **Depois.** Marque o que foi aprendido. Na próxima aula, ele não explica mais essas palavras à turma.
+
+**E se quem aprende é você?** Curso on-line, vídeo ou podcast: ele explica só para você as palavras que escapam. Depois, peça ao Claude ou ao Codex notas de estudo, com o minuto de cada conceito.
+
+Testado com gravações de aulas reais, ainda não com uma turma ao vivo. Às vezes ele pode deixar escapar uma dica. Avise seus alunos e consulte as regras da sua escola se eles puderem ser ouvidos.
 
 ## Seus cinco territórios de caça
 

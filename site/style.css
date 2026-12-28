@@ -62,7 +62,7 @@ video { display: block; width: 100%; height: auto; margin-top: 28px; border-radi
 .points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
 .points > * { padding: 22px 24px; border-radius: 16px; background: var(--sheet); }
 .points .wide { grid-column: span 2; }
-.points h3 { margin: 0 0 8px; font: 700 30px/1 var(--gothic); text-wrap: balance; }
+.points h3 { overflow-wrap: break-word; hyphens: auto; margin: 0 0 8px; font: 700 30px/1 var(--gothic); text-wrap: balance; }
 .points p { margin: 0; color: var(--slate); }
 .points .star { grid-area: span 2 / span 2; display: flex; flex-direction: column; justify-content: center; padding: 34px 38px; background: var(--subtitle); color: var(--night); text-decoration: none; }
 .points .star h3 { font-size: clamp(46px, 5.6vw, 72px); line-height: 0.92; margin-bottom: 18px; }
@@ -108,14 +108,38 @@ footer p { margin: 6px 0 0; }
 footer { margin-top: 96px; padding: 26px 0 40px; border-top: 1.5px solid var(--rule); color: var(--slate); font-size: 16px; }
 
 /* ---------- toute la salle ---------- */
-.points .room { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 10px 36px; align-items: center; padding: 26px 38px; background: #0f7a6b; color: #fff; text-decoration: none; }
-.points .room h3 { grid-row: span 2; margin: 0; font-size: clamp(36px, 3.8vw, 48px); }
+.points .room { grid-column: span 2; padding: 28px 32px 30px; background: #0f7a6b; color: #fff; text-decoration: none; }
+.points .room h3 { margin: 0 0 12px; font-size: clamp(36px, 3.8vw, 48px); }
 .points .room p { color: inherit; font-size: 20px; }
-.points .room b { text-decoration: underline; text-underline-offset: 4px; }
+.points .room b { display: inline-block; margin-top: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .hall { padding: 60px 56px 40px; border-radius: 24px; background: var(--subtitle); color: var(--night); }
 .hall h2 { font-size: clamp(44px, 6.6vw, 88px); }
 .hall > p { margin: 14px 0 24px; max-width: 56ch; font-size: 20px; }
 .hall :focus-visible { outline-color: var(--night); }
+/* ---------- en cours ---------- */
+.class { padding: 60px 56px 44px; border-radius: 24px; background: var(--action); color: #fff; }
+.class h2 { max-width: 15em; font-size: clamp(44px, 6vw, 80px); }
+.class > p { margin: 14px 0 0; max-width: 60ch; font-size: 20px; }
+.class :focus-visible { outline-color: #fff; }
+#lesson { display: grid; gap: 18px; margin-top: 36px; }
+.turn { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: 20px; align-items: center; }
+.turn p { margin: 0; padding: 16px 22px; border-radius: 18px; font-size: 20px; line-height: 1.4; }
+.turn .talks { background: #fff; color: var(--night); }
+.turn mark { padding: 0 5px; border-radius: 5px; background: #ef7d6b; color: inherit; font-weight: 700; }
+.turn .says { background: var(--night); }
+.turn .says b { display: block; font: 700 30px/1.1 var(--gothic); color: var(--subtitle); }
+.turn svg { width: 84px; height: auto; }
+.turn .corps > path { stroke: var(--night); stroke-width: 7; }
+/* Bouche fermée : il se tait. */
+.hush .gueule { transform: scaleY(.12); }
+.hush .says { background: none; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .55); }
+.class > small { display: block; margin-top: 14px; font-size: 15px; }
+.class dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; margin: 40px 0 0; }
+.class dd { color: inherit; }
+.learn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px 36px; align-items: center; margin-top: 20px; padding: 26px 32px; border-radius: 18px; background: var(--subtitle); color: var(--night); }
+.learn h3 { margin: 0; font: 700 38px/1 var(--gothic); text-wrap: balance; }
+.learn p { margin: 0; }
+.class > .fine { margin-top: 24px; max-width: 76ch; font-size: 16px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 .tabs button { padding: 8px 18px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .7); color: inherit; font: inherit; line-height: 1.3; cursor: pointer; }
 .tabs button:hover { background: #fff; }
@@ -186,7 +210,13 @@ img.page { display: block; width: 100%; height: auto; margin-top: 40px; border: 
 .pair img.page { margin-top: 0; }
 
 @media (max-width: 860px) {
-  .points .room { display: block; padding: 26px 24px; }
+  .points .room { grid-column: auto; padding: 26px 24px; }
+  .class { padding: 40px 20px 28px; }
+  .class dl { grid-template-columns: minmax(0, 1fr); }
+  .turn { grid-template-columns: 52px minmax(0, 1fr); gap: 10px 12px; }
+  .turn .talks { grid-column: 1 / -1; }
+  .turn svg { width: 52px; }
+  .learn { padding: 22px 20px; grid-template-columns: minmax(0, 1fr); }
   .hall { padding: 40px 20px 24px; }
   .hall dl { grid-template-columns: minmax(0, 1fr); }
   .points { grid-template-columns: minmax(0, 1fr); }
