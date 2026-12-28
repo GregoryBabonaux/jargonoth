@@ -108,7 +108,7 @@ Jemand redet, ein schwieriges Wort fällt, unten auf dem Bildschirm erscheint di
 
 Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösende Satz und alles, was zu hören war.
 
-**Die Stelle noch einmal ansehen.** Ein YouTube-Video öffnet sich mit einem Klick kurz vor dem erklärten Satz. Unter Windows erkennt es das Video in Chrome und Brave. Sonst fügst du den Link ein.
+**Die Stelle noch einmal ansehen.** Ein YouTube-Video öffnet sich mit einem Klick kurz vor dem erklärten Satz. Es erkennt das Video in Chrome und Brave. Sonst fügst du den Link ein.
 
 <img src="site/media/historique-en.png" alt="Die Verlaufsseite, auf Englisch: ein Video, mit einem Link zu jeder Stelle." width="825">
 
@@ -123,7 +123,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 
 ## Beschwörung in drei Schritten
 
-1. **Installieren.** Ohne Administratorrechte. Der Installer ist nicht signiert, Windows zeigt daher eine Warnung. [Für Windows herunterladen](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
+1. **Installieren.** Ohne Administratorrechte. Der Installer ist nicht signiert, Windows zeigt daher eine Warnung. [Herunterladen](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **Gib ihm Ohren.** Ein Klick installiert die Transkription: 1,3 GB mit NVIDIA-Karte, sonst 0,6 GB. Mach weiter, während sie wachsen.
 3. **Gib ihm ein Gehirn.** Ein Claude-Abo, ein ChatGPT-Konto (auch ein kostenloses, zum begrenzten Testen) oder ein OpenRouter-Schlüssel. Bei den ersten beiden startet die App den offiziellen Installer, danach öffnet sich dein Browser zum Anmelden. Vorstellungsgespräche brauchen Claude.
 

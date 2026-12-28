@@ -105,7 +105,7 @@ Someone talks, a difficult word goes by, the explanation appears at the bottom o
 
 Every session stays in the history: each explanation at its time, the sentence that triggered it, and everything that was heard.
 
-**Watch this part again.** For a YouTube video, one click reopens it just before the sentence that was explained. On Windows, it recognises the video in Chrome and Brave. Otherwise, paste its link.
+**Watch this part again.** For a YouTube video, one click reopens it just before the sentence that was explained. It recognises the video in Chrome and Brave. Otherwise, paste its link.
 
 <img src="site/media/historique-en.png" alt="The history page: a video reread, with a link to each moment." width="825">
 
@@ -120,7 +120,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 
 ## Summon it in three moves
 
-1. **Install it.** No administrator rights needed. The installer isn't signed, so Windows will show a warning. [Download for Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
+1. **Install it.** No administrator rights needed. The installer isn't signed, so Windows will show a warning. [Download](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **Give it ears.** One click installs transcription: 1.3 GB with an NVIDIA card, 0.6 GB without. Move on while they grow.
 3. **Give it a brain.** A Claude subscription, a ChatGPT account (even a free one, for a limited trial) or an OpenRouter key. For the first two, the app runs the official installer, then your browser opens to sign in. Interviews need Claude.
 

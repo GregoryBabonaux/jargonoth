@@ -108,7 +108,7 @@ Alguém fala, passa uma palavra difícil e a explicação aparece na parte de ba
 
 Cada sessão fica no histórico: cada explicação no seu horário, a frase que a provocou e tudo o que foi ouvido.
 
-**Rever o trecho.** Se era um vídeo do YouTube, um clique o reabre logo antes da frase explicada. No Windows, ele reconhece o vídeo no Chrome e no Brave. Senão, cole o link.
+**Rever o trecho.** Se era um vídeo do YouTube, um clique o reabre logo antes da frase explicada. Ele reconhece o vídeo no Chrome e no Brave. Senão, cole o link.
 
 <img src="site/media/historique-en.png" alt="A página de histórico, em inglês: um vídeo relido, com um link para cada trecho." width="825">
 
@@ -123,7 +123,7 @@ Cada sessão fica no histórico: cada explicação no seu horário, a frase que 
 
 ## Invoque em três passos
 
-1. **Instale.** Não precisa ser administrador. O instalador não é assinado: o Windows vai mostrar um aviso. [Baixar para Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
+1. **Instale.** Não precisa ser administrador. O instalador não é assinado: o Windows vai mostrar um aviso. [Baixar](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **Dê ouvidos a ele.** Um clique instala a transcrição: 1,3 GB com placa NVIDIA, 0,6 GB sem ela. Siga em frente enquanto eles crescem.
 3. **Dê um cérebro a ele.** Uma assinatura do Claude, uma conta do ChatGPT (até gratuita, para um teste limitado) ou uma chave do OpenRouter. Nas duas primeiras, o app executa o instalador oficial e depois o navegador se abre para você entrar. As entrevistas precisam do Claude.
 

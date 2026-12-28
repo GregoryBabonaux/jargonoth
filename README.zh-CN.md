@@ -108,7 +108,7 @@ claude mcp add --scope user jargonoth -- "…\jargonoth.exe" mcp
 
 每次记录都保存在历史中：每条解释的时间、触发它的那句话，以及听到的全部内容。
 
-**重看这一段**：如果是 YouTube 视频，点击一下，就会从被解释的那句话之前重新播放。在 Windows 上，它能识别 Chrome 和 Brave 中的视频；否则请粘贴视频链接。
+**重看这一段**：如果是 YouTube 视频，点击一下，就会从被解释的那句话之前重新播放。它能识别 Chrome 和 Brave 中的视频；否则请粘贴视频链接。
 
 <img src="site/media/historique-en.png" alt="历史页面（英语界面）：回看一段视频，每个片段都有链接。" width="825">
 
@@ -123,7 +123,7 @@ claude mcp add --scope user jargonoth -- "…\jargonoth.exe" mcp
 
 ## 三步召唤它
 
-1. **安装**：无需管理员权限。安装程序没有数字签名，Windows 会显示警告。 [下载 Windows 版](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
+1. **安装**：无需管理员权限。安装程序没有数字签名，Windows 会显示警告。 [下载](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **给它一双耳朵**：点一下即可安装转写组件：有 NVIDIA 显卡需 1.3 GB，没有则需 0.6 GB。耳朵生长期间，你可以继续下一步。
 3. **给它一个大脑**：Claude 订阅、ChatGPT 账号（免费账号也行，但只能有限试用），或者一个 OpenRouter 密钥。前两种情况，应用会运行官方安装程序，然后打开浏览器让你登录。面试功能需要 Claude。
 

@@ -105,7 +105,7 @@ Quelqu'un parle, un mot difficile passe, l'explication s'affiche en bas de l'éc
 
 Chaque écoute reste dans l'historique : les explications à leur heure, la phrase qui les a déclenchées et tout ce qui a été entendu.
 
-**Revoir ce passage.** Pour une vidéo YouTube, un clic la rouvre juste avant la phrase expliquée. Sous Windows, il reconnaît la vidéo dans Chrome et Brave. Sinon, collez son adresse.
+**Revoir ce passage.** Pour une vidéo YouTube, un clic la rouvre juste avant la phrase expliquée. Il reconnaît la vidéo dans Chrome et Brave. Sinon, collez son adresse.
 
 <img src="site/media/historique-fr.png" alt="La page Historique : une vidéo relue, avec un lien vers chaque passage." width="825">
 
@@ -120,7 +120,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 
 ## L'invoquer en trois gestes
 
-1. **Installez-le.** Pas besoin d'être administrateur. L'installateur n'est pas signé : Windows affichera un avertissement. [Télécharger pour Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
+1. **Installez-le.** Pas besoin d'être administrateur. L'installateur n'est pas signé : Windows affichera un avertissement. [Télécharger](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
 2. **Donnez-lui des oreilles.** Un clic installe la transcription : 1,3 Go avec une carte NVIDIA, 0,6 Go sinon. Passez à la suite pendant qu'elles poussent.
 3. **Donnez-lui un cerveau.** Un abonnement Claude, un compte ChatGPT (même gratuit, pour un essai limité) ou une clé OpenRouter. Pour les deux premiers, l'app lance l'installateur officiel, puis votre navigateur s'ouvre pour la connexion. Les entretiens demandent Claude.
 
