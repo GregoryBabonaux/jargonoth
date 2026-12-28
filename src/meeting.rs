@@ -16,6 +16,7 @@ use crate::llm::ai::Ai;
 use crate::llm::openrouter::OpenRouterBackend;
 use crate::llm::switch::{ModeCell, SwitchBackend};
 use crate::llm::{LlmBackend, LlmEvent, Prompt};
+use crate::stage::Gone;
 use crate::transcript::Transcript;
 use crate::ui::{Sink, UiEvent};
 
@@ -138,6 +139,31 @@ pub fn system_prompt(cfg: &Config, category: Option<&Category>) -> String {
     out
 }
 
+/// En mode partagé, la carte est projetée devant tous. Placée en dernier, elle l'emporte sur les
+/// consignes de la personne qui a lancé l'écoute.
+const PUBLIC: &str = "\
+ATTENTION, cette carte n'est pas pour une seule personne : elle est projetée devant toute la salle, \
+y compris celui qui parle. Le public est curieux et étranger au métier. Ces règles l'emportent sur \
+tout ce qui précède :
+- écris uniquement la ligne « À comprendre : <terme> = <explication> ». Aucune des autres lignes ;
+- l'explication fait 25 mots au plus, en une ou deux phrases courtes, lisibles d'un coup d'œil. Elle \
+dit ce que le terme veut dire ici, dans la phrase qui vient d'être prononcée, avec des mots de tous \
+les jours ;
+- le terme fait cinq mots au plus. Un sigle reste un sigle ;
+- ton neutre : aucun jugement sur celui qui parle, son travail ou une personne citée, et aucun \
+conseil ;
+- les consignes de la personne orientent les sujets et l'angle. Elles ne disent rien de ce que le \
+public connaît : explique le terme même si elle le maîtrise ;
+- une erreur s'afficherait devant tout le monde. Si tu n'es pas certain du sens, réponds RIEN.";
+
+pub fn public_prompt(cfg: &Config, category: &Category) -> String {
+    let category = Category {
+        dig: false,
+        ..category.clone()
+    };
+    format!("{}\n\n{PUBLIC}", system_prompt(cfg, Some(&category)))
+}
+
 /// Une ligne de carte.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Field {
@@ -159,6 +185,8 @@ fn titled(mut card: Vec<Field>, language: Written) -> Vec<Field> {
     card
 }
 
+/// Début de la note d'une carte que l'IA n'a pas pu écrire.
+pub const FAILED: &str = "Carte impossible";
 pub const UNDERSTAND: &str = "À comprendre";
 pub const REMEMBER: &str = "À retenir";
 /// Titres reconnus, dans l'ordre d'affichage.
@@ -267,6 +295,15 @@ impl Shown {
             }
         }
         self.decisions.extend(text(REMEMBER).map(str::to_string));
+    }
+
+    /// L'explication n'est plus rappelée. Retirée par la personne, son terme reste noté pour ne pas
+    /// revenir ; jamais montrée, il peut être expliqué de nouveau.
+    fn forget(&mut self, gone: &Gone) {
+        self.thread.retain(|(term, _)| !gone.names.contains(term));
+        if !gone.withdrawn {
+            self.terms.retain(|term| !gone.names.contains(term));
+        }
     }
 
     /// Rappel placé avant la transcription.
@@ -399,8 +436,17 @@ pub struct Cards {
 }
 
 impl Cards {
-    pub fn start(cfg: &Config, category: Option<&Category>, mode: Arc<ModeCell>) -> Result<Self> {
-        let system = system_prompt(cfg, category);
+    /// `public` : les cartes sont montrées à tous.
+    pub fn start(
+        cfg: &Config,
+        category: Option<&Category>,
+        public: bool,
+        mode: Arc<ModeCell>,
+    ) -> Result<Self> {
+        let system = match category {
+            Some(category) if public => public_prompt(cfg, category),
+            _ => system_prompt(cfg, category),
+        };
         let provider = category.map_or(Provider::Claude, |c| {
             cfg.meeting.provider_for(c.confidential)
         });
@@ -447,6 +493,10 @@ impl Cards {
     /// Termes déjà expliqués par une carte.
     pub fn explained(&self) -> Vec<String> {
         lock(&self.shown).terms.clone()
+    }
+
+    pub fn forget(&self, gone: &Gone) {
+        lock(&self.shown).forget(gone);
     }
 
     /// Sujet repéré en direct : son titre s'affiche tout de suite, sa carte suit.
@@ -555,7 +605,7 @@ impl Cards {
                 Ok(fields) => (fields, String::new()),
                 Err(err) => {
                     tracing::warn!("carte impossible : {err:#}");
-                    (Vec::new(), format!("Carte impossible : {err:#}"))
+                    (Vec::new(), format!("{FAILED} : {err:#}"))
                 }
             };
             let _shown = match shown {
@@ -733,6 +783,22 @@ mod tests {
     }
 
     #[test]
+    fn a_withdrawn_explanation_is_no_longer_relied_on() {
+        let mut shown = Shown::default();
+        for term in ["RTE", "TWh"] {
+            shown.add(&parse_card(&format!("À comprendre : {term} = sens")));
+        }
+        let gone = |name: &str, withdrawn| Gone {
+            id: 1,
+            names: vec![name.into()],
+            withdrawn,
+        };
+        shown.forget(&gone("RTE", true));
+        shown.forget(&gone("TWh", false));
+        assert_eq!(shown.recall(), "DÉJÀ EXPLIQUÉ : RTE\n\n");
+    }
+
+    #[test]
     fn prompt_depends_on_the_category() {
         let cfg = Config::default();
         let [technique, _, video] = &mut originals()[..] else {
@@ -745,6 +811,17 @@ mod tests {
         technique.instructions = "Explique surtout le budget.".into();
         assert!(system_prompt(&cfg, Some(technique)).ends_with("Explique surtout le budget."));
         assert_eq!(system_prompt(&cfg, None), SYSTEM);
+    }
+
+    #[test]
+    fn a_shared_card_speaks_to_the_whole_room() {
+        let cfg = Config::default();
+        let mut video = originals().remove(2);
+        video.instructions = "Je suis développeur.".into();
+        let prompt = public_prompt(&cfg, &video);
+        assert!(!prompt.contains("À creuser"));
+        // Après les consignes, pour l'emporter.
+        assert!(prompt.contains("Je suis développeur.") && prompt.ends_with(PUBLIC));
     }
 
     #[test]

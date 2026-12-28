@@ -296,7 +296,7 @@ pub async fn run(cfg: &Config, wav: &Path, runs: u32) -> Result<()> {
         let path = wav.to_path_buf();
         let pipeline = std::thread::Builder::new()
             .name("pipeline".to_string())
-            .spawn(move || run_wav(&path, &vad_cfg, tx, true, &Default::default()))
+            .spawn(move || run_wav(&path, &vad_cfg, None, tx, true, &Default::default()))
             .context("lancement du thread audio")?;
 
         let mut transcript =

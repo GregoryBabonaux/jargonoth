@@ -169,6 +169,12 @@ quit_shortcut = "ctrl+alt+q"     # quitter
 # ce que l'outil a raté.
 journal = true
 
+[audience]
+# Mode partagé, pour toute la salle. Fond de la carte : 1 opaque, 0.7 au plus transparent.
+opacity = 0.85
+# Nom du micro. Vide, ou débranché : celui choisi dans le système.
+microphone = ""
+
 [admin]
 # Langue des menus et des fiches : "fr", "en", ou "auto" pour prendre celle de l'ordinateur au
 # premier lancement. Se choisit aussi dans la page Réglages.

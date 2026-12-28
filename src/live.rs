@@ -15,6 +15,7 @@ use crate::categories::Category;
 use crate::config::{Config, Written};
 use crate::llm::ai::Ai;
 use crate::llm::{LlmBackend, LlmEvent, Prompt};
+use crate::stage::Gone;
 
 /// Partagé avec tools/eval_direct.py, qui le mesure.
 const SYSTEM: &str = include_str!("reperage.md");
@@ -26,6 +27,12 @@ const CONTEXT: usize = 8;
 const TIMEOUT: Duration = Duration::from_secs(12);
 /// Échecs de suite avant de prévenir.
 const FAILURES: u32 = 3;
+/// Profil du public en mode partagé. Le même que dans tests/fixtures/salle_*.json.
+const AUDIENCE: &str = "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.";
+/// Après les consignes de la personne, qui parlent souvent de ce qu'elle maîtrise.
+const FOR_ALL: &str = "\
+Les explications s'affichent devant toute la salle. Les consignes ci-dessus orientent les sujets, \
+mais un terme que la personne maîtrise reste à signaler : seul le PROFIL dit ce que le public connaît.";
 
 pub enum Event {
     /// Fin d'une lecture, avec le sujet repéré s'il y en a un.
@@ -36,6 +43,10 @@ pub enum Event {
     },
     /// Le repérage échoue de façon répétée.
     Failing(String),
+    /// Il remarche.
+    Answering,
+    /// Mode partagé : une explication n'a pas été montrée, ou a été retirée.
+    Gone(Gone),
 }
 
 /// État partagé entre la fenêtre et l'écoute.
@@ -46,6 +57,8 @@ pub struct Live {
     known: Mutex<String>,
     /// Où noter un « Je connais ». Absent en écoute confidentielle.
     file: Option<PathBuf>,
+    /// Les explications sont montrées à tous.
+    audience: bool,
     events: Mutex<VecDeque<Event>>,
     wake: Notify,
 }
@@ -87,6 +100,16 @@ impl Live {
             file: (!confidential).then_some(path),
             ..Self::default()
         }))
+    }
+
+    /// Pour toute une salle : toujours actif, sans rien de ce que la personne connaît.
+    pub fn for_audience() -> Arc<Self> {
+        Arc::new(Self {
+            enabled: AtomicBool::new(true),
+            known: Mutex::new(AUDIENCE.to_string()),
+            audience: true,
+            ..Self::default()
+        })
     }
 
     pub fn enabled(&self) -> bool {
@@ -146,9 +169,13 @@ pub struct Detector {
 impl Detector {
     pub fn new(cfg: &Config, category: &Category, live: Arc<Live>) -> Result<Self> {
         let provider = cfg.meeting.provider_for(category.confidential);
+        let mut system = system_prompt(category, cfg.meeting.language);
+        if live.audience && !category.instructions.is_empty() {
+            system += &format!("\n\n{FOR_ALL}");
+        }
         Ok(Self {
             backend: Ai::alone(cfg, provider, &cfg.meeting.models(provider).detection)?,
-            system: system_prompt(category, cfg.meeting.language),
+            system,
             live,
             pending: Vec::new(),
             signalled: Vec::new(),
@@ -169,6 +196,11 @@ impl Detector {
     pub fn done(&mut self, subject: Option<&str>) {
         self.reading = false;
         self.signalled.extend(subject.map(str::to_string));
+    }
+
+    /// Ces sujets pourront être signalés de nouveau.
+    pub fn forget(&mut self, names: &[String]) {
+        self.signalled.retain(|s| !names.contains(s));
     }
 
     /// Phrases à lire maintenant, s'il y en a assez et qu'aucune lecture n'est en cours.
@@ -216,7 +248,9 @@ impl Detector {
                 .and_then(|r| r);
             let subject = match answer {
                 Ok(raw) => {
-                    failures.store(0, Ordering::Relaxed);
+                    if failures.swap(0, Ordering::Relaxed) >= FAILURES {
+                        live.push(Event::Answering);
+                    }
                     parse_subject(&raw)
                 }
                 Err(err) => {
@@ -337,7 +371,23 @@ mod tests {
         detector.hear("sur toute la base");
         assert!(detector.take().is_none(), "une lecture est en cours");
         detector.done(Some("index partiel"));
+        detector.forget(&["vacuum".into()]);
+        assert_eq!(detector.signalled, ["index partiel"]);
+        detector.forget(&["index partiel".into()]);
+        assert!(detector.signalled.is_empty());
         assert_eq!(detector.take().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn a_room_ignores_what_the_person_knows() {
+        let live = Live::for_audience();
+        assert!(live.enabled() && live.file.is_none());
+        assert_eq!(*lock(&live.known), AUDIENCE);
+        let mut category = categories::originals().remove(0);
+        let detector = |c: &Category| Detector::new(&Config::default(), c, Arc::clone(&live));
+        assert_eq!(detector(&category).unwrap().system, SYSTEM);
+        category.instructions = "Je suis développeur.".into();
+        assert!(detector(&category).unwrap().system.ends_with(FOR_ALL));
     }
 
     #[test]

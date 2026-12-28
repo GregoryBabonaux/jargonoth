@@ -8,17 +8,24 @@
 
 Français | [English](README.en.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
-[Un projet de Grégory Babonaux](https://www.babonaux.com)
+[www.jargonoth.com](https://www.jargonoth.com/) | [Un projet de Grégory Babonaux](https://www.babonaux.com)
 
 </div>
 
-Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. En entretien d'embauche, il vous souffle des réponses. Ensuite, demandez à Claude ou à Codex ce qui s'est dit.
+Réunions, vidéos YouTube, podcasts : Jargonoth écoute le son de votre ordinateur et explique en direct les mots qui vous échappent. C'est vous qui parlez ? Il les explique à toute la salle. En entretien d'embauche, il vous souffle des réponses. Ensuite, demandez à Claude ou à Codex ce qui s'est dit.
 
 <div align="center"><img src="site/media/demo-fr.gif" alt="Il dévore le jargon, vous suivez enfin." width="825"></div>
+
+<div align="center">
+
+**[▶ Le monstre en 75 secondes](https://www.jargonoth.com/#film)**<br>Vidéo avec musique, sans voix : les explications sont à l'écran.
+
+</div>
 
 ## Ce qu'il a dans le ventre
 
 - **Serveur MCP intégré.** Claude et Codex lisent vos réunions, vos vidéos et, si vous le voulez, vos entretiens. Demandez une décision, un résumé, une fiche de révision : ils vont chercher dans tout ce qu'il a entendu.
+- **Il explique à toute la salle.** Vous présentez ou vous animez une réunion : un bandeau explique le jargon à l'écran, sous les yeux de tous.
 - **Il explique en direct.** Le terme, l'enjeu, la question à poser. En 2 secondes environ lors de nos essais.
 - **Il chasse tout seul.** Il repère le jargon que vous ne connaissez pas, sans un clic.
 - **Il retrouve le passage.** Un clic, et la vidéo YouTube se rouvre juste avant la phrase.
@@ -60,15 +67,29 @@ Une seule ligne, une seule fois. L'app vous donne la commande exacte, prête à 
 - **Fermé au départ.** Vous ouvrez vos réunions et vidéos, ou tout, entretiens compris.
 - **Ce qu'ils lisent part chez eux.** Les paroles des autres participants aussi. Les réunions confidentielles, jamais enregistrées, restent hors de portée.
 
-## Ses trois terrains de chasse
+## Toute la salle comprend
+
+Quelqu'un parle, un mot difficile passe, l'explication s'affiche en bas de l'écran. Personne n'a eu à lever la main.
+
+<div align="center"><img src="site/media/salle-fr.gif" alt="Toute la salle comprend" width="825"></div>
+
+- **Par-dessus votre écran.** Le bandeau est transparent, et vos clics passent au travers.
+- **Une carte à la fois.** Elle s'efface au bout de 20 secondes. Une explication ratée se retire d'un clic.
+- **Dans la pièce ou en visio.** Dites où est votre public : il écoute le micro, l'ordinateur ou les deux. En visio, partagez l'écran entier.
+- **Un glossaire à la fin.** Tous les mots expliqués, prêts à copier pour votre public.
+
+## Ses quatre terrains de chasse
 
 - **Vos réunions.** Point technique, codir, appel client : il explique le terme et vous propose une question à poser.
 - **Vos vidéos et podcasts.** YouTube, cours en ligne, conférence : tout ce que l'ordinateur joue. L'explication finit par un exemple concret.
+- **Vos prises de parole.** Conférence, formation, réunion d'équipe : le public lit l'explication pendant que vous continuez.
 - **Vos entretiens d'embauche.** Donnez-lui votre CV et l'annonce. Quand la question tombe, il affiche une réponse à dire ou une simple anti-sèche.
+
+<img src="site/media/accueil-fr.png" alt="L'accueil de Jargonoth demande qui doit comprendre : juste vous, ou toute la salle." width="825">
 
 ## Tapi dans un coin de l'écran
 
-<img src="site/media/overlay.png" alt="La petite fenêtre de Jargonoth : deux explications, avec une question à poser et une décision prise." width="400" align="right">
+<img src="site/media/overlay-fr.png" alt="La petite fenêtre de Jargonoth : deux explications, avec une question à poser et une décision prise." width="400" align="right">
 
 **Un clic, une explication.** Un point vous échappe ? Il explique ce qui vient d'être dit, pourquoi ça compte, et la question que vous pourriez poser. En 2 secondes environ lors de nos essais.
 
@@ -76,7 +97,7 @@ Une seule ligne, une seule fois. L'app vous donne la commande exacte, prête à 
 
 **Il recrache ce que vous savez déjà.** Dites-lui ce que vous maîtrisez : il n'explique que le reste. « Je connais déjà » complète la liste en un clic.
 
-**Il comprend l'anglais.** Écoutez une réunion en anglais et lisez l'explication en français. L'inverse marche aussi.
+**Il parle français et anglais.** Écoutez une réunion dans une langue et lisez l'explication dans l'autre. Ses menus existent dans les deux.
 
 <br clear="right">
 
@@ -86,7 +107,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 
 **Revoir ce passage.** Pour une vidéo YouTube, un clic la rouvre juste avant la phrase expliquée. Sous Windows, il reconnaît la vidéo dans Chrome et Brave. Sinon, collez son adresse.
 
-<img src="site/media/historique.png" alt="La page Historique : une vidéo relue, avec un lien vers chaque passage." width="825">
+<img src="site/media/historique-fr.png" alt="La page Historique : une vidéo relue, avec un lien vers chaque passage." width="825">
 
 ## Où vont vos mots
 
@@ -100,15 +121,17 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 ## L'invoquer en trois gestes
 
 1. **Installez-le.** Pas besoin d'être administrateur. L'installateur n'est pas signé : Windows affichera un avertissement. [Télécharger pour Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
-2. **Laissez-le grandir.** Au premier lancement, un clic installe la transcription : 1,3 Go avec une carte NVIDIA, 0,6 Go sinon.
-3. **Donnez-lui un cerveau.** Claude Code ou Codex, installé et connecté à votre compte, ou une clé OpenRouter. Les entretiens demandent Claude Code.
+2. **Donnez-lui des oreilles.** Un clic installe la transcription : 1,3 Go avec une carte NVIDIA, 0,6 Go sinon. Passez à la suite pendant qu'elles poussent.
+3. **Donnez-lui un cerveau.** Un abonnement Claude, un compte ChatGPT (même gratuit, pour un essai limité) ou une clé OpenRouter. Pour les deux premiers, l'app lance l'installateur officiel, puis votre navigateur s'ouvre pour la connexion. Les entretiens demandent Claude.
+
+<img src="site/media/depart-fr.png" alt="La mise en route en trois étapes : des oreilles, un cerveau, un premier mot." width="825">
 
 ## Ses faiblesses
 
-- Il écoute et explique en français ou en anglais. Ses menus existent dans ces deux langues.
-- Sur Mac, il compile et ses tests passent, mais personne ne l'a encore essayé.
-- Sans carte NVIDIA, la transcription sur l'ordinateur est lente.
-- Il entend l'ordinateur, pas votre micro : vos propres phrases lui échappent.
+- Le mode « Toute la salle » est tout neuf : mesuré sur des voix enregistrées, pas encore devant un vrai public, ni dans Teams, Zoom ou Meet.
+- Pour vous seul, il entend l'ordinateur, pas votre micro : vos propres phrases lui échappent. Pour toute la salle, il peut écouter les deux.
+- Sans carte NVIDIA, la transcription sur l'ordinateur est lente. Vous pouvez la confier à OpenRouter, en ligne.
+- Sur Mac, il se lance et ses tests passent sur une machine d'essai, mais personne ne s'en est encore servi. Il faut le compiler soi-même.
 - Il peut se tromper, comme toute IA. Vérifiez avant de décider.
 - En entretien, certains recruteurs interdisent ce genre d'aide : à vous d'en juger.
 

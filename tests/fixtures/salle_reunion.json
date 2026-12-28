@@ -1,0 +1,155 @@
+{
+ "name": "Salle, réunion, réglage",
+ "kind": "technique",
+ "description": "Repérage pour toute une salle, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : mots à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.",
+ "segments": [
+  {
+   "text": "Bonjour à tous, merci d'être venus aussi nombreux ce matin."
+  },
+  {
+   "text": "On fait un point sur la boutique en ligne avec les équipes vente, support et technique."
+  },
+  {
+   "text": "Inès prend les notes, et je vous envoie le compte rendu demain.",
+   "connu": [
+    "compte rendu"
+   ]
+  },
+  {
+   "text": "La semaine dernière, le site a ralenti pendant les soldes, vous l'avez tous vu."
+  },
+  {
+   "text": "En fait notre load balancer envoyait tout le trafic vers un seul serveur.",
+   "expliquer": [
+    "load balancer|répartiteur"
+   ]
+  },
+  {
+   "text": "Du coup les deux autres ne faisaient rien, et le premier était à genoux."
+  },
+  {
+   "text": "On a corrigé ça mardi soir."
+  },
+  {
+   "text": "Il reste un souci de cache, les prix affichés avaient parfois dix minutes de retard.",
+   "expliquer": [
+    "cache"
+   ]
+  },
+  {
+   "text": "D'accord, donc c'est pour ça que des clients nous ont appelés."
+  },
+  {
+   "text": "Exactement, et le support a bien géré, merci à eux.",
+   "connu": [
+    "support"
+   ]
+  },
+  {
+   "text": "Pour éviter que ça recommence, on veut mettre un circuit breaker devant le service de paiement.",
+   "expliquer": [
+    "circuit breaker|disjoncteur"
+   ]
+  },
+  {
+   "text": "Comme ça, si la banque ne répond plus, le reste du site continue de marcher."
+  },
+  {
+   "text": "Combien de temps ça prend ?"
+  },
+  {
+   "text": "Deux semaines, à condition de geler les autres demandes."
+  },
+  {
+   "text": "Côté ventes, le taux de conversion est tombé à un virgule deux pour cent.",
+   "expliquer": [
+    "taux de conversion|conversion"
+   ]
+  },
+  {
+   "text": "L'an dernier à la même période on était à deux.",
+   "libre": [
+    "taux de conversion|conversion"
+   ]
+  },
+  {
+   "text": "Et notre panier moyen, lui, a légèrement monté.",
+   "libre": [
+    "panier moyen"
+   ]
+  },
+  {
+   "text": "On perd surtout des gens sur mobile, à l'étape du paiement."
+  },
+  {
+   "text": "Oui, parce que le 3-D Secure s'ouvre mal sur certains téléphones.",
+   "expliquer": [
+    "3-d secure|3d secure"
+   ]
+  },
+  {
+   "text": "Est-ce qu'on peut faire un test A/B sur cette page ?",
+   "expliquer": [
+    "test a/b|a/b|ab test"
+   ]
+  },
+  {
+   "text": "Oui, il faut juste assez de visiteurs pour que l'écart soit significatif.",
+   "libre": [
+    "significati|statisti"
+   ]
+  },
+  {
+   "text": "Je propose qu'on commence lundi."
+  },
+  {
+   "text": "Tout le monde est d'accord ? Très bien."
+  },
+  {
+   "text": "Autre sujet, le contrat avec notre hébergeur arrive à échéance en mars.",
+   "libre": [
+    "hébergeur|échéance"
+   ]
+  },
+  {
+   "text": "Leur SLA promet quatre-vingt-dix-neuf virgule neuf pour cent de disponibilité.",
+   "expliquer": [
+    "sla|disponibilité"
+   ]
+  },
+  {
+   "text": "Ce qui autorise quand même presque neuf heures de panne par an."
+  },
+  {
+   "text": "Malik négocie des pénalités plus fortes.",
+   "libre": [
+    "pénalité"
+   ]
+  },
+  {
+   "text": "Pour le cache, au fait, on a réglé la durée à une minute.",
+   "connu": [
+    "cache"
+   ]
+  },
+  {
+   "text": "Parfait."
+  },
+  {
+   "text": "Dernière chose, on devra purger les données des clients inactifs, à cause du RGPD.",
+   "expliquer": [
+    "rgpd"
+   ]
+  },
+  {
+   "text": "La DPO nous a donné jusqu'à fin avril.",
+   "expliquer": [
+    "dpo|protection des données"
+   ]
+  },
+  {
+   "text": "On se revoit jeudi prochain, même heure, même salle."
+  }
+ ]
+}

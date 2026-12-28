@@ -1,0 +1,143 @@
+{
+ "name": "Salle, conférence, validation",
+ "kind": "video",
+ "description": "Repérage pour toute une salle, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : mots à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.",
+ "segments": [
+  {
+   "text": "Bonjour, vous m'entendez bien au fond ? Parfait."
+  },
+  {
+   "text": "Je suis Tomas, je travaille dans un laboratoire de sommeil."
+  },
+  {
+   "text": "On passe un tiers de notre vie à dormir, et on ne sait toujours pas très bien pourquoi."
+  },
+  {
+   "text": "Quand vous vous couchez, votre corps suit un rythme circadien.",
+   "expliquer": [
+    "circadien"
+   ]
+  },
+  {
+   "text": "Il est réglé par la lumière, surtout celle du matin."
+  },
+  {
+   "text": "Le soir, le cerveau libère de la mélatonine.",
+   "expliquer": [
+    "mélatonine"
+   ]
+  },
+  {
+   "text": "Les écrans la retardent, vous l'avez sûrement déjà entendu.",
+   "connu": [
+    "écran"
+   ]
+  },
+  {
+   "text": "Ensuite, on enchaîne des cycles d'environ une heure et demie."
+  },
+  {
+   "text": "Il y a le sommeil lent, profond, puis le sommeil paradoxal.",
+   "expliquer": [
+    "paradoxal|sommeil lent"
+   ]
+  },
+  {
+   "text": "C'est là que les rêves sont les plus riches."
+  },
+  {
+   "text": "Au laboratoire, on pose un hypnogramme sur l'écran, et on lit la nuit d'un coup d'œil.",
+   "expliquer": [
+    "hypnogramme"
+   ]
+  },
+  {
+   "text": "Et parfois, on a des surprises."
+  },
+  {
+   "text": "Une patiente se réveillait trente fois par heure sans le savoir."
+  },
+  {
+   "text": "Elle faisait de l'apnée obstructive.",
+   "expliquer": [
+    "apnée"
+   ]
+  },
+  {
+   "text": "On lui a donné une PPC, et en une semaine sa vie a changé.",
+   "expliquer": [
+    "ppc|pression positive"
+   ]
+  },
+  {
+   "text": "Son mari aussi dort mieux, d'ailleurs."
+  },
+  {
+   "text": "Pendant le sommeil profond, la mémoire se range.",
+   "libre": [
+    "consolidation|mémoire"
+   ]
+  },
+  {
+   "text": "On pense que ça passe par l'hippocampe.",
+   "expliquer": [
+    "hippocampe"
+   ]
+  },
+  {
+   "text": "Il rejoue la journée, en accéléré."
+  },
+  {
+   "text": "Dans une étude en double aveugle, ceux qui avaient dormi retenaient vingt pour cent de mots en plus.",
+   "expliquer": [
+    "double aveugle"
+   ]
+  },
+  {
+   "text": "Attention, l'effet varie beaucoup d'une personne à l'autre."
+  },
+  {
+   "text": "Vous avez peut-être une montre qui note votre sommeil."
+  },
+  {
+   "text": "Elle ne voit pas le cerveau, elle fait de l'actigraphie.",
+   "expliquer": [
+    "actigraphie"
+   ]
+  },
+  {
+   "text": "Donc, ne paniquez pas si elle vous donne une mauvaise note."
+  },
+  {
+   "text": "Certains en deviennent même anxieux, on a appelé ça l'orthosomnie.",
+   "libre": [
+    "orthosomnie"
+   ]
+  },
+  {
+   "text": "La mélatonine en comprimés, je le dis tout de suite, n'est pas un somnifère.",
+   "connu": [
+    "mélatonine"
+   ]
+  },
+  {
+   "text": "Demandez à votre médecin.",
+   "connu": [
+    "médecin"
+   ]
+  },
+  {
+   "text": "Mon conseil est très simple, levez-vous toujours à la même heure."
+  },
+  {
+   "text": "Même le dimanche, oui, je sais."
+  },
+  {
+   "text": "Et ouvrez les volets."
+  },
+  {
+   "text": "Merci beaucoup, bonne nuit à tous."
+  }
+ ]
+}

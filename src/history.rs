@@ -75,6 +75,8 @@ pub struct Moment {
     /// Lignes de l'explication, telles qu'affichées pendant l'écoute.
     pub fields: Value,
     pub reply: String,
+    /// Retirée par la personne en mode partagé, sans doute parce qu'elle était fausse.
+    pub withdrawn: bool,
     /// Où revoir ce passage.
     pub spot: Option<Spot>,
     /// Début des phrases rappelées.
@@ -308,6 +310,15 @@ pub(crate) fn parse(id: &str, journal: &str) -> Listening {
                     moment.title = subject.to_string();
                 }
             }
+            "withdrawn" => {
+                let key = (false, number("id"));
+                let shown = |m: &&mut Moment| {
+                    m.key == key && m.done && m.fields.as_array().is_some_and(|f| !f.is_empty())
+                };
+                if let Some(moment) = out.moments.iter_mut().rev().find(shown) {
+                    moment.withdrawn = true;
+                }
+            }
             "suggestion_start" => {
                 out.interview = true;
                 out.moment((true, number("index")), number("t_ms"));
@@ -447,6 +458,31 @@ mod tests {
             ]
         );
         assert_eq!(l.heard.len(), 2);
+    }
+
+    #[test]
+    fn a_withdrawal_marks_the_explanation_on_screen() {
+        let card = |id: u32, text: &str| {
+            let fields = match text {
+                "" => String::new(),
+                _ => format!(r#"{{"label":"À comprendre","text":"{text} = x"}}"#),
+            };
+            format!(r#"{{"kind":"card","id":{id},"t_ms":1,"note":"","fields":[{fields}]}}"#)
+        };
+        // Deux cartes demandées, une demande sans résultat, puis le retrait : la deuxième.
+        let journal = [
+            card(0, "Avenant"),
+            card(0, "Recette"),
+            card(0, ""),
+            card(1, "SLA"),
+            r#"{"kind":"withdrawn","id":0,"t_ms":2}"#.to_string(),
+        ];
+        let l = parse("x", &journal.join("\n"));
+        let seen: Vec<_> = l.moments.iter().map(|m| (&*m.title, m.withdrawn)).collect();
+        assert_eq!(
+            seen,
+            [("Avenant", false), ("Recette", true), ("SLA", false)]
+        );
     }
 
     #[test]

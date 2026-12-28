@@ -1,27 +1,34 @@
 # Guide de Jargonoth
 
-Jargonoth écoute le son de votre ordinateur et affiche une petite fenêtre par-dessus le reste. Il sert à trois choses :
+Jargonoth écoute le son de votre ordinateur et affiche une petite fenêtre par-dessus le reste. Il sert à quatre choses :
 
 | Vous êtes | Ce qu'il affiche | Pour commencer |
 |---|---|---|
-| en réunion | l'explication d'un mot ou d'un raisonnement, et une question à poser | page Démarrer, « Réunion technique » ou « Réunion stratégique » |
-| devant une vidéo YouTube, un podcast, un cours en ligne | l'explication, et un exemple concret | page Démarrer, « Vidéo ou conférence », puis lancez la vidéo |
+| en réunion | l'explication d'un mot ou d'un raisonnement, et une question à poser | page Démarrer, « Juste moi », puis le type de réunion |
+| devant un public, ou en réunion pour tout le monde | un bandeau visible de tous, qui explique les mots difficiles | page Démarrer, « Toute la salle » |
+| devant une vidéo YouTube, un podcast, un cours en ligne | l'explication, et un exemple concret | page Démarrer, « Juste moi », « Vidéo ou conférence », puis lancez la vidéo |
 | en entretien d'embauche | une réponse à dire ou une anti-sèche, tirée de votre parcours | page Entretiens, avec votre CV et l'annonce |
 
 Présentation rapide : [README](../README.md). Un projet de Grégory Babonaux : [babonaux.com](https://www.babonaux.com).
 
-Windows. Sous macOS (14.6 ou plus), l'app compile et ses tests passent, mais elle n'a pas encore été essayée sur un Mac.
+Windows. Sous macOS (14.6 ou plus), l'app se compile depuis les sources. Elle se lance et ses tests passent sur un Mac d'essai, mais personne ne s'en est encore servi.
 
 ## Installer (Windows)
 
 Lancez le `setup.exe`, sans droits d'administrateur. Il n'est pas signé : Windows affiche sans doute un avertissement (« Informations complémentaires », puis « Exécuter quand même »). L'app se trouve ensuite dans le menu Démarrer.
 
-Au premier lancement, la page Démarrer liste ce qui manque et l'installe en un clic : le moteur de transcription et son modèle (1,3 Go avec une carte NVIDIA, 0,6 Go sinon). Il faut aussi une IA pour les explications :
+Au premier lancement, la page Démarrer laisse la place à « Réveillons Jargonoth », en trois étapes :
+
+1. **Des oreilles** : le moteur de transcription et son modèle (1,3 Go avec une carte NVIDIA, 0,6 Go sinon). Le téléchargement continue pendant la suite.
+2. **Un cerveau** : l'IA qui explique, d'après le compte que vous avez déjà. L'app lance l'installateur officiel de Claude Code ou de Codex, puis ouvre votre navigateur pour la connexion. Elle ne voit jamais votre mot de passe.
+3. **Un premier mot** : une vraie explication. Si le compte n'est pas connecté, cela se voit ici.
+
+« Plus tard » mène à l'accueil, qui rappelle ce qui manque. Si tout est déjà là, cet écran n'apparaît pas. Pour le revoir : Réglages, « Revoir la mise en route ».
 
 | IA | Il faut |
 |---|---|
-| Claude (réglage livré) | le CLI `claude`, connecté à votre abonnement |
-| Codex | l'app Codex ou son CLI, connecté à votre abonnement ChatGPT |
+| Claude (réglage livré) | le CLI `claude`, connecté à un abonnement payant : le compte gratuit ne suffit pas |
+| Codex | l'app Codex ou son CLI, connecté à votre compte ChatGPT. OpenAI l'inclut dans le compte gratuit, en « essai limité » |
 | OpenRouter | une clé, à saisir dans Réglages, et du crédit |
 
 Les entretiens demandent Claude. Si une clé OpenRouter est enregistrée, chaque question part aux deux en même temps et la réponse la plus rapide s'affiche (`race = false` dans `[llm]` : Claude d'abord, OpenRouter seulement s'il échoue). La rédaction des fiches utilise Claude, avec OpenRouter en secours.
@@ -30,7 +37,7 @@ Profils, réglages, modèles et clé sont dans `%LOCALAPPDATA%\com.jargonoth.des
 
 ## Lancer
 
-**Pour une réunion ou une vidéo**, choisissez le type de contenu sur la page Démarrer : l'écoute commence. Tout ce que l'ordinateur joue convient : visio, YouTube, podcast, cours en ligne.
+**Pour une réunion ou une vidéo**, page Démarrer, « Juste moi » : choisissez le type de contenu, puis « Commencer ». « Voir comment ça marche » ouvre une visite animée. Tout ce que l'ordinateur joue convient : visio, YouTube, podcast, cours en ligne.
 
 **Pour un entretien**, préparez d'abord votre parcours et le poste sur la page Entretiens, puis « Lancer l'écoute ».
 
@@ -110,7 +117,7 @@ Le réglage `detection` de `[assistant]` (ou l'option `--detection`) fixe ce qui
 
 L'outil n'entend que l'interlocuteur, pas vous. Sur une relance qui porte sur ce que vous venez de dire, il devine le sujet d'après la question précédente : la suggestion est une trame, pas une réponse sûre.
 
-Chaque écoute réelle laisse un journal dans `data/journaux/` (réglage `journal` de `[overlay]`) : ce qui a été entendu et affiché. La page Historique le relit : chaque explication ou réponse soufflée, à son heure, avec la phrase qui l'a précédée, puis tout ce qui a été entendu. Elle s'ouvre d'elle-même à la fin d'une écoute qui a donné au moins une explication, et permet de la renommer ou de la supprimer. Un titre peut aussi être donné au départ, sur la page Démarrer (`--titre`). Une écoute confidentielle n'y figure jamais. Le journal reste sur ce poste et sert aussi à comprendre après coup ce que l'outil a raté.
+Chaque écoute réelle laisse un journal dans `data/journaux/` (réglage `journal` de `[overlay]`) : ce qui a été entendu et affiché. La page Historique le relit : chaque explication ou réponse soufflée, à son heure, avec la phrase qui l'a précédée, puis tout ce qui a été entendu. À la fin d'une écoute, un bilan liste les mots expliqués ; « Tout revoir » ouvre l'historique, qui permet de la renommer ou de la supprimer. Un titre peut aussi être donné avant de commencer (`--titre`). Une écoute confidentielle n'y figure jamais. Le journal reste sur ce poste et sert aussi à comprendre après coup ce que l'outil a raté.
 
 ## Réunion ou vidéo : des cartes à la demande
 
@@ -118,7 +125,7 @@ Se choisit au lancement, ou avec `--reunion technique overlay` en ligne de comma
 
 L'app écoute sans rien souffler. Quand un point vous échappe, le bouton « Expliquer ce qui vient d'être dit » (ou `Ctrl+Alt+X`) ajoute une explication au fil : le sujet, ce que c'est, pourquoi ça compte ici, une question que vous pourriez poser et, si une décision vient d'être prise, la décision. Le fil défile à la molette, la plus récente explication en bas. Chacune tient compte des précédentes et des 3 dernières minutes de conversation.
 
-Chaque type de contenu (catégorie) de la page Démarrer se modifie, et vous pouvez en ajouter ou en supprimer :
+Chaque type de contenu (catégorie) se modifie avant de commencer, et vous pouvez en ajouter ou en supprimer :
 
 | Catégorie d'origine | `--reunion` | Particularité |
 |---|---|---|
@@ -142,13 +149,40 @@ Sont notés dans le journal de l'écoute, sur ce poste : le titre, la chaîne, l
 
 ### Explications automatiques
 
-L'interrupteur « Expliquer automatiquement ce que je ne connais sans doute pas » (coupé au départ, ou `--direct`) fait lire chaque phrase à un modèle rapide, qui repère ce que vous ne connaissez sans doute pas. Le sujet s'affiche aussitôt dans le fil et son explication s'écrit à la suite. Le bouton « Expliquer » reste utilisable en même temps.
+L'interrupteur « Expliquer automatiquement ce que je ne connais sans doute pas » (coupé au départ, sauf si vous avez choisi « De lui-même » avant de commencer, ou `--direct`) fait lire chaque phrase à un modèle rapide, qui repère ce que vous ne connaissez sans doute pas. Le sujet s'affiche aussitôt dans le fil et son explication s'écrit à la suite. Le bouton « Expliquer » reste utilisable en même temps.
 
 - **Ce que vous connaissez** se décrit en haut de la page Réglages (`data/connaissances.txt`). « Je connais déjà », à côté d'un sujet, y ajoute son sujet ; en écoute confidentielle, il n'est retenu que pour la séance.
 - **Ce qui part** : presque toute la conversation, en texte, chez l'IA choisie dans Réglages (Anthropic par défaut). En écoute confidentielle, un second clic le confirme. Avec Claude, seules vos demandes manuelles hors catégories confidentielles peuvent passer par OpenRouter, en secours.
 - **Abonnement** : un appel à l'IA par phrase ou presque, en plus des cartes.
 
-Le raccourci marche aussi en entretien. Seul le son du PC est entendu, pas votre micro.
+Le raccourci marche aussi en entretien. Seul le son du PC est entendu, pas votre micro, sauf en mode partagé.
+
+## Mode partagé : expliquer pour toute la salle
+
+Pour une conférence, une prise de parole ou une réunion entière. Un calque transparent, en bas de l'écran, explique les mots difficiles à tous ceux qui voient cet écran, une chose à la fois, sans rien demander à personne.
+
+Sur la page Démarrer, choisissez « Toute la salle », puis où est votre public (ou `--reunion technique --partage les-deux overlay`) :
+
+| Votre public | L'app écoute | `--partage` |
+|---|---|---|
+| Dans la pièce, avec moi | le micro | `micro` |
+| En visio, et je parle | le micro et l'ordinateur | `les-deux` |
+| En visio, et j'écoute | l'ordinateur | `ordinateur` |
+
+- **À l'écran** : un petit monstre dans un coin, signe que l'app écoute. Une carte apparaît quand un mot est expliqué, puis s'efface au bout de 20 secondes. Ailleurs, les clics vont à ce qui est dessous.
+- **Passez la souris sur le monstre ou la carte** pour les boutons : A− et A+ (taille), « Retirer cette explication », « Terminer ». Tirez la carte ou le monstre pour déplacer l'ensemble.
+- **Le fond de la carte** se règle avant de commencer, de 70 à 100 % (`opacity` dans `[audience]`).
+- **Le micro** se choisit et s'essaie avant de commencer : parlez, les barres bougent. Ce son n'est ni gardé ni envoyé. Un micro choisi puis débranché est remplacé par celui du système. Le volume s'adapte aux voix lointaines, mais un micro proche de l'orateur reste bien meilleur.
+- **Prévenez les participants** et demandez leur accord : ce qui se dit est transcrit, et le texte part chez l'IA choisie dans Réglages.
+- **Couper votre micro dans la visio ne le coupe pas ici.** L'app écoute le micro directement.
+- **En visio, partagez l'écran entier.** Si vous ne partagez qu'une fenêtre, le bandeau n'y sera pas. Avec plusieurs écrans, il se met sur le premier écran secondaire.
+- **Une explication fausse ?** Retirez-la avec le bouton ou `Ctrl+Alt+C`. L'historique garde la trace de ce retrait.
+- `Ctrl+Alt+X` explique ce qui vient d'être dit, `Ctrl+Alt+H` masque ou affiche le bandeau, `Ctrl+Alt+Q` arrête.
+- **Réunion confidentielle** : c'est possible, un second clic le confirme.
+
+À la fin, un bilan liste les mots expliqués, prêts à copier pour votre public.
+
+Pas essayé : une grande salle, un vrai public, Teams, Zoom, Meet, PowerPoint. Sur Mac, le bandeau s'affiche, le micro est entendu et votre diaporama garde le clavier (essayé sur un Mac Intel, avec un micro virtuel).
 
 ## MCP : faire relire vos écoutes à Claude, Codex ou Relais
 
@@ -169,7 +203,7 @@ Le serveur est le programme lui-même, lancé par l'application branchée avec `
 
 ## Préparer un profil et une session d'entretien
 
-La fenêtre principale tient en cinq pages : Démarrer, Historique, Entretiens, MCP et Réglages. Un entretien se prépare entièrement dans Entretiens :
+La fenêtre principale tient en six pages : Démarrer, Historique, Entretiens, MCP, Réglages et À propos. Un entretien se prépare entièrement dans Entretiens :
 
 - **Votre parcours.** Déposez un CV (PDF ou Word), des adresses d'articles que vous avez écrits, des notes. L'app en tire une fiche, que vous relisez et corrigez : c'est la seule chose qu'elle saura de vous. Sa dernière section liste ce que vos documents ne disent pas (prétentions, préavis, raison de partir) : complétez ces lignes, sinon l'app vous donnera une phrase à trous sur ces sujets.
 - **Entretiens**, un par poste. Collez la fiche de poste. L'app prépare un dossier : ce que le poste demande, vos atouts critère par critère, les écarts, les questions probables. Le bouton « Lancer l'écoute » ouvre l'overlay avec ce contexte.
@@ -251,11 +285,12 @@ Le premier affiche la suggestion que l'app proposerait pour une phrase. Le secon
 
 ## Ce qui part où
 
-- **Audio** : il reste sur la machine avec la transcription `local`. Avec `openrouter`, chaque segment de parole y est envoyé.
+- **Audio** : il reste sur la machine avec la transcription `local`. En mode partagé, votre micro est écouté aussi, si vous l'avez choisi. Avec `openrouter`, chaque segment de parole y est envoyé.
 - **Texte** : la transcription des 3 dernières minutes et votre `context.md` partent, en entretien et à chaque question possible, chez Anthropic (via `claude`) et, si une clé est enregistrée, chez OpenRouter en même temps. En réunion et en vidéo, ils partent chez l'IA choisie dans Réglages (OpenAI avec Codex).
 - **Vos documents** : le CV, les articles et la fiche de poste partent chez Anthropic (ou OpenRouter en secours) quand vous faites rédiger une fiche ou un dossier. Ensuite, la fiche et le dossier accompagnent chaque question.
 - **Historique** : rien par défaut. Si vous ouvrez l'accès MCP, ce qui est lu part chez l'IA de l'application branchée. Vos entretiens et votre CV en font partie seulement si vous choisissez « Tout, entretiens compris ».
 - **Écran** : rien par défaut. Avec `--screen`, une capture part à chaque appel. Limitez-la à une fenêtre (`window_title`) et à une zone (`region`) dans `[screen]`, et vérifiez le résultat avec `shot`.
+- **Bandeau du mode partagé** : visible de tous, captures et partages d'écran compris. C'est son but.
 - **Overlay** : sous Windows, il est exclu des captures et des partages d'écran, sauf si vous choisissez « Tout le monde » dans Réglages (`content_protected`). Sous macOS, ce n'est pas garanti : partagez une fenêtre plutôt que l'écran.
 
 À la fermeture, l'app affiche dans ses logs la consommation de la session (transcription, OpenRouter, tokens envoyés à `claude`).

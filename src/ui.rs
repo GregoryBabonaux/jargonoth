@@ -110,6 +110,10 @@ pub enum UiEvent {
     },
     /// Efface les suggestions affichées.
     Clear,
+    /// Journal seulement : la personne a retiré cette explication en mode partagé.
+    Withdrawn {
+        id: u32,
+    },
     /// Journal seulement : titre donné à l'écoute par la personne. Le dernier compte.
     Title {
         text: String,
@@ -238,6 +242,7 @@ fn print_event(event: &UiEvent) {
         // Propres à l'overlay.
         UiEvent::Settings { .. }
         | UiEvent::Clear
+        | UiEvent::Withdrawn { .. }
         | UiEvent::Title { .. }
         | UiEvent::Video { .. }
         | UiEvent::VideoAddress { .. }

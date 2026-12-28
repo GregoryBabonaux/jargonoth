@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jargonoth : il dévore le jargon, vous suivez enfin.</title>
-<meta name="description" content="Réunions, vidéos YouTube, podcasts : Jargonoth explique en direct les mots qui vous échappent, et vous souffle des réponses en entretien. Serveur MCP intégré : Claude et Codex relisent vos écoutes. Gratuit et open source, pour Windows.">
+<meta name="description" content="Réunions, vidéos YouTube, podcasts : Jargonoth explique en direct les mots qui vous échappent, à vous seul ou à toute la salle, et vous souffle des réponses en entretien. Serveur MCP intégré : Claude et Codex relisent vos écoutes. Gratuit et open source, pour Windows.">
 <meta property="og:title" content="Jargonoth">
-<meta property="og:description" content="Il explique le jargon de vos réunions et vidéos en direct. Serveur MCP intégré pour Claude et Codex. Gratuit et open source.">
-<meta property="og:image" content="https://gregorybabonaux.github.io/jargonoth/media/partage.png">
+<meta property="og:description" content="Il explique en direct le jargon de vos réunions et vidéos, à vous seul ou à toute la salle. Serveur MCP intégré pour Claude et Codex. Gratuit et open source.">
+<meta property="og:image" content="https://www.jargonoth.com/media/partage.png">
+<meta property="og:url" content="https://www.jargonoth.com/">
+<link rel="canonical" href="https://www.jargonoth.com/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -52,6 +54,12 @@
       <p class="hint" data-t="hint"></p>
     </div>
 
+    <section id="film">
+      <h2 data-t="filmTitle"></h2>
+      <p class="sub" data-t="filmNote"></p>
+      <video controls playsinline preload="none" width="1920" height="1080"></video>
+    </section>
+
     <section>
       <h2 data-t="pointsTitle"></h2>
       <div class="points">
@@ -62,6 +70,7 @@
         <div><h3 data-t="p4"></h3><p data-t="p4p"></p></div>
         <div class="wide"><h3 data-t="p5"></h3><p data-t="p5p"></p></div>
         <div class="wide"><h3 data-t="p6"></h3><p data-t="p6p"></p></div>
+        <a class="room" href="#salle"><h3 data-t="p7"></h3><p data-t="p7p"></p><b data-t="roomBtn"></b></a>
       </div>
     </section>
 
@@ -88,9 +97,20 @@
       </div>
     </section>
 
+    <section id="salle">
+      <div class="hall">
+        <h2 data-t="roomTitle"></h2>
+        <p data-t="roomText"></p>
+        <div class="tabs" id="halls"></div>
+        <div id="hall"></div>
+        <dl><div><dt data-t="s1"></dt><dd data-t="s1p"></dd></div><div><dt data-t="s2"></dt><dd data-t="s2p"></dd></div><div><dt data-t="s3"></dt><dd data-t="s3p"></dd></div><div><dt data-t="s4"></dt><dd data-t="s4p"></dd></div></dl>
+      </div>
+    </section>
+
     <section>
       <h2 data-t="usesTitle"></h2>
-      <ul class="uses"><li><b data-t="u1"></b><span data-t="u1p"></span></li><li><b data-t="u2"></b><span data-t="u2p"></span></li><li><b data-t="u3"></b><span data-t="u3p"></span></li></ul>
+      <ul class="uses"><li><b data-t="u1"></b><span data-t="u1p"></span></li><li><b data-t="u2"></b><span data-t="u2p"></span></li><li><b data-t="u4"></b><span data-t="u4p"></span></li><li><b data-t="u3"></b><span data-t="u3p"></span></li></ul>
+      <img class="page" src="media/accueil-fr.png" data-img="accueil" width="1680" height="975" data-alt="homeAlt" alt="" loading="lazy">
     </section>
 
     <section class="pair">
@@ -98,12 +118,12 @@
         <h2 data-t="duringTitle"></h2>
         <dl><dt data-t="d1"></dt><dd data-t="d1p"></dd><dt data-t="d2"></dt><dd data-t="d2p"></dd><dt data-t="d3"></dt><dd data-t="d3p"></dd><dt data-t="d4"></dt><dd data-t="d4p"></dd></dl>
       </div>
-      <img src="media/overlay.png" width="960" height="1148" data-alt="overlayAlt" alt="">
+      <img src="media/overlay-fr.png" data-img="overlay" loading="lazy" width="960" height="1148" data-alt="overlayAlt" alt="">
     </section>
 
     <section class="pair flip">
       <div><h2 data-t="afterTitle"></h2><p class="sub" data-t="afterText"></p><dl><dt data-t="r1"></dt><dd data-t="r1p"></dd></dl></div>
-      <img class="page" src="media/historique.png" width="1680" height="861" data-alt="historyAlt" alt="">
+      <img class="page" src="media/historique-fr.png" data-img="historique" loading="lazy" width="1680" height="1140" data-alt="historyAlt" alt="">
     </section>
 
     <section>
@@ -119,6 +139,7 @@
     <section id="installer">
       <h2 data-t="installTitle"></h2>
       <ol class="steps"><li><b data-t="i1"></b><span data-t="i1p"></span></li><li><b data-t="i2"></b><span data-t="i2p"></span></li><li><b data-t="i3"></b><span data-t="i3p"></span></li></ol>
+      <img class="page" src="media/depart-fr.png" data-img="depart" width="1680" height="1149" data-alt="setupAlt" alt="" loading="lazy">
     </section>
 
     <section>
@@ -129,6 +150,7 @@
   <footer><a href="https://www.babonaux.com" data-t="by"></a><p data-t="footer"></p></footer>
 </div>
 <script src="textes.js"></script>
+<script src="salle.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

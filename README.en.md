@@ -8,17 +8,24 @@
 
 [Français](README.md) | English | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
-[A project by Grégory Babonaux](https://www.babonaux.com)
+[www.jargonoth.com](https://www.jargonoth.com/?lang=en) | [A project by Grégory Babonaux](https://www.babonaux.com)
 
 </div>
 
-Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. In job interviews, it suggests answers. Afterwards, ask Claude or Codex what was said.
+Meetings, YouTube videos, podcasts: Jargonoth listens to your computer's sound and explains the words that lose you, live. Are you the one talking? It explains them to the whole room. In job interviews, it suggests answers. Afterwards, ask Claude or Codex what was said.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="It devours the jargon. You finally keep up." width="825"></div>
+
+<div align="center">
+
+**[▶ The monster in 75 seconds](https://www.jargonoth.com/?lang=en#film)**<br>Video with music, no voice: the explanations are on screen.
+
+</div>
 
 ## What's in its belly
 
 - **Built-in MCP server.** Claude and Codex read your meetings, your videos and, if you want, your interviews. Ask for a decision, a summary or revision notes: they search everything it has heard.
+- **It explains to the whole room.** You're presenting or running a meeting: a banner explains the jargon on screen, for everyone to see.
 - **It explains live.** The term, why it matters, the question to ask. In about 2 seconds in our tests.
 - **It hunts on its own.** It spots the jargon you don't know, without a click.
 - **It finds the moment again.** One click, and the YouTube video reopens just before the sentence.
@@ -60,15 +67,29 @@ One line, once. The app gives you the exact command, ready to copy, for each app
 - **Closed at first.** You open your meetings and videos, or everything, interviews included.
 - **Whatever they read is sent to them.** Including what other participants said. Confidential meetings are never recorded, so they stay out of reach.
 
-## Its three hunting grounds
+## The whole room gets it
+
+Someone talks, a difficult word goes by, the explanation appears at the bottom of the screen. Nobody had to raise a hand.
+
+<div align="center"><img src="site/media/salle-en.gif" alt="The whole room gets it" width="825"></div>
+
+- **On top of your screen.** The banner is see-through, and your clicks go right through it.
+- **One card at a time.** It fades after 20 seconds. A bad explanation goes away in one click.
+- **In the room or on a call.** Say where your audience is: it listens to the microphone, the computer or both. On a call, share your entire screen.
+- **A glossary at the end.** Every word it explained, ready to copy for your audience.
+
+## Its four hunting grounds
 
 - **Your meetings.** Technical review, board meeting, client call: it explains the term and offers a question to ask.
 - **Your videos and podcasts.** YouTube, online courses, talks: anything the computer plays. The explanation ends with a concrete example.
+- **Your talks.** Conference, training, team meeting: the audience reads the explanation while you carry on.
 - **Your job interviews.** Give it your CV and the job ad. When the question lands, it shows an answer to say, or just a crib sheet.
+
+<img src="site/media/accueil-en.png" alt="Jargonoth's home page asks who needs to understand: just you, or the whole room." width="825">
 
 ## Lurking in a corner of the screen
 
-<img src="site/media/overlay.png" alt="Jargonoth's small window, in French: two explanations, with a question to ask and a decision made." width="400" align="right">
+<img src="site/media/overlay-en.png" alt="Jargonoth's small window: two explanations, with a question to ask and a decision made." width="400" align="right">
 
 **One click, one explanation.** Something lost you? It explains what was just said, why it matters, and a question you could ask. In about 2 seconds in our tests.
 
@@ -76,7 +97,7 @@ One line, once. The app gives you the exact command, ready to copy, for each app
 
 **It spits out what you already know.** Tell it what you're good at and it only explains the rest. An “I already know this” button adds to the list in one click.
 
-**It speaks English and French.** Listen to a meeting in one and read the explanations in the other.
+**It speaks English and French.** Listen to a meeting in one and read the explanations in the other. Its menus come in both.
 
 <br clear="right">
 
@@ -86,7 +107,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 
 **Watch this part again.** For a YouTube video, one click reopens it just before the sentence that was explained. On Windows, it recognises the video in Chrome and Brave. Otherwise, paste its link.
 
-<img src="site/media/historique.png" alt="The history page, in French: a video reread, with a link to each moment." width="825">
+<img src="site/media/historique-en.png" alt="The history page: a video reread, with a link to each moment." width="825">
 
 ## Where your words go
 
@@ -100,15 +121,17 @@ Every session stays in the history: each explanation at its time, the sentence t
 ## Summon it in three moves
 
 1. **Install it.** No administrator rights needed. The installer isn't signed, so Windows will show a warning. [Download for Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
-2. **Let it grow.** On first launch, one click installs transcription: 1.3 GB with an NVIDIA card, 0.6 GB without.
-3. **Give it a brain.** Claude Code or Codex, installed and signed in to your account, or an OpenRouter key. Interviews need Claude Code.
+2. **Give it ears.** One click installs transcription: 1.3 GB with an NVIDIA card, 0.6 GB without. Move on while they grow.
+3. **Give it a brain.** A Claude subscription, a ChatGPT account (even a free one, for a limited trial) or an OpenRouter key. For the first two, the app runs the official installer, then your browser opens to sign in. Interviews need Claude.
+
+<img src="site/media/depart-en.png" alt="Setup in three steps: ears, a brain, a first word." width="825">
 
 ## Its weaknesses
 
-- It only listens, explains and shows its menus in English or French.
-- On Mac it compiles and its tests pass, but nobody has tried it yet.
-- Without an NVIDIA card, transcription on the computer is slow.
-- It hears the computer, not your microphone: your own sentences escape it.
+- The “Whole room” mode is brand new: measured on recorded voices, not yet in front of a real audience, nor in Teams, Zoom or Meet.
+- When it explains just to you, it hears the computer, not your microphone: your own sentences escape it. For the whole room, it can listen to both.
+- Without an NVIDIA card, transcription on the computer is slow. You can hand it to OpenRouter, online.
+- On Mac it starts and its tests pass on a test machine, but nobody has really used it yet. You have to compile it yourself.
 - It can be wrong, like any AI. Check before you decide.
 - In interviews, some recruiters forbid this kind of help: that's your call.
 

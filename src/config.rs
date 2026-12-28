@@ -16,6 +16,35 @@ pub struct Config {
     pub overlay: OverlayConfig,
     pub admin: AdminConfig,
     pub mcp: McpConfig,
+    pub audience: AudienceConfig,
+}
+
+/// Mode partagé : ce que voit et entend toute la salle.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct AudienceConfig {
+    /// Fond de la carte posée sur l'écran, de 0 (transparent) à 1 (opaque).
+    pub opacity: f64,
+    /// Nom du micro. Vide, ou débranché : celui du système.
+    pub microphone: String,
+}
+
+impl Default for AudienceConfig {
+    fn default() -> Self {
+        Self {
+            opacity: 0.85,
+            microphone: String::new(),
+        }
+    }
+}
+
+impl AudienceConfig {
+    /// En dessous, le texte ne se lit plus sur une diapositive claire.
+    const READABLE: f64 = 0.7;
+
+    pub fn readable_opacity(&self) -> f64 {
+        self.opacity.clamp(Self::READABLE, 1.0)
+    }
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -572,9 +601,32 @@ pub fn save_content_protected(path: &Path, hidden: bool) -> Result<()> {
     save_values(path, &[(&["overlay", "content_protected"], hidden.into())])
 }
 
+pub fn save_audience(path: &Path, microphone: &str, opacity: f64) -> Result<()> {
+    save_values(
+        path,
+        &[
+            (&["audience", "microphone"], microphone.into()),
+            (&["audience", "opacity"], opacity.into()),
+        ],
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_audience_settings_are_added_to_an_older_file() {
+        let path = std::env::temp_dir().join(format!("visio-salle-{}.toml", std::process::id()));
+        std::fs::write(&path, "[overlay]\nopacity = 0.5\n").unwrap();
+        assert_eq!(Config::load(&path).unwrap().audience.opacity, 0.85);
+        save_audience(&path, "Micro \"de table\"", 0.2).unwrap();
+        let cfg = Config::load(&path).unwrap();
+        assert_eq!(cfg.audience.microphone, "Micro \"de table\"");
+        assert_eq!(cfg.audience.readable_opacity(), 0.7);
+        assert_eq!(cfg.overlay.opacity, 0.5);
+        std::fs::remove_file(&path).unwrap();
+    }
 
     fn with_stt_backend(text: &str, backend: SttBackend) -> Result<String> {
         with_value(text, &["stt", "backend"], backend.id().into())

@@ -1,5 +1,8 @@
+mod about;
+mod account;
 mod admin;
 mod audio;
+mod banner;
 mod bench;
 mod categories;
 mod config;
@@ -20,6 +23,7 @@ mod overlay;
 mod prompt;
 mod screen;
 mod settings;
+mod stage;
 mod store;
 mod stt;
 mod style;
@@ -119,6 +123,11 @@ struct Args {
     /// Avec --reunion : explications en direct dès le départ (sinon, bouton de l'overlay).
     #[arg(long, requires = "reunion")]
     direct: bool,
+
+    /// Avec --reunion : explications automatiques destinées à tous les participants, sur le micro,
+    /// le son de l'ordinateur, ou les deux.
+    #[arg(long, requires = "reunion", value_enum)]
+    partage: Option<listen::Shared>,
 
     /// Demande une carte à ces instants, en secondes séparées par des virgules (test sans clavier).
     #[arg(long, value_delimiter = ',')]
@@ -340,7 +349,11 @@ fn main() -> Result<()> {
         meeting: category,
         card_request: Arc::default(),
         cards_at: args.cartes_a.clone(),
-        live: live::Live::new(&cfg, args.direct, confidential)?,
+        live: match args.partage {
+            Some(_) => live::Live::for_audience(),
+            None => live::Live::new(&cfg, args.direct, confidential)?,
+        },
+        shared: args.partage,
     };
     let mode = ModeCell::new(match args.reunion {
         Some(_) => meeting_mode(
@@ -408,6 +421,7 @@ fn run_command(
         Some(Cmd::Mcp) => unreachable!("traité au début de main"),
         Some(Cmd::Guard { .. }) => unreachable!("traité au début de main"),
         Some(Cmd::Terminal) => unreachable!("remplacé au début de main"),
+        Some(Cmd::Overlay) if options.shared.is_some() => banner::run(cfg, options, mode, runtime),
         Some(Cmd::Overlay) => overlay::run(cfg, options, mode, runtime),
         Some(Cmd::Admin) => unreachable!("traité au début de main"),
         Some(Cmd::Prepare {
@@ -739,8 +753,18 @@ mod tests {
         for id in ["codir", "point-client"] {
             let args = parse(home::Listening::Meeting {
                 id: id.into(),
-                title: "- Point « Q3 » --direct".into(),
+                title: String::new(),
+                shared: None,
+                auto: true,
             });
+            assert!(args.direct && args.partage.is_none());
+            let args = parse(home::Listening::Meeting {
+                id: id.into(),
+                title: "- Point « Q3 » --direct".into(),
+                shared: Some(listen::Shared::LesDeux),
+                auto: false,
+            });
+            assert_eq!(args.partage, Some(listen::Shared::LesDeux));
             assert_eq!(args.reunion.as_deref(), Some(id));
             assert_eq!(args.titre.as_deref(), Some("- Point « Q3 » --direct"));
             assert!(!args.direct);
@@ -760,5 +784,11 @@ mod tests {
     #[test]
     fn a_meeting_does_not_mix_with_an_interview() {
         assert!(Args::try_parse_from(["app", "--reunion", "codir", "--session", "x"]).is_err());
+        assert!(Args::try_parse_from(["app", "--partage", "micro"]).is_err());
+        let shared = ["app", "--reunion", "codir", "--partage", "les-deux"];
+        assert_eq!(
+            Args::try_parse_from(shared).unwrap().partage,
+            Some(listen::Shared::LesDeux)
+        );
     }
 }

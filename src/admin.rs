@@ -2,12 +2,16 @@
 //! sessions d'entretien (fiche de poste -> dossier) et réglages.
 
 use std::path::PathBuf;
+use std::sync::Mutex;
 
 use anyhow::{Context, Result};
 use base64::Engine;
 use serde::Serialize;
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
+use crate::about;
+use crate::account;
+use crate::audio::capture::{self, Capture};
 use crate::config::{self, Config, Shared, SttBackend, Written};
 use crate::extract;
 use crate::generate::Generator;
@@ -74,9 +78,78 @@ fn start(
     state: tauri::State<AdminState>,
     id: String,
     title: String,
+    shared: Option<crate::listen::Shared>,
+    auto: bool,
 ) -> CommandResult<()> {
-    let args = home::arguments(&Listening::Meeting { id, title }, &state.config_path);
+    let what = Listening::Meeting {
+        id,
+        title,
+        shared,
+        auto,
+    };
+    let args = home::arguments(&what, &state.config_path);
     text(home::launch(window, args))
+}
+
+#[derive(Serialize)]
+struct Audience {
+    microphones: Vec<String>,
+    /// Vide : celui du système.
+    microphone: String,
+    opacity: f64,
+}
+
+/// Dans un fil à part : la lecture des périphériques peut prendre un moment.
+#[tauri::command(async)]
+fn audience(state: tauri::State<AdminState>) -> CommandResult<Audience> {
+    let chosen = text(Config::load(&state.config_path))?.audience;
+    Ok(Audience {
+        microphones: capture::microphones().unwrap_or_default(),
+        opacity: chosen.readable_opacity(),
+        microphone: chosen.microphone,
+    })
+}
+
+#[tauri::command]
+fn save_audience(
+    state: tauri::State<AdminState>,
+    microphone: String,
+    opacity: f64,
+) -> CommandResult<()> {
+    text(config::save_audience(
+        &state.config_path,
+        &microphone,
+        opacity,
+    ))
+}
+
+/// Le micro essayé avant une écoute, avec le nom demandé. Rien n'en est gardé ni envoyé.
+#[derive(Default)]
+struct MicTest(Mutex<Option<(String, Capture)>>);
+
+/// Volume le plus fort depuis le dernier appel, de 0 à 1. Zéro tout rond : le micro est muet.
+#[tauri::command(async)]
+fn microphone_level(test: tauri::State<MicTest>, name: String) -> CommandResult<f32> {
+    let mut test = test.0.lock().unwrap_or_else(|e| e.into_inner());
+    if !test.as_ref().is_some_and(|(n, c)| *n == name && !c.lost()) {
+        // D'abord fermer l'autre.
+        *test = None;
+        let capture = text(capture::start(capture::Source::Microphone, &name))?;
+        *test = Some((name, capture));
+    }
+    Ok(test
+        .iter()
+        .flat_map(|(_, c)| c.audio.try_iter())
+        .fold(0.0, peak))
+}
+
+fn peak(before: f32, block: Vec<f32>) -> f32 {
+    block.iter().fold(before, |max, s| max.max(s.abs()))
+}
+
+#[tauri::command(async)]
+fn stop_microphone(test: tauri::State<MicTest>) {
+    *test.0.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 #[derive(Serialize)]
@@ -437,12 +510,17 @@ pub fn run(config_path: PathBuf) -> Result<()> {
 
     tauri::Builder::default()
         .manage(state)
+        .manage(MicTest::default())
         .invoke_handler(tauri::generate_handler![
             overview,
             startup_error,
             knowledge,
             save_knowledge,
             start,
+            audience,
+            save_audience,
+            microphone_level,
+            stop_microphone,
             transcription,
             set_transcription,
             languages,
@@ -493,6 +571,12 @@ pub fn run(config_path: PathBuf) -> Result<()> {
             settings::delete_model,
             settings::readiness,
             settings::setup_transcription,
+            about::version,
+            about::open_link,
+            account::account,
+            account::install_ai,
+            account::connect_ai,
+            account::cancel_connect,
         ])
         .setup(|app| {
             WebviewWindowBuilder::new(app, "admin", WebviewUrl::App("admin.html".into()))
@@ -511,6 +595,12 @@ pub fn run(config_path: PathBuf) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_level_is_the_loudest_sample() {
+        let blocks = [vec![0.0, -0.4], vec![], vec![0.1]];
+        assert_eq!(blocks.into_iter().fold(0.0, super::peak), 0.4);
+    }
+
     /// Un nom déclaré dans deux scripts empêche toute la page de s'afficher.
     #[test]
     fn the_page_scripts_share_no_name() {
@@ -532,10 +622,14 @@ mod tests {
         let scripts = [
             names(include_str!("../ui/admin.html")),
             names(include_str!("../ui/langue.js")),
+            names(include_str!("../ui/monstre.js")),
+            names(include_str!("../ui/scenes.js")),
             names(include_str!("../ui/reglages.js")),
+            names(include_str!("../ui/depart.js")),
             names(include_str!("../ui/categories.js")),
             names(include_str!("../ui/historique.js")),
             names(include_str!("../ui/mcp.js")),
+            names(include_str!("../ui/apropos.js")),
         ];
         let mut seen = std::collections::HashSet::new();
         for name in scripts.iter().flatten() {

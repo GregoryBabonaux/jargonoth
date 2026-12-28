@@ -105,6 +105,7 @@ async function showListening(id) {
       m.reply
         ? el("div", { className: "explained" }, el("h4", { textContent: m.title || "Réponse proposée" }), el("p", { className: "reply", textContent: m.reply }))
         : explained(m.fields, m.title),
+      m.withdrawn ? el("p", { className: "legend", textContent: "Vous avez retiré cette explication pendant l'écoute." }) : "",
       watchButton(l, m.spot, "Revoir ce passage")));
   const heard = el("details", { className: "more" },
     el("summary", { textContent: "Tout ce qui a été entendu" }),
@@ -139,10 +140,55 @@ async function showListening(id) {
 async function noteLastListening() {
   state.lastListening = (await invoke("history").catch(() => []))[0]?.id;
 }
-/** Ouvre l'écoute qui vient de finir si elle a de quoi être relue. */
+/** Les mots expliqués et leur sens, sans ceux qui ont été retirés. */
+function wordsOf(moments) {
+  const words = new Map();
+  for (const { title, fields, withdrawn } of moments) {
+    const text = withdrawn ? "" : fields.find((f) => f.label === "À comprendre")?.text ?? "";
+    const cut = text.indexOf(" = ");
+    const word = cut > 0 ? text.slice(0, cut) : title;
+    if (word && text) words.set(word, cut > 0 ? text.slice(cut + 3) : text);
+  }
+  return [...words];
+}
+/** Bilan de l'écoute qui vient de finir. */
+function showEnd(last, { view, confidential }) {
+  const words = wordsOf(last?.moments ?? []);
+  Object.assign(state, { view: "bilan", slug: null });
+  drawMenu();
+  const home = el("button", { className: "btn", type: "button", textContent: "Revenir à l'accueil", onclick: () => show("demarrer") });
+  const page = (title, text, ...content) => $("#view").replaceChildren(el("div", { className: "end" },
+    el("img", { src: "monstre.svg", alt: "" }), el("h2", { textContent: title }), el("p", { className: "lede", textContent: text }), ...content));
+  if (confidential) page("Rien n'a été gardé", "Ce contenu était confidentiel : ni le texte ni les explications ne sont enregistrés.", home);
+  else {
+    const copy = el("button", { className: "btn primary", type: "button", textContent: view === "salle" ? "Copier pour mon public" : "Copier" });
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(words.map(([word, text]) => `${word} : ${text}`).join("\n"));
+        say("Copié. Collez-le dans un mail ou une messagerie.", true);
+      } catch { say("La copie a été refusée. Sélectionnez le texte à la main."); }
+    };
+    const line = ([word, text]) => {
+      const term = el("dt"), sense = el("dd");
+      term.append(word);
+      sense.append(text);
+      return el("div", {}, term, sense);
+    };
+    page(words.length > 1 ? t("{} mots croqués", words.length) : "1 mot croqué",
+      view === "salle" ? "Les mots expliqués pendant cette écoute, à envoyer à votre public." : "Les mots expliqués pendant cette écoute. Ils sont aussi dans l'historique.",
+      el("dl", {}, ...words.map(line)),
+      el("div", { className: "row" }, copy, el("button", { className: "btn", type: "button", textContent: "Tout revoir", onclick: () => show("historique", last.id) }), home));
+  }
+  $("main").scrollTop = 0;
+}
+/** Au retour d'une écoute : son bilan, ou l'entretien à relire. Faux s'il n'y a rien à montrer. */
 async function openFinished() {
+  const listening = state.listening;
+  state.listening = null;
+  if (listening?.confidential) { showEnd(null, listening); return true; }
   const last = (await invoke("history").catch(() => []))[0];
   if (!last || last.id === state.lastListening || !last.moments.length) return false;
-  await show("historique", last.id);
+  if (listening && wordsOf(last.moments).length) showEnd(last, listening);
+  else await show("historique", last.id);
   return true;
 }

@@ -9,8 +9,10 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use anyhow::{Context, Result};
+use clap::ValueEnum;
 use tauri::Emitter;
 
+use crate::listen::Shared;
 use crate::stt::API_KEY_VAR;
 use crate::style::Style;
 
@@ -21,6 +23,10 @@ pub enum Listening {
         id: String,
         /// Pour la retrouver dans l'historique. Vide : aucun.
         title: String,
+        /// Explications montrées à tous, sur ces sources.
+        shared: Option<Shared>,
+        /// Explique sans attendre qu'on le demande.
+        auto: bool,
     },
     Interview {
         slug: String,
@@ -34,8 +40,19 @@ pub enum Listening {
 pub fn arguments(what: &Listening, config: &Path) -> Vec<OsString> {
     let mut args: Vec<OsString> = vec!["--config".into(), config.into()];
     match what {
-        Listening::Meeting { id, title } => {
+        Listening::Meeting {
+            id,
+            title,
+            shared,
+            auto,
+        } => {
             args.extend(["--reunion".into(), id.into()]);
+            if let Some(source) = shared.as_ref().and_then(ValueEnum::to_possible_value) {
+                args.extend(["--partage".into(), source.get_name().into()]);
+            }
+            if *auto {
+                args.push("--direct".into());
+            }
             if !title.trim().is_empty() {
                 // En un seul morceau : un titre peut commencer par un tiret.
                 args.push(format!("--titre={}", title.trim()).into());
@@ -113,10 +130,13 @@ pub fn go_to_app_dir() {
     }
 }
 
-/// `path` complété par les dossiers où `claude` et `whisper-server` s'installent.
+/// `path` complété par les dossiers où `claude`, `codex` et `whisper-server` s'installent.
 fn with_install_dirs(path: &OsStr, home: Option<PathBuf>) -> Option<OsString> {
     let mut dirs: Vec<PathBuf> = std::env::split_paths(path).collect();
     dirs.extend(home.map(|h| h.join(".local").join("bin")));
+    if cfg!(windows) {
+        dirs.extend(local_data().map(|d| d.join("Programs/OpenAI/Codex/bin")));
+    }
     if cfg!(target_os = "macos") {
         dirs.extend(["/opt/homebrew/bin", "/usr/local/bin"].map(PathBuf::from));
     }
@@ -233,6 +253,8 @@ mod tests {
         let what = Listening::Meeting {
             id: "codir".into(),
             title: " ".into(),
+            shared: None,
+            auto: false,
         };
         let args = arguments(&what, Path::new("c.toml"));
         assert_eq!(

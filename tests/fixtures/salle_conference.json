@@ -1,0 +1,147 @@
+{
+ "name": "Salle, conférence, réglage",
+ "kind": "video",
+ "description": "Repérage pour toute une salle, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : mots à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.",
+ "segments": [
+  {
+   "text": "Bonsoir, et merci d'être là malgré la pluie."
+  },
+  {
+   "text": "Je m'appelle Nadia, je suis climatologue, et je vais vous parler des glaciers.",
+   "libre": [
+    "climatologue"
+   ]
+  },
+  {
+   "text": "J'ai commencé ce métier il y a vingt ans, sur un coup de tête."
+  },
+  {
+   "text": "Un glacier, ce n'est pas un bloc immobile, il s'écoule, très lentement."
+  },
+  {
+   "text": "Ce qui compte, c'est son bilan de masse, chaque année.",
+   "expliquer": [
+    "bilan de masse"
+   ]
+  },
+  {
+   "text": "L'hiver il gagne de la neige, l'été il fond, et on fait la différence."
+  },
+  {
+   "text": "Depuis quarante ans, la différence est presque toujours négative."
+  },
+  {
+   "text": "Regardez cette photo, prise en 1990, et celle-ci, l'été dernier."
+  },
+  {
+   "text": "Pour remonter plus loin, on fore des carottes de glace.",
+   "expliquer": [
+    "carotte|carottage"
+   ]
+  },
+  {
+   "text": "Dedans, il y a des bulles d'air emprisonnées depuis des milliers d'années."
+  },
+  {
+   "text": "On y mesure les isotopes de l'oxygène, et on en déduit la température de l'époque.",
+   "expliquer": [
+    "isotope"
+   ]
+  },
+  {
+   "text": "C'est une sorte de thermomètre du passé, si vous voulez.",
+   "connu": [
+    "thermomètre"
+   ]
+  },
+  {
+   "text": "La neige fraîche renvoie presque toute la lumière du soleil, c'est l'albédo.",
+   "libre": [
+    "albédo"
+   ]
+  },
+  {
+   "text": "Quand elle fond, la roche sombre apparaît, elle chauffe, et tout s'accélère.",
+   "libre": [
+    "rétroaction|albédo"
+   ]
+  },
+  {
+   "text": "C'est ce qu'on appelle une boucle de rétroaction positive.",
+   "expliquer": [
+    "rétroaction"
+   ]
+  },
+  {
+   "text": "Et positive, ici, n'est pas une bonne nouvelle."
+  },
+  {
+   "text": "Alors, est-ce que c'est irréversible ? On me pose toujours la question."
+  },
+  {
+   "text": "Mes collègues parlent plutôt de point de bascule.",
+   "expliquer": [
+    "bascule"
+   ]
+  },
+  {
+   "text": "Ça dépend beaucoup du forçage radiatif dans les trente prochaines années.",
+   "expliquer": [
+    "forçage|radiatif"
+   ]
+  },
+  {
+   "text": "Dans le scénario RCP 8.5, les Alpes n'ont presque plus de glaciers en 2100.",
+   "expliquer": [
+    "rcp|scénario"
+   ]
+  },
+  {
+   "text": "Dans le plus optimiste, on en garde environ un tiers."
+  },
+  {
+   "text": "Je vois des visages un peu tristes, on va parler de solutions."
+  },
+  {
+   "text": "Dans la vallée, un lac s'est formé juste derrière la moraine.",
+   "expliquer": [
+    "moraine"
+   ]
+  },
+  {
+   "text": "Si elle cède, l'eau descend d'un coup sur le village."
+  },
+  {
+   "text": "On a donc installé des capteurs, et une sirène.",
+   "connu": [
+    "capteur",
+    "sirène"
+   ]
+  },
+  {
+   "text": "Les habitants font un exercice chaque printemps."
+  },
+  {
+   "text": "Les enfants adorent ça, ils connaissent le chemin par cœur."
+  },
+  {
+   "text": "Et pour la moraine, on la renforce avec des pierres.",
+   "connu": [
+    "moraine"
+   ]
+  },
+  {
+   "text": "Mon équipe utilise aussi l'interférométrie radar, depuis un satellite.",
+   "expliquer": [
+    "interférométrie"
+   ]
+  },
+  {
+   "text": "On voit le sol bouger de quelques millimètres."
+  },
+  {
+   "text": "Voilà, je vous remercie, et je prends vos questions."
+  }
+ ]
+}

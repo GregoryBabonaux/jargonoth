@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Partage d'écran d'essai</title>
+<!-- Une page partage l'écran entier (?role=envoi), l'autre le reçoit par WebRTC, comme en visio. -->
+<video id="video" autoplay muted playsinline></video>
+<script>
+const sending = new URLSearchParams(location.search).get("role") === "envoi";
+const line = new BroadcastChannel("visio");
+const peer = new RTCPeerConnection();
+const video = document.getElementById("video");
+peer.onicecandidate = ({ candidate }) => candidate && line.postMessage({ candidate: candidate.toJSON() });
+peer.ontrack = ({ streams }) => { video.srcObject = streams[0]; };
+line.onmessage = async ({ data }) => {
+  if (data.candidate) return peer.addIceCandidate(data.candidate);
+  await peer.setRemoteDescription(data.description);
+  if (data.description.type === "offer") {
+    await peer.setLocalDescription();
+    line.postMessage({ description: peer.localDescription.toJSON() });
+  }
+};
+/** À appeler sur un clic. Renvoie la taille de l'écran partagé. */
+async function share() {
+  const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 } });
+  for (const track of stream.getTracks()) peer.addTrack(track, stream);
+  await peer.setLocalDescription();
+  line.postMessage({ description: peer.localDescription.toJSON() });
+  const { width, height, displaySurface } = stream.getVideoTracks()[0].getSettings();
+  return { width, height, displaySurface };
+}
+/** L'image reçue, réduite à une bande (fractions de la hauteur). */
+function received(top, bottom) {
+  const canvas = document.createElement("canvas");
+  const { videoWidth: w, videoHeight: h } = video;
+  canvas.width = w;
+  canvas.height = Math.round((bottom - top) * h);
+  canvas.getContext("2d").drawImage(video, 0, Math.round(top * h), w, canvas.height, 0, 0, w, canvas.height);
+  return { width: w, height: h, image: canvas.toDataURL("image/png") };
+}
+</script>

@@ -318,10 +318,16 @@ fn spawn(command: &str) -> Result<(Reader, Writer, Option<Child>)> {
     Ok((reader, writer, Some(child)))
 }
 
+static SHARED: Mutex<Option<(String, Arc<CodexServer>)>> = Mutex::new(None);
+
 impl CodexServer {
+    /// Le prochain appel lancera un programme neuf, avec le compte du moment.
+    pub fn forget() {
+        *lock(&SHARED) = None;
+    }
+
     /// Le même programme pour les cartes et le repérage.
     pub fn shared(command: &str) -> Arc<Self> {
-        static SHARED: Mutex<Option<(String, Arc<CodexServer>)>> = Mutex::new(None);
         let mut shared = lock(&SHARED);
         match &*shared {
             Some((name, server)) if name == command => Arc::clone(server),

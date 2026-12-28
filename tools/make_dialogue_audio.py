@@ -99,12 +99,12 @@ def main():
             start = len(pcm) / 2 / RATE
             pcm += audio
             end = len(pcm) / 2 / RATE
-            manifest.append({"index": i + 1, "text": segment["text"], "expect": segment["expect"],
+            manifest.append({"index": i + 1, "text": segment["text"], "expect": segment.get("expect", ""),
                              "start": round(start, 2), "end": round(end, 2)})
             text = segment["text"].rstrip()
             if "pause" in segment:
                 pause = float(segment["pause"])    # rythme imposé par le dialogue
-            elif segment["expect"] == "answer":
+            elif segment.get("expect") == "answer":
                 pause = rng.uniform(4.0, 6.0)      # la personne répond
             elif text.endswith(","):
                 pause = rng.uniform(0.25, 0.45)    # phrase qui continue

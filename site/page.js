@@ -13,6 +13,12 @@ function speak(lang) {
   document.title = `Jargonoth : ${t.tag}`;
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t[node.dataset.t];
   for (const node of document.querySelectorAll("[data-alt]")) node.alt = t[node.dataset.alt];
+  // Les menus de l'application n'existent qu'en français et en anglais.
+  for (const node of document.querySelectorAll("[data-img]")) node.src = `media/${node.dataset.img}-${lang === "fr" ? "fr" : "en"}.png`;
+  const film = $("#film video"), cut = `media/film-${lang === "fr" ? "fr" : "en"}`;
+  film.setAttribute("aria-label", t.filmTitle);
+  if (film.getAttribute("src") !== `${cut}.mp4`) Object.assign(film, { src: `${cut}.mp4`, poster: `${cut}.jpg` });
+  openHall(t);
   askLabel = t.askLabel;
   $("#notice").hidden = !t.notice;
   $("#limits").replaceChildren(...t.limits.map((text) => Object.assign(document.createElement("li"), { textContent: text })));

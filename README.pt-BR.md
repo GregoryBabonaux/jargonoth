@@ -8,20 +8,27 @@
 
 [Français](README.md) | [English](README.en.md) | [Español](README.es.md) | [Deutsch](README.de.md) | Português | [简体中文](README.zh-CN.md)
 
-[Um projeto de Grégory Babonaux](https://www.babonaux.com)
+[www.jargonoth.com](https://www.jargonoth.com/?lang=pt) | [Um projeto de Grégory Babonaux](https://www.babonaux.com)
 
 </div>
 
-Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. Em entrevistas de emprego, ele sugere respostas. Depois, pergunte ao Claude ou ao Codex o que foi dito.
+Reuniões, vídeos do YouTube, podcasts: o Jargonoth escuta o som do seu computador e explica ao vivo as palavras que escapam a você. É você quem fala? Ele as explica para a sala inteira. Em entrevistas de emprego, ele sugere respostas. Depois, pergunte ao Claude ou ao Codex o que foi dito.
 
 > [!NOTE]
 > Por enquanto, o Jargonoth só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas. Ajuda para ensinar o seu idioma é bem-vinda.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="Ele devora o jargão. Você finalmente acompanha." width="825"></div>
 
+<div align="center">
+
+**[▶ O monstro em 75 segundos](https://www.jargonoth.com/?lang=pt#film)**<br>Vídeo com música e sem voz: as explicações, em inglês, estão na tela.
+
+</div>
+
 ## O que ele tem na barriga
 
 - **Servidor MCP integrado.** O Claude e o Codex leem suas reuniões, seus vídeos e, se você quiser, suas entrevistas. Peça uma decisão, um resumo ou notas de estudo: eles procuram em tudo o que ele ouviu.
+- **Ele explica para a sala inteira.** Você apresenta ou conduz uma reunião: uma faixa explica o jargão na tela, à vista de todos.
 - **Ele explica ao vivo.** O termo, por que importa e a pergunta a fazer. Em cerca de 2 segundos nos nossos testes.
 - **Ele caça sozinho.** Ele identifica o jargão que você não conhece, sem nenhum clique.
 - **Ele reencontra o trecho.** Um clique, e o vídeo do YouTube reabre logo antes da frase.
@@ -63,15 +70,29 @@ Uma única linha, uma única vez. O app dá o comando exato, pronto para copiar,
 - **Fechado no início.** Você libera suas reuniões e vídeos, ou tudo, inclusive entrevistas.
 - **O que eles leem é enviado a eles.** Inclusive o que os outros participantes disseram. Reuniões confidenciais nunca são gravadas, então ficam fora de alcance.
 
-## Seus três territórios de caça
+## A sala inteira entende
+
+Alguém fala, passa uma palavra difícil e a explicação aparece na parte de baixo da tela. Ninguém precisou levantar a mão.
+
+<div align="center"><img src="site/media/salle-en.gif" alt="A sala inteira entende" width="825"></div>
+
+- **Por cima da sua tela.** A faixa é transparente, e seus cliques passam por ela.
+- **Um cartão por vez.** Ele some depois de 20 segundos. Uma explicação ruim sai com um clique.
+- **Na sala ou em chamada.** Diga onde está seu público: ele escuta o microfone, o computador ou os dois. Em chamada, compartilhe a tela inteira.
+- **Um glossário no final.** Todas as palavras explicadas, prontas para copiar e enviar ao seu público.
+
+## Seus quatro territórios de caça
 
 - **Suas reuniões.** Reunião técnica, diretoria, chamada com cliente: ele explica o termo e sugere uma pergunta.
 - **Seus vídeos e podcasts.** YouTube, cursos on-line, palestras: tudo o que o computador toca. A explicação termina com um exemplo concreto.
+- **Suas apresentações.** Palestra, treinamento, reunião de equipe: o público lê a explicação enquanto você continua.
 - **Suas entrevistas de emprego.** Dê a ele seu currículo e a vaga. Quando a pergunta vem, ele mostra uma resposta para dizer ou só uma cola.
+
+<img src="site/media/accueil-en.png" alt="O início do Jargonoth, em inglês, pergunta quem precisa entender: só você ou a sala inteira." width="825">
 
 ## À espreita em um canto da tela
 
-<img src="site/media/overlay.png" alt="A janelinha do Jargonoth, em francês: duas explicações, com uma pergunta a fazer e uma decisão tomada." width="400" align="right">
+<img src="site/media/overlay-en.png" alt="A janelinha do Jargonoth, em inglês: duas explicações, com uma pergunta a fazer e uma decisão tomada." width="400" align="right">
 
 **Um clique, uma explicação.** Algo escapou? Ele explica o que acabou de ser dito, por que importa e uma pergunta que você poderia fazer. Em cerca de 2 segundos nos nossos testes.
 
@@ -89,7 +110,7 @@ Cada sessão fica no histórico: cada explicação no seu horário, a frase que 
 
 **Rever o trecho.** Se era um vídeo do YouTube, um clique o reabre logo antes da frase explicada. No Windows, ele reconhece o vídeo no Chrome e no Brave. Senão, cole o link.
 
-<img src="site/media/historique.png" alt="A página de histórico, em francês: um vídeo relido, com um link para cada trecho." width="825">
+<img src="site/media/historique-en.png" alt="A página de histórico, em inglês: um vídeo relido, com um link para cada trecho." width="825">
 
 ## Para onde vão suas palavras
 
@@ -103,15 +124,17 @@ Cada sessão fica no histórico: cada explicação no seu horário, a frase que 
 ## Invoque em três passos
 
 1. **Instale.** Não precisa ser administrador. O instalador não é assinado: o Windows vai mostrar um aviso. [Baixar para Windows](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
-2. **Deixe crescer.** Na primeira abertura, um clique instala a transcrição: 1,3 GB com placa NVIDIA, 0,6 GB sem ela.
-3. **Dê um cérebro a ele.** Claude Code ou Codex, instalado e conectado à sua conta, ou uma chave do OpenRouter. As entrevistas precisam do Claude Code.
+2. **Dê ouvidos a ele.** Um clique instala a transcrição: 1,3 GB com placa NVIDIA, 0,6 GB sem ela. Siga em frente enquanto eles crescem.
+3. **Dê um cérebro a ele.** Uma assinatura do Claude, uma conta do ChatGPT (até gratuita, para um teste limitado) ou uma chave do OpenRouter. Nas duas primeiras, o app executa o instalador oficial e depois o navegador se abre para você entrar. As entrevistas precisam do Claude.
+
+<img src="site/media/depart-en.png" alt="A configuração em três etapas, em inglês: ouvidos, um cérebro, uma primeira palavra." width="825">
 
 ## Suas fraquezas
 
-- Ele só escuta e explica em francês ou inglês, e os menus estão nesses dois idiomas.
-- No Mac, ele compila e os testes passam, mas ninguém o experimentou ainda.
-- Sem placa NVIDIA, a transcrição no computador é lenta.
-- Ele ouve o computador, não o seu microfone: suas próprias frases escapam a ele.
+- O modo “Sala inteira” é novíssimo: medido com vozes gravadas, ainda não diante de um público real, nem no Teams, Zoom ou Meet.
+- Quando explica só para você, ele ouve o computador, não o seu microfone: suas próprias frases escapam a ele. Para a sala inteira, ele pode ouvir os dois.
+- Sem placa NVIDIA, a transcrição no computador é lenta. Você pode passá-la ao OpenRouter, on-line.
+- No Mac, ele abre e os testes passam em uma máquina de teste, mas ninguém o usou de verdade ainda. É preciso compilar você mesmo.
 - Ele pode errar, como toda IA. Confira antes de decidir.
 - Em entrevistas, alguns recrutadores proíbem esse tipo de ajuda: a decisão é sua.
 

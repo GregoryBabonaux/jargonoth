@@ -4,14 +4,16 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::RecvTimeoutError;
+use std::sync::mpsc::{RecvTimeoutError, TryRecvError};
 use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, anyhow, bail};
 use futures::StreamExt;
 use tokio::sync::mpsc::{UnboundedSender, unbounded_channel};
 
-use crate::audio::capture;
+use crate::audio::capture::{self, Capture, Source};
+use crate::audio::gain::Gain;
+use crate::audio::mix::Mixer;
 use crate::audio::resample::{MonoResampler, downmix_to_mono};
 use crate::audio::vad::{CloseReason, SAMPLE_RATE, Segment, Segmenter, SileroDetector};
 use crate::categories::Category;
@@ -53,6 +55,27 @@ pub struct ListenOptions {
     pub cards_at: Vec<f32>,
     /// Explications en direct, activables pendant une réunion.
     pub live: Arc<Live>,
+    /// Explications montrées à tous, sur ces sources.
+    pub shared: Option<Shared>,
+}
+
+/// Ce que le mode partagé écoute.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum, serde::Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Shared {
+    Micro,
+    Ordinateur,
+    LesDeux,
+}
+
+impl Shared {
+    fn sources(self) -> &'static [Source] {
+        match self {
+            Self::Micro => &[Source::Microphone],
+            Self::Ordinateur => &[Source::Computer],
+            Self::LesDeux => &[Source::Computer, Source::Microphone],
+        }
+    }
 }
 
 /// Ce que le thread audio transmet, dans l'ordre.
@@ -75,6 +98,11 @@ const LOCAL_TOO_SLOW: Duration = Duration::from_secs(3);
 /// En réunion : durée au-delà de laquelle une courte pause suffit à couper, et durée maximale.
 const MEETING_SOFT_MAX_MS: u32 = 2_500;
 const MEETING_MAX_MS: u32 = 6_000;
+
+/// Début du message quand le repérage échoue de façon répétée.
+pub const NOT_ANSWERING: &str = "Les explications automatiques ne répondent plus";
+/// Le repérage remarche. Dit au bandeau seulement.
+pub const ANSWERING: &str = "Les explications automatiques répondent de nouveau";
 
 type Display = Arc<tokio::sync::Mutex<()>>;
 
@@ -123,7 +151,12 @@ pub async fn run(cfg: Config, opts: ListenOptions, sink: Sink, mode: Arc<ModeCel
 
     // Une seule chose s'affiche à la fois : un segment ou une suggestion entière.
     let display: Display = Arc::new(tokio::sync::Mutex::new(()));
-    let mut cards = Cards::start(&cfg, opts.meeting.as_ref(), Arc::clone(&mode))?;
+    let mut cards = Cards::start(
+        &cfg,
+        opts.meeting.as_ref(),
+        opts.shared.is_some(),
+        Arc::clone(&mode),
+    )?;
     if let Some(category) = &opts.meeting {
         sink.send(UiEvent::Mode {
             mode: mode.get().label().to_string(),
@@ -168,13 +201,22 @@ pub async fn run(cfg: Config, opts: ListenOptions, sink: Sink, mode: Arc<ModeCel
     }
     let wav = opts.wav.clone();
     let fast = opts.fast;
+    let shared = opts.shared;
+    let microphone = cfg.audience.microphone.clone();
     let status = sink.clone();
     let card = Arc::clone(&opts.card_request);
     let pipeline = std::thread::Builder::new()
         .name("pipeline".to_string())
-        .spawn(move || match wav {
-            Some(path) => run_wav(&path, &vad_cfg, tx, !fast, &card),
-            None => run_live(&vad_cfg, tx, &status, &card),
+        .spawn(move || match (wav, shared) {
+            (Some(path), shared) => {
+                // Le fichier tient lieu de micro : même volume automatique.
+                let gain = shared
+                    .is_some_and(|s| s.sources().contains(&Source::Microphone))
+                    .then(Gain::new);
+                run_wav(&path, &vad_cfg, gain, tx, !fast, &card)
+            }
+            (None, Some(shared)) => run_shared(shared, &microphone, &vad_cfg, tx, &status, &card),
+            (None, None) => run_live(&vad_cfg, tx, &status, &card),
         })
         .context("lancement du thread audio")?;
 
@@ -261,10 +303,20 @@ pub async fn run(cfg: Config, opts: ListenOptions, sink: Sink, mode: Arc<ModeCel
                         tasks.spawn(cards.detected(subject, lines, heard_at, sink.clone()));
                     }
                 }
+                live::Event::Gone(gone) => {
+                    cards.forget(&gone);
+                    if let Some(detector) = detector.as_mut().filter(|_| !gone.withdrawn) {
+                        detector.forget(&gone.names);
+                    }
+                }
+                live::Event::Answering if opts.shared.is_some() => sink.send(UiEvent::Status {
+                    text: ANSWERING.to_string(),
+                }),
+                live::Event::Answering => {}
                 live::Event::Failing(error) => sink.send(UiEvent::Card {
                     id: 0,
                     fields: Vec::new(),
-                    note: format!("Les explications automatiques ne répondent plus : {error}"),
+                    note: format!("{NOT_ANSWERING} : {error}"),
                     first_ms: 0,
                     total_ms: 0,
                 }),
@@ -679,7 +731,7 @@ fn run_live(
     sink: &Sink,
     card: &AtomicBool,
 ) -> Result<()> {
-    let capture = capture::start_loopback()?;
+    let capture = capture::start(Source::Computer, "")?;
     tracing::info!(
         "capture loopback : {} ({} Hz, {} canaux)",
         capture.device_name,
@@ -704,24 +756,235 @@ fn run_live(
             Err(RecvTimeoutError::Disconnected) => bail!("la capture audio s'est arrêtée"),
         };
         let resampled = resampler.push(&mono)?;
-        let mut segments = segmenter.push(&resampled);
-        let card_wanted = card.swap(false, Ordering::Relaxed);
-        if card_wanted {
-            segments.extend(segmenter.cut());
+        let segments = segmenter.push(&resampled);
+        if !forward(&mut segmenter, segments, &mut index, card, &tx) {
+            return Ok(());
         }
-        for segment in segments {
-            index += 1;
-            let closed = Closed {
-                index,
-                segment,
-                closed_at: Instant::now(),
-            };
-            if tx.send(Heard::Segment(closed)).is_err() {
-                return Ok(());
+    }
+}
+
+/// Transmet les segments fermés, et la demande de carte s'il y en a une. Faux : plus personne
+/// n'écoute.
+fn forward(
+    segmenter: &mut Segmenter<SileroDetector>,
+    mut segments: Vec<Segment>,
+    index: &mut usize,
+    card: &AtomicBool,
+    tx: &UnboundedSender<Heard>,
+) -> bool {
+    let card_wanted = card.swap(false, Ordering::Relaxed);
+    if card_wanted {
+        segments.extend(segmenter.cut());
+    }
+    for segment in segments {
+        *index += 1;
+        let closed = Closed {
+            index: *index,
+            segment,
+            closed_at: Instant::now(),
+        };
+        if tx.send(Heard::Segment(closed)).is_err() {
+            return false;
+        }
+    }
+    if card_wanted {
+        let _ = tx.send(Heard::CardRequest(Instant::now()));
+    }
+    true
+}
+
+/// Échantillons à lire pour suivre le temps réel, sans erreur d'arrondi qui s'accumule.
+struct Clock {
+    started: Instant,
+    given: usize,
+}
+
+impl Clock {
+    fn new(started: Instant) -> Self {
+        Self { started, given: 0 }
+    }
+
+    fn due(&mut self, now: Instant) -> usize {
+        let elapsed = now.duration_since(self.started).as_secs_f64();
+        let due = ((elapsed * SAMPLE_RATE as f64) as usize).saturating_sub(self.given);
+        // Après une mise en veille, ne pas rejouer des heures de silence.
+        if due > SAMPLE_RATE as usize {
+            *self = Self::new(now);
+            return SAMPLE_RATE as usize;
+        }
+        self.given += due;
+        due
+    }
+}
+
+/// Tentatives de réouverture d'une source perdue. Une source qui se reperd sans cesse finit par
+/// arrêter l'écoute, comme une source qui ne revient pas.
+#[derive(Clone, Copy)]
+struct Retries {
+    since: Instant,
+    count: u32,
+}
+
+impl Retries {
+    /// Attente avant le prochain essai, ou `None` s'il faut renoncer.
+    fn next(&mut self, now: Instant) -> Option<Duration> {
+        if now.duration_since(self.since) > Duration::from_secs(30) {
+            self.count = 0;
+        }
+        self.since = now;
+        self.count += 1;
+        match self.count {
+            1 => Some(Duration::ZERO),
+            2..=6 => Some(Duration::from_millis(500)),
+            _ => None,
+        }
+    }
+}
+
+/// Une source écoutée en mode partagé.
+struct Input {
+    source: Source,
+    /// Le micro choisi. Vide : celui du système.
+    microphone: String,
+    capture: Capture,
+    resampler: MonoResampler,
+    opened: Instant,
+    retries: Retries,
+    /// Pour le micro seulement : le son de l'ordinateur est déjà au bon volume.
+    gain: Option<Gain>,
+    /// Montré si elle disparaît.
+    gone: &'static str,
+    /// Un micro coupé ou éteint n'envoie que des zéros. Vrai dès qu'il capte quelque chose, et
+    /// toujours pour l'ordinateur, qui a le droit d'être muet.
+    alive: bool,
+}
+
+impl Input {
+    fn open(source: Source, microphone: &str) -> Result<Self> {
+        let capture = capture::start(source, microphone)?;
+        tracing::info!(
+            "capture : {} ({} Hz, {} canaux)",
+            capture.device_name,
+            capture.sample_rate,
+            capture.channels
+        );
+        let now = Instant::now();
+        Ok(Self {
+            source,
+            microphone: microphone.to_string(),
+            resampler: MonoResampler::new(capture.sample_rate)?,
+            capture,
+            opened: now,
+            retries: Retries {
+                since: now,
+                count: 0,
+            },
+            alive: source == Source::Computer,
+            gain: (source == Source::Microphone).then(Gain::new),
+            gone: match source {
+                Source::Computer => "le son de l'ordinateur ne répond plus",
+                Source::Microphone => "le micro ne répond plus",
+            },
+        })
+    }
+
+    /// Un casque branché en pleine réunion change le périphérique par défaut : on passe au nouveau.
+    fn reopen(&mut self) -> Result<()> {
+        while let Some(wait) = self.retries.next(Instant::now()) {
+            std::thread::sleep(wait);
+            match Self::open(self.source, &self.microphone) {
+                Ok(input) => {
+                    let retries = self.retries;
+                    *self = Self { retries, ..input };
+                    return Ok(());
+                }
+                Err(err) => tracing::warn!("réouverture impossible : {err:#}"),
             }
         }
-        if card_wanted {
-            let _ = tx.send(Heard::CardRequest(Instant::now()));
+        bail!("{}", self.gone)
+    }
+}
+
+/// Le micro n'envoie que du silence absolu.
+pub const MUTED: &str = "Le micro ne capte aucun son : vérifiez qu'il est allumé, ou choisissez-en un autre avant de recommencer";
+
+/// Capture les sources choisies et les additionne, au rythme de l'horloge : une source muette ou
+/// lente ne retient pas l'autre.
+fn run_shared(
+    shared: Shared,
+    microphone: &str,
+    vad_cfg: &VadConfig,
+    tx: UnboundedSender<Heard>,
+    sink: &Sink,
+    card: &AtomicBool,
+) -> Result<()> {
+    const TICK: Duration = Duration::from_millis(20);
+    const MUTED_AFTER: Duration = Duration::from_secs(5);
+    let mut inputs = shared
+        .sources()
+        .iter()
+        .map(|source| Input::open(*source, microphone))
+        .collect::<Result<Vec<_>>>()?;
+    let mut segmenter = Segmenter::new(SileroDetector::new()?, vad_cfg);
+    let mut mixer = Mixer::new(inputs.len());
+    let mut index = 0;
+    let listening = |inputs: &[Input]| {
+        let names: Vec<&str> = inputs
+            .iter()
+            .map(|i| i.capture.device_name.as_str())
+            .collect();
+        sink.send(UiEvent::Status {
+            text: format!("À l'écoute : {}", names.join(" + ")),
+        });
+    };
+    listening(&inputs);
+
+    let mut clock = Clock::new(Instant::now());
+    let mut warned = false;
+    loop {
+        std::thread::sleep(TICK);
+        let mut reopened = false;
+        for (n, input) in inputs.iter_mut().enumerate() {
+            loop {
+                match input.capture.audio.try_recv() {
+                    Ok(mono) => {
+                        input.alive |= mono.iter().any(|s| *s != 0.0);
+                        let mut samples = input.resampler.push(&mono)?;
+                        if let Some(gain) = &mut input.gain {
+                            gain.apply(&mut samples);
+                        }
+                        mixer.push(n, &samples);
+                    }
+                    Err(TryRecvError::Empty) if !input.capture.lost() => break,
+                    Err(_) => {
+                        input.reopen()?;
+                        reopened = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if reopened {
+            listening(&inputs);
+            warned = false;
+        }
+        let muted = inputs
+            .iter()
+            .any(|i| !i.alive && i.opened.elapsed() > MUTED_AFTER);
+        if muted != warned {
+            warned = muted;
+            if muted {
+                sink.send(UiEvent::Status {
+                    text: MUTED.to_string(),
+                });
+            } else {
+                listening(&inputs);
+            }
+        }
+        let due = clock.due(Instant::now());
+        let segments = segmenter.push(&mixer.pull(due));
+        if !forward(&mut segmenter, segments, &mut index, card, &tx) {
+            return Ok(());
         }
     }
 }
@@ -730,6 +993,7 @@ fn run_live(
 pub(crate) fn run_wav(
     path: &Path,
     vad_cfg: &VadConfig,
+    mut gain: Option<Gain>,
     tx: UnboundedSender<Heard>,
     realtime: bool,
     card: &AtomicBool,
@@ -767,7 +1031,10 @@ pub(crate) fn run_wav(
             let due = started + chunk_duration * (n as u32 + 1);
             std::thread::sleep(due.saturating_duration_since(Instant::now()));
         }
-        let resampled = resampler.push(chunk)?;
+        let mut resampled = resampler.push(chunk)?;
+        if let Some(gain) = &mut gain {
+            gain.apply(&mut resampled);
+        }
         segmenter.push(&resampled).into_iter().for_each(&mut emit);
         if card.swap(false, Ordering::Relaxed) {
             segmenter.cut().into_iter().for_each(&mut emit);
@@ -802,4 +1069,71 @@ fn read_wav_mono(path: &Path) -> Result<(Vec<f32>, u32)> {
         downmix_to_mono(&interleaved, spec.channels as usize),
         spec.sample_rate,
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_clock_neither_drifts_nor_replays_a_sleep() {
+        let start = Instant::now();
+        let mut clock = Clock::new(start);
+        let mut given = 0;
+        let mut now = start;
+        // Une minute, par pas qui ne tombent pas juste.
+        while now < start + Duration::from_secs(60) {
+            now += Duration::from_micros(20_700);
+            given += clock.due(now);
+        }
+        let expected = now.duration_since(start).as_secs_f64() * SAMPLE_RATE as f64;
+        assert!((given as f64 - expected).abs() < 2.0);
+
+        now += Duration::from_secs(3600);
+        assert_eq!(clock.due(now), SAMPLE_RATE as usize);
+        assert_eq!(clock.due(now + Duration::from_millis(10)), 160);
+    }
+
+    /// Essai manuel : `cargo test real_sources -- --ignored --nocapture`. Compte, n'enregistre rien.
+    #[test]
+    fn a_lost_source_is_retried_but_not_forever() {
+        let mut now = Instant::now();
+        let mut retries = Retries {
+            since: now,
+            count: 0,
+        };
+        assert_eq!(retries.next(now), Some(Duration::ZERO));
+        let more = std::iter::from_fn(|| retries.next(now)).count();
+        assert_eq!(more, 5);
+        // Un autre casque, une demi-heure plus tard : on repart de zéro.
+        now += Duration::from_secs(1800);
+        assert_eq!(retries.next(now), Some(Duration::ZERO));
+    }
+
+    #[test]
+    #[ignore = "demande un micro"]
+    fn real_sources_keep_pace() {
+        for source in Shared::LesDeux.sources() {
+            let capture = capture::start(*source, "").unwrap();
+            let mut resampler = MonoResampler::new(capture.sample_rate).unwrap();
+            let mut mixer = Mixer::new(1);
+            let mut clock = Clock::new(Instant::now());
+            let (mut received, mut heard) = (0, 0);
+            for _ in 0..250 {
+                std::thread::sleep(Duration::from_millis(20));
+                while let Ok(mono) = capture.audio.try_recv() {
+                    let samples = resampler.push(&mono).unwrap();
+                    received += samples.len();
+                    mixer.push(0, &samples);
+                }
+                let out = mixer.pull(clock.due(Instant::now()));
+                heard += out.iter().filter(|s| **s != 0.0).count();
+            }
+            println!(
+                "{source:?} : {} Hz, {received} échantillons reçus en 5 s (80000 attendus), {heard} non nuls, perdu : {}",
+                capture.sample_rate,
+                capture.lost()
+            );
+        }
+    }
 }

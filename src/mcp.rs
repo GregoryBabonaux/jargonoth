@@ -359,7 +359,12 @@ fn passages(l: &Listening, heard: bool, explained: bool) -> Vec<String> {
                 let (asked, reply) = (&m.title, &m.reply);
                 format!("[answer suggested by Jargonoth] question: {asked} / answer: {reply}")
             } else {
-                format!("[explained by Jargonoth] {}", fields.join(" / "))
+                let withdrawn = if m.withdrawn {
+                    ", then withdrawn by the user, probably wrong"
+                } else {
+                    ""
+                };
+                format!("[explained by Jargonoth{withdrawn}] {}", fields.join(" / "))
             };
             (m.t_ms, &m.spot, text)
         }));
@@ -580,6 +585,14 @@ mod tests {
             listenings,
             interviews: None,
         }
+    }
+
+    #[test]
+    fn a_withdrawn_explanation_says_so() {
+        let mut l = meeting("x", "", &["On signe un avenant."]);
+        assert!(passages(&l, false, true)[0].contains("[explained by Jargonoth]"));
+        l.moments[0].withdrawn = true;
+        assert!(passages(&l, false, true)[0].contains("withdrawn by the user"));
     }
 
     fn ask(method: &str, params: Value) -> Value {

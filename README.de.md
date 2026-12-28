@@ -8,20 +8,27 @@
 
 [Français](README.md) | [English](README.en.md) | [Español](README.es.md) | Deutsch | [Português](README.pt-BR.md) | [简体中文](README.zh-CN.md)
 
-[Ein Projekt von Grégory Babonaux](https://www.babonaux.com)
+[www.jargonoth.com](https://www.jargonoth.com/?lang=de) | [Ein Projekt von Grégory Babonaux](https://www.babonaux.com)
 
 </div>
 
-Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Im Vorstellungsgespräch schlägt es dir Antworten vor. Danach kannst du Claude oder Codex fragen, was gesagt wurde.
+Meetings, YouTube-Videos, Podcasts: Jargonoth hört den Ton deines Computers mit und erklärt live die Wörter, bei denen du aussteigst. Du redest selbst? Dann erklärt es sie dem ganzen Raum. Im Vorstellungsgespräch schlägt es dir Antworten vor. Danach kannst du Claude oder Codex fragen, was gesagt wurde.
 
 > [!NOTE]
 > Bisher versteht und erklärt Jargonoth nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen. Hilfe beim Beibringen deiner Sprache ist willkommen.
 
 <div align="center"><img src="site/media/demo-en.gif" alt="Es frisst den Jargon. Du kommst endlich mit." width="825"></div>
 
+<div align="center">
+
+**[▶ Das Monster in 75 Sekunden](https://www.jargonoth.com/?lang=de#film)**<br>Video mit Musik, ohne Sprecher: Die Erklärungen stehen auf Englisch im Bild.
+
+</div>
+
 ## Was in ihm steckt
 
 - **MCP-Server eingebaut.** Claude und Codex lesen deine Meetings, deine Videos und, wenn du willst, deine Vorstellungsgespräche. Frag nach einer Entscheidung, einer Zusammenfassung oder Lernnotizen: Sie durchsuchen alles, was es gehört hat.
+- **Es erklärt dem ganzen Raum.** Du präsentierst oder leitest ein Meeting: Ein Banner erklärt den Jargon auf dem Bildschirm, für alle sichtbar.
 - **Es erklärt live.** Der Begriff, warum er zählt und die passende Frage. In unseren Tests in etwa 2 Sekunden.
 - **Es jagt von allein.** Es erkennt den Jargon, den du nicht kennst, ganz ohne Klick.
 - **Es findet die Stelle wieder.** Ein Klick, und das YouTube-Video öffnet sich kurz vor dem Satz.
@@ -63,15 +70,29 @@ Eine Zeile, ein einziges Mal. Die App gibt dir für jede Anwendung den genauen B
 - **Anfangs geschlossen.** Du gibst deine Meetings und Videos frei, oder alles, auch Vorstellungsgespräche.
 - **Was sie lesen, wird an sie gesendet.** Auch das, was andere gesagt haben. Vertrauliche Meetings werden nie aufgezeichnet und bleiben deshalb außer Reichweite.
 
-## Seine drei Jagdreviere
+## Der ganze Raum versteht
+
+Jemand redet, ein schwieriges Wort fällt, unten auf dem Bildschirm erscheint die Erklärung. Niemand musste sich melden.
+
+<div align="center"><img src="site/media/salle-en.gif" alt="Der ganze Raum versteht" width="825"></div>
+
+- **Über deinem Bildschirm.** Das Banner ist durchscheinend, und deine Klicks gehen hindurch.
+- **Eine Karte nach der anderen.** Sie verschwindet nach 20 Sekunden. Eine misslungene Erklärung entfernst du mit einem Klick.
+- **Im Raum oder im Videocall.** Sag, wo dein Publikum ist: Es hört das Mikrofon, den Computer oder beides. Teile im Videocall den ganzen Bildschirm.
+- **Am Ende ein Glossar.** Alle erklärten Wörter, bereit zum Kopieren für dein Publikum.
+
+## Seine vier Jagdreviere
 
 - **Deine Meetings.** Technikrunde, Geschäftsleitung, Kundengespräch: Es erklärt den Begriff und schlägt dir eine Frage vor.
 - **Deine Videos und Podcasts.** YouTube, Onlinekurse, Vorträge: alles, was der Computer abspielt. Die Erklärung endet mit einem konkreten Beispiel.
+- **Deine Vorträge.** Konferenz, Schulung, Teammeeting: Das Publikum liest die Erklärung, während du weiterredest.
 - **Deine Vorstellungsgespräche.** Gib ihm deinen Lebenslauf und die Anzeige. Kommt die Frage, zeigt es eine fertige Antwort oder nur einen Spickzettel.
+
+<img src="site/media/accueil-en.png" alt="Die Startseite von Jargonoth, auf Englisch, fragt, wer verstehen soll: nur du oder der ganze Raum." width="825">
 
 ## Es lauert in einer Ecke des Bildschirms
 
-<img src="site/media/overlay.png" alt="Das kleine Fenster von Jargonoth, auf Französisch: zwei Erklärungen mit einer möglichen Frage und einer Entscheidung." width="400" align="right">
+<img src="site/media/overlay-en.png" alt="Das kleine Fenster von Jargonoth, auf Englisch: zwei Erklärungen mit einer möglichen Frage und einer Entscheidung." width="400" align="right">
 
 **Ein Klick, eine Erklärung.** Du kommst nicht mit? Es erklärt, was gerade gesagt wurde, warum es zählt und welche Frage du stellen könntest. In unseren Tests in etwa 2 Sekunden.
 
@@ -89,7 +110,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 
 **Die Stelle noch einmal ansehen.** Ein YouTube-Video öffnet sich mit einem Klick kurz vor dem erklärten Satz. Unter Windows erkennt es das Video in Chrome und Brave. Sonst fügst du den Link ein.
 
-<img src="site/media/historique.png" alt="Die Verlaufsseite, auf Französisch: ein Video, mit einem Link zu jeder Stelle." width="825">
+<img src="site/media/historique-en.png" alt="Die Verlaufsseite, auf Englisch: ein Video, mit einem Link zu jeder Stelle." width="825">
 
 ## Wohin deine Worte gehen
 
@@ -103,15 +124,17 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 ## Beschwörung in drei Schritten
 
 1. **Installieren.** Ohne Administratorrechte. Der Installer ist nicht signiert, Windows zeigt daher eine Warnung. [Für Windows herunterladen](https://github.com/GregoryBabonaux/jargonoth/releases/latest)
-2. **Wachsen lassen.** Beim ersten Start installiert ein Klick die Transkription: 1,3 GB mit NVIDIA-Karte, sonst 0,6 GB.
-3. **Gib ihm ein Gehirn.** Claude Code oder Codex, installiert und mit deinem Konto verbunden, oder ein OpenRouter-Schlüssel. Vorstellungsgespräche brauchen Claude Code.
+2. **Gib ihm Ohren.** Ein Klick installiert die Transkription: 1,3 GB mit NVIDIA-Karte, sonst 0,6 GB. Mach weiter, während sie wachsen.
+3. **Gib ihm ein Gehirn.** Ein Claude-Abo, ein ChatGPT-Konto (auch ein kostenloses, zum begrenzten Testen) oder ein OpenRouter-Schlüssel. Bei den ersten beiden startet die App den offiziellen Installer, danach öffnet sich dein Browser zum Anmelden. Vorstellungsgespräche brauchen Claude.
+
+<img src="site/media/depart-en.png" alt="Die Einrichtung in drei Schritten, auf Englisch: Ohren, ein Gehirn, ein erstes Wort." width="825">
 
 ## Seine Schwächen
 
-- Es versteht und erklärt nur auf Französisch oder Englisch, und auch die Menüs gibt es nur in diesen beiden Sprachen.
-- Auf dem Mac kompiliert es und die Tests laufen durch, aber noch niemand hat es ausprobiert.
-- Ohne NVIDIA-Karte ist die Transkription auf dem Computer langsam.
-- Es hört den Computer, nicht dein Mikrofon: Deine eigenen Sätze entgehen ihm.
+- Der Modus „Ganzer Raum“ ist brandneu: mit aufgenommenen Stimmen gemessen, noch nicht vor echtem Publikum und nicht in Teams, Zoom oder Meet.
+- Erklärt es nur dir, hört es den Computer, nicht dein Mikrofon: Deine eigenen Sätze entgehen ihm. Für den ganzen Raum kann es beides hören.
+- Ohne NVIDIA-Karte ist die Transkription auf dem Computer langsam. Du kannst sie OpenRouter überlassen, online.
+- Auf dem Mac startet es und die Tests laufen auf einem Testrechner durch, aber richtig benutzt hat es noch niemand. Man muss es selbst kompilieren.
 - Es kann sich irren, wie jede KI. Prüf nach, bevor du entscheidest.
 - In Vorstellungsgesprächen verbieten manche Recruiter solche Hilfe: deine Entscheidung.
 

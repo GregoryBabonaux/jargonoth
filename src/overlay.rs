@@ -87,24 +87,40 @@ fn know_topic(live: tauri::State<Arc<Live>>, subject: String) -> Result<(), Stri
 
 #[tauri::command]
 fn quit(app: tauri::AppHandle) {
-    // `exit` termine le process sans revenir dans `main` : le bilan part d'ici.
-    for line in crate::usage::snapshot().summary() {
-        tracing::info!("consommation - {line}");
-    }
+    log_usage();
     app.exit(0);
 }
 
-struct Shortcuts {
-    toggle: Shortcut,
-    mode: Shortcut,
-    style: Shortcut,
-    clear: Shortcut,
-    card: Shortcut,
-    quit: Shortcut,
+/// `exit` termine le process sans revenir dans `main` : le bilan part d'ici.
+pub fn log_usage() {
+    for line in crate::usage::snapshot().summary() {
+        tracing::info!("consommation - {line}");
+    }
+}
+
+/// Masque ou montre la fenêtre.
+pub fn toggle(app: &tauri::AppHandle, window: &str) {
+    if let Some(window) = app.get_webview_window(window) {
+        let visible = window.is_visible().unwrap_or(true);
+        let _ = if visible {
+            window.hide()
+        } else {
+            window.show()
+        };
+    }
+}
+
+pub struct Shortcuts {
+    pub toggle: Shortcut,
+    pub mode: Shortcut,
+    pub style: Shortcut,
+    pub clear: Shortcut,
+    pub card: Shortcut,
+    pub quit: Shortcut,
 }
 
 impl Shortcuts {
-    fn parse(cfg: &OverlayConfig) -> Result<Self> {
+    pub fn parse(cfg: &OverlayConfig) -> Result<Self> {
         let parse = |name: &str, value: &str| {
             value
                 .parse::<Shortcut>()
@@ -177,14 +193,7 @@ pub fn run(
                         return;
                     }
                     if shortcut == &toggle {
-                        if let Some(window) = app.get_webview_window(WINDOW) {
-                            let visible = window.is_visible().unwrap_or(true);
-                            let _ = if visible {
-                                window.hide()
-                            } else {
-                                window.show()
-                            };
-                        }
+                        self::toggle(app, WINDOW);
                     } else if shortcut == &cycle {
                         let next = shortcut_mode.cycle();
                         tracing::info!("backend LLM : {}", next.label());

@@ -1,0 +1,146 @@
+{
+ "name": "Salle, réunion, validation",
+ "kind": "codir",
+ "description": "Repérage pour toute une salle, écrit avant la consigne. Personnes et entreprises inventées. expliquer : sujets à signaler. connu : mots à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.",
+ "segments": [
+  {
+   "text": "Bonjour, on est au complet, on peut démarrer."
+  },
+  {
+   "text": "Aujourd'hui on ouvre la réunion aux chefs d'équipe, donc n'hésitez pas à poser des questions."
+  },
+  {
+   "text": "Le chiffre d'affaires progresse de six pour cent, c'est mieux que prévu.",
+   "connu": [
+    "chiffre d'affaires"
+   ]
+  },
+  {
+   "text": "Par contre notre BFR a doublé en un an.",
+   "expliquer": [
+    "bfr|besoin en fonds de roulement"
+   ]
+  },
+  {
+   "text": "Les clients paient à soixante jours, et nous on paie les fournisseurs à trente.",
+   "libre": [
+    "bfr|délai|fonds de roulement"
+   ]
+  },
+  {
+   "text": "Donc on avance l'argent, en gros."
+  },
+  {
+   "text": "Voilà, c'est exactement ça."
+  },
+  {
+   "text": "La banque nous propose de l'affacturage pour passer l'hiver.",
+   "expliquer": [
+    "affacturage"
+   ]
+  },
+  {
+   "text": "Ça coûte cher, mais ça évite de demander un prêt."
+  },
+  {
+   "text": "Je préfère qu'on relance d'abord les retardataires."
+  },
+  {
+   "text": "Karim s'en occupe avec la comptabilité.",
+   "connu": [
+    "comptabilité"
+   ]
+  },
+  {
+   "text": "Côté atelier, le TRS est à soixante-deux pour cent.",
+   "expliquer": [
+    "trs|rendement synthétique"
+   ]
+  },
+  {
+   "text": "On vise soixante-quinze d'ici juin.",
+   "libre": [
+    "trs"
+   ]
+  },
+  {
+   "text": "Le problème, c'est surtout les changements de série, qui durent deux heures.",
+   "libre": [
+    "changement de série|changements de série"
+   ]
+  },
+  {
+   "text": "On va lancer un chantier SMED avec l'équipe du matin.",
+   "expliquer": [
+    "smed"
+   ]
+  },
+  {
+   "text": "Il y aura du café, promis."
+  },
+  {
+   "text": "Merci, on note."
+  },
+  {
+   "text": "Sur le stock, on passe en flux tiré à partir du mois de mai.",
+   "expliquer": [
+    "flux tiré"
+   ]
+  },
+  {
+   "text": "Est-ce que les fournisseurs peuvent suivre ?"
+  },
+  {
+   "text": "Le plus gros, oui, les autres on ne sait pas encore."
+  },
+  {
+   "text": "Il faudra garder un stock de sécurité pour les pièces critiques.",
+   "libre": [
+    "stock de sécurité"
+   ]
+  },
+  {
+   "text": "Les ressources humaines préparent la GPEC pour les trois ans qui viennent.",
+   "expliquer": [
+    "gpec|gestion prévisionnelle"
+   ]
+  },
+  {
+   "text": "Douze départs à la retraite, c'est beaucoup de savoir-faire qui s'en va."
+  },
+  {
+   "text": "On ouvre deux places d'apprentis dès septembre.",
+   "connu": [
+    "apprenti"
+   ]
+  },
+  {
+   "text": "Et le BFR, on le suivra maintenant tous les mois.",
+   "connu": [
+    "bfr"
+   ]
+  },
+  {
+   "text": "Très bien."
+  },
+  {
+   "text": "Dernier point, la CSRD nous oblige à publier un rapport l'an prochain.",
+   "expliquer": [
+    "csrd"
+   ]
+  },
+  {
+   "text": "Il faudra calculer notre scope 3, et là, c'est du travail.",
+   "expliquer": [
+    "scope 3|scope trois"
+   ]
+  },
+  {
+   "text": "Qui veut s'en charger ? Lucie ? Merci Lucie."
+  },
+  {
+   "text": "Bon, on déjeune ensemble, la salle du bas est réservée."
+  }
+ ]
+}

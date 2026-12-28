@@ -1,4 +1,4 @@
-// Page Démarrer : catégories d'écoute et leur formulaire. Chargé avant le script principal
+// Accueil, préparation d'une écoute, et formulaire des types de contenu. Chargé avant le script principal
 // d'admin.html, dont il utilise les fonctions (el, invoke, say, during, removal, show, pageTitle).
 
 /** Exemple montré tant que rien n'a été essayé. */
@@ -38,14 +38,12 @@ function explained(fields, title = "") {
 /** Le monstre, accoudé à la carte d'explication. */
 const perched = (card) => el("div", { className: "perched" }, el("img", { src: "monstre.svg", alt: "" }), card);
 
-const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-
 /** Bouton en deux clics, dans la liste comme dans le formulaire. */
 function categoryRemoval({ id, name }, confirm) {
   const button = removal("Supprimer", async () => {
     try {
       await invoke("delete_category", { id });
-      await show("demarrer");
+      await show(state.from ?? "demarrer");
       say(t("« {} » est supprimé.", t(name)), true);
     } catch (error) { say(String(error)); }
   }, confirm);
@@ -53,75 +51,238 @@ function categoryRemoval({ id, name }, confirm) {
   return button;
 }
 
+/** Derniers choix de la page `view`, retrouvés la fois suivante. */
+const recall = (view) => JSON.parse(localStorage.getItem(view) ?? "{}");
+const remember = (view, choices) => localStorage.setItem(view, JSON.stringify({ ...recall(view), ...choices }));
+
+/** Accueil : pour qui ? */
 async function showStart() {
-  const [known, ready, categories] = await Promise.all([invoke("knowledge"), invoke("readiness"), invoke("categories")]);
+  const ready = await invoke("readiness");
+  await checkAccount(ready);
+  if (!lacksAnything(ready)) welcome();
+  if (state.setup || state.resume || !welcomed()) {
+    if (state.setup) state.setup.ready = ready;
+    else state.setup = await beginSetup(ready, state.resume?.provider);
+    state.resume = null;
+    return drawSetup(state.setup);
+  }
   if (!isOpen("demarrer")) return;
-  const tile = (title, help, onclick, detail = "", disabled = false) => {
-    const button = el("button", { className: "card listen", type: "button", disabled },
-      el("strong", { textContent: title }), el("small", { textContent: help }));
-    if (detail) button.append(detail);
-    button.onclick = () => onclick(button);
-    return button;
+  const side = (view, className, title, text, action, scene) => {
+    const box = el("section", { className: `side ${className}` }, el("h3", { textContent: title }), el("p", { textContent: text }),
+      el("button", { className: "btn", type: "button", textContent: action, onclick: () => show(view) }), scene);
+    box.onmouseenter = () => play(scene, { loop: true });
+    box.onmouseleave = () => rest(scene);
+    return box;
   };
-  const title = el("input", { className: "line", maxLength: 120, placeholder: "Formation Docker, point avec Inès…" });
-  const listen = (id) => async (button) => {
-    // La fenêtre se masque : un second clic lancerait une seconde écoute.
-    button.disabled = true;
-    say("");
-    try { await noteLastListening(); await invoke("start", { id, title: title.value }); } catch (error) { say(String(error)); }
-    button.disabled = false;
+  const solo = stage("solo");
+  $("#view").replaceChildren(el("div", { className: "home" },
+    el("h2", { textContent: "Qui doit comprendre ?" }),
+    ...reminder(ready),
+    el("div", { className: "duo" },
+      side("moi", "me", "Juste moi", "Une petite fenêtre vous explique ce qui vous échappe en réunion ou en vidéo.", "M'expliquer à moi", solo),
+      side("salle", "room", "Toute la salle", "Vous parlez, et les mots difficiles s'expliquent à l'écran, sous les yeux de tous.", "Expliquer à toute la salle", stage("conf"))),
+    el("div", { className: "row" },
+      el("button", { className: "btn quiet", type: "button", textContent: "Voir comment ça marche", onclick: openTour }),
+      el("button", { className: "btn quiet", type: "button", textContent: "Préparer un entretien d'embauche", onclick: () => show("entretiens") }))));
+  play(solo);
+}
+
+/** Boutons radio d'une question. `options` : valeur, titre, aide. */
+function askOne(title, group, chosen, options, onchange) {
+  const known = options.some(([value]) => value === chosen);
+  const box = el("fieldset", { className: "question" }, el("legend", { textContent: title }),
+    el("div", { className: "choices" }, ...options.map(([value, name, help], i) => radioCard(group, value, known ? value === chosen : !i, name, help))));
+  box.onchange = onchange;
+  return box;
+}
+const picked = (box) => $("input:checked", box)?.value;
+
+/** Le micro essayé avant de commencer. `wanted` : faut-il l'écouter en ce moment ? */
+function microphoneTest({ microphones, microphone }, onChoice) {
+  const bars = Array.from({ length: 24 }, () => el("i"));
+  const status = el("p", { role: "status" });
+  const choice = el("select", { className: "line", ariaLabel: "Micro" }, el("option", { value: "", textContent: "Celui du système" }));
+  for (const name of microphones) {
+    const option = el("option", { value: name });
+    option.append(name);
+    choice.append(option);
+  }
+  // Débranché : c'est celui du système qui sera écouté.
+  choice.value = microphones.includes(microphone) ? microphone : "";
+  const meter = el("div", { className: "meter" }, ...bars);
+  meter.setAttribute("aria-hidden", "true");
+  const box = el("div", {}, el("strong", { textContent: "Dites quelques mots" }), meter, status, choice);
+  const tell = (text, bad = false) => {
+    if (status.dataset.text === text) return;
+    status.dataset.text = text;
+    status.textContent = tr(t(text));
+    status.className = bad ? "bad" : "";
   };
-  const category = (c) => {
-    const provider = c.confidential ? ready.confidential : ready.usual;
-    const online = c.confidential && ready.online_audio;
-    const blocked = !!ready.transcription_missing || online || ready.ai_missing.some(([missing]) => missing === provider);
-    let detail = "";
-    if (c.confidential) {
-      detail = el("small", { className: "with", innerHTML: LOCK });
-      detail.append(t(online ? "Confidentiel : choisissez la transcription sur cet ordinateur dans Réglages" : "Confidentiel : rien n'est enregistré"));
+  let running = null, on = false, since = 0, heard = false;
+  const reset = () => { since = Date.now(); heard = false; };
+  choice.onchange = () => { reset(); onChoice(choice.value); };
+  const run = async () => {
+    reset();
+    while (on && box.isConnected) {
+      let level = 0;
+      try {
+        // Page cachée : personne n'essaie plus le micro.
+        if (document.hidden) { await invoke("stop_microphone"); reset(); }
+        else {
+          level = await invoke("microphone_level", { name: choice.value });
+          heard ||= level > 0.02;
+          const mute = !level && !heard && Date.now() - since > 3000;
+          tell(mute ? "Ce micro n'envoie aucun son. Vérifiez qu'il est allumé, ou choisissez-en un autre." : heard ? "Je vous entends bien." : "J'attends votre voix…", mute);
+        }
+      } catch (error) { tell(String(error), true); await pause(1500); }
+      // L'oreille compte en rapports : la racine rend une voix normale bien visible.
+      const height = Math.min(1, Math.sqrt(level) * 1.4);
+      bars.forEach((bar, i) => { bar.style.transform = `scaleY(${Math.max(0.08, height * (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7))))})`; });
+      await pause(90);
     }
-    return el("li", {}, tile(c.name, c.description, listen(c.id), detail, blocked),
-      el("div", { className: "edit" },
-        el("button", { className: "btn quiet", type: "button", textContent: "Modifier", ariaLabel: t("Modifier {}", t(c.name)), onclick: () => show("categorie", c.id) }),
-        categoryRemoval(c, "Confirmer")));
+    await invoke("stop_microphone").catch(() => {});
   };
-  const actions = el("div", { className: "row" },
-    el("button", { className: "btn", type: "button", textContent: "Ajouter un type de contenu", onclick: () => show("categorie") }));
+  /** Résolu quand le micro est vraiment ouvert ou rendu. */
+  const listen = async (wanted) => {
+    if (wanted === on) return running;
+    on = wanted;
+    if (wanted) { await running; if (on) running = run(); } else await running;
+  };
+  return { box, listen };
+}
+
+/** Ce que chaque place du public change : sources écoutées et scène montrée. */
+const PLACES = { salle: ["micro", "conf"], visio: ["les-deux", "call"], ecoute: ["ordinateur", "call"] };
+
+/** Dernière page avant l'écoute. `view` : « moi » ou « salle ». */
+async function showPreparation(view) {
+  const all = view === "salle";
+  const [known, ready, categories, hidden, audience] = await Promise.all([
+    invoke("knowledge"), invoke("readiness"), invoke("categories"), invoke("overlay_hidden"), all ? invoke("audience") : null]);
+  if (!isOpen(view)) return;
+  state.from = view;
+  const last = recall(view);
+  const note = (text) => el("p", { className: "fine", textContent: text });
+  const title = el("input", { className: "line", maxLength: 120, placeholder: "Formation Docker, point avec Inès…" });
+  const naming = el("label", { className: "field titled" }, el("span", {}, "Titre ", el("small", { className: "note", textContent: "facultatif, pour retrouver cette écoute dans l'historique" })), title);
+  const type = askOne(all ? "De quoi allez-vous parler ?" : "Qu'allez-vous écouter ?", "type", last.type, categories.list.map((c) => [c.id, c.name, c.description]), () => draw());
+  const how = all
+    ? askOne("Où est votre public ?", "place", last.place, [
+      ["salle", "Dans la pièce, avec moi", "Conférence, formation, réunion sur place"],
+      ["visio", "En visio, et je parle", "Convient aussi à une réunion mi-salle, mi-visio"],
+      ["ecoute", "En visio, et j'écoute", "Vous partagez l'écran, les autres parlent"]], () => draw())
+    : askOne("Quand doit-il expliquer ?", "when", last.when, [
+      ["clic", "Quand je clique", "Vous demandez, il répond"],
+      ["seul", "De lui-même", "Il repère ce que vous ne connaissez sans doute pas"]], () => draw());
+
+  const types = el("div", { className: "row" },
+    el("button", { className: "btn quiet", type: "button", textContent: "Modifier ce type", onclick: () => show("categorie", picked(type)) }),
+    el("button", { className: "btn quiet", type: "button", textContent: "Ajouter un type de contenu", onclick: () => show("categorie") }));
   if (categories.altered) {
-    actions.append(removal("Rétablir la liste d'origine", async () => {
+    types.append(removal("Rétablir la liste d'origine", async () => {
       try {
         await invoke("restore_categories");
-        await show("demarrer");
+        await show(view);
         say("Liste d'origine rétablie. Ce que vous avez ajouté est conservé.", true);
       } catch (error) { say(String(error)); }
     }, "Confirmer : vos modifications seront perdues"));
   }
+  type.append(types);
 
-  const voice = ready.online_audio ? "en ligne" : "sur cet ordinateur";
-  const guide = el("aside", { className: "scene" },
-    el("h3", { textContent: "Ce que Jargonoth affichera" }),
-    el("p", { className: "said" }, "Quelqu'un dit : ", el("q", { textContent: EXAMPLE.said })),
-    perched(explained(exampleFields(false))),
-    el("p", { className: "legend", textContent: "Dans une petite fenêtre, par-dessus la visio ou la vidéo, quand vous cliquez sur « Expliquer », ou de lui-même si vous activez les explications automatiques." }),
-    el("p", { className: "legend" }, t("Explications par {}, son transcrit {}. ", PROVIDERS[ready.usual][0], t(voice)),
+  // ---- à droite : ce qu'on verra, puis le départ
+  const preview = el("div"), privacy = el("div");
+  const save = () => invoke("save_audience", { microphone: audience.microphone, opacity: audience.opacity }).catch((error) => say(String(error)));
+  const microphone = all && microphoneTest(audience, (name) => { audience.microphone = name; save(); });
+  const computer = el("div", {}, el("strong", { textContent: "J'écoute le son de cet ordinateur" }), note("Votre micro n'est pas écouté."));
+  const sharing = el("p", {}, el("strong", { textContent: "Partagez votre écran entier." }), " Si vous ne partagez qu'une fenêtre, le bandeau n'y sera pas.");
+  const muting = note("Couper votre micro dans la visio ne le coupe pas ici.");
+  const percent = el("output");
+  const opacity = el("input", { type: "range", min: 70, max: 100, step: 5, value: Math.round((audience?.opacity ?? 0.85) * 100) });
+  const drawOpacity = () => { percent.textContent = `${opacity.value} %`; preview.style.setProperty("--card", opacity.value / 100); };
+  opacity.oninput = drawOpacity;
+  opacity.onchange = () => { audience.opacity = opacity.value / 100; save(); };
+  drawOpacity();
+  const go = el("button", { className: "btn", type: "button", textContent: "Commencer" });
+
+  const read = () => ({ type: picked(type), [all ? "place" : "when"]: picked(how) });
+  const draw = () => {
+    const now = read(), category = categories.list.find((c) => c.id === now.type);
+    remember(view, now);
+    delete go.dataset.armed;
+    go.textContent = t("Commencer");
+    const scene = stage(all ? PLACES[now.place][1] : "solo");
+    preview.replaceChildren(scene);
+    play(scene);
+    if (all) {
+      const mic = now.place !== "ecoute";
+      microphone.box.hidden = !mic;
+      computer.hidden = mic;
+      sharing.hidden = now.place === "salle";
+      muting.hidden = now.place !== "visio";
+      microphone.listen(mic);
+    }
+    types.firstChild.disabled = !category;
+    naming.hidden = !!category?.confidential;
+    const provider = category?.confidential ? ready.confidential : ready.usual;
+    // L'IA habituelle est déjà dans le rappel, en haut de la page.
+    const gap = provider !== ready.usual && ready.ai_missing.find(([missing]) => missing === provider)?.[1];
+    const online = category?.confidential && ready.online_audio;
+    go.disabled = !category || !!ready.transcription_missing || online || ready.ai_missing.some(([missing]) => missing === provider);
+    const name = PROVIDERS[provider][0];
+    privacy.replaceChildren(...(online ? [el("p", { className: "bad", textContent: "Confidentiel : choisissez la transcription sur cet ordinateur dans Réglages" })]
+      : gap ? [el("p", { className: "bad", textContent: t("Confidentiel : seul Claude peut l'expliquer. {}", tr(gap)) })]
+      : category?.confidential ? [note(all
+        ? t("Rien ne sera enregistré. Tout ce qui est dit est envoyé à {} pour écrire les explications, et tout le monde les verra.", name)
+        : now.when === "seul"
+          ? t("Rien ne sera enregistré. Tout ce qui est dit est envoyé à {} pour écrire les explications.", name)
+          : t("Rien ne sera enregistré. À chaque clic, ce qui vient d'être dit est envoyé à {} pour écrire l'explication.", name))]
+      : []),
+    el("p", { className: "fine" }, t("Explications par {}, son transcrit {}. ", name, t(ready.online_audio ? "en ligne" : "sur cet ordinateur")),
       el("button", { className: "btn quiet", type: "button", textContent: "Changer", onclick: () => show("reglages") })));
-  if (!known.trim()) {
-    guide.append(el("p", { className: "legend" }, "Pour qu'il n'explique pas ce que vous savez déjà, ",
+  };
+  go.onclick = async () => {
+    const now = read(), category = categories.list.find((c) => c.id === now.type);
+    // Toute une réunion confidentielle va partir chez l'IA : un second clic le confirme.
+    if (category.confidential && (all || now.when === "seul") && !go.dataset.armed) {
+      go.dataset.armed = "1";
+      go.textContent = t("Confirmer : tout sera envoyé à {}", PROVIDERS[ready.confidential][0]);
+      return;
+    }
+    // La fenêtre se masque : un second clic lancerait une seconde écoute.
+    go.disabled = true;
+    say("");
+    try {
+      if (all) await microphone.listen(false);
+      await noteLastListening();
+      state.listening = { view, confidential: category.confidential };
+      await invoke("start", { id: now.type, title: category.confidential ? "" : title.value, shared: all ? PLACES[now.place][0] : null, auto: now.when === "seul" });
+    } catch (error) {
+      say(String(error));
+      draw();
+    }
+  };
+
+  const mac = navigator.userAgent.includes("Mac");
+  const panel = el("aside", { className: "check" },
+    el("h3", { textContent: all ? "Ce que votre public verra" : "Ce que vous verrez" }), preview,
+    ...(all ? [microphone.box, computer, sharing, muting,
+      note("À dire avant de commencer : « Jargonoth nous écoute pour expliquer les mots difficiles. Tout le monde est d'accord ? »"),
+      el("label", { className: "range" }, el("span", {}, "Fond de la carte : ", percent), opacity)]
+    : [el("p", { textContent: "J'écoute le son de l'ordinateur, pas votre micro." }),
+      note(!hidden ? "Vos réglages laissent voir cette fenêtre dans un partage d'écran."
+        : mac ? "Pas garanti sur Mac : partagez une fenêtre plutôt que tout l'écran." : "Les autres ne voient pas cette fenêtre, même si vous partagez votre écran.")]),
+    privacy, go);
+  if (!all && !known.trim()) {
+    privacy.after(el("p", { className: "fine" }, "Pour qu'il n'explique pas ce que vous savez déjà, ",
       el("button", { className: "btn quiet", type: "button", textContent: "dites-lui ce que vous connaissez", onclick: () => show("reglages") })));
   }
-
   $("#view").replaceChildren(
-    ...pageTitle("Qu'allez-vous écouter ?", "Cliquez : Jargonoth écoute aussitôt le son de l'ordinateur et vous explique ce qui vous échappe."),
-    ...setupBlock(ready),
-    el("div", { className: "beside" },
-      el("div", {},
-        el("label", { className: "field titled" }, el("span", {}, "Titre ", el("small", { className: "note", textContent: "facultatif, pour retrouver cette écoute dans l'historique" })), title),
-        el("ul", { className: "cards" }, ...categories.list.map(category)), actions,
-        el("section", { className: "block", style: "margin-top: 36px" },
-          el("h3", { textContent: "Vous passez un entretien ?" }),
-          el("p", { textContent: "Ici, Jargonoth ne vous explique rien : il vous souffle des réponses, à partir de votre parcours." }),
-          el("button", { className: "btn", type: "button", textContent: "Préparer un entretien", onclick: () => show("entretiens") }))),
-      guide));
+    el("header", { className: "title" },
+      el("button", { className: "btn quiet", type: "button", textContent: "‹ Accueil", onclick: () => show("demarrer") }),
+      el("h2", { textContent: all ? "Pour toute la salle" : "Juste pour moi" })),
+    ...reminder(ready),
+    el("div", { className: "prep" }, el("div", {}, ...(all ? [how, type] : [type, how]), naming), panel));
+  draw();
 }
 
 /** Formulaire d'une catégorie, à côté de ce qu'il change. Sans `id` : une nouvelle. */
@@ -129,7 +290,8 @@ async function showCategory(id) {
   const blank = { id: "", name: "", description: "", instructions: "", dig: false, confidential: false };
   const before = id ? (await invoke("categories")).list.find((c) => c.id === id) : blank;
   if (!isOpen("categorie", id)) return;
-  if (!before) return show("demarrer");
+  const back = state.from ?? "demarrer";
+  if (!before) return show(back);
 
   const question = (title, why, input) => el("div", { className: "question" },
     el("label", {}, el("span", { textContent: title }), el("small", { className: "why", textContent: why }), input));
@@ -182,12 +344,12 @@ async function showCategory(id) {
   const label = saveButton.textContent;
   secret.onchange = () => { delete saveButton.dataset.armed; saveButton.textContent = label; };
   const form = el("form", {},
-    question("Comment s'appelle ce contenu ?", "C'est le nom affiché sur la page Démarrer.", name),
+    question("Comment s'appelle ce contenu ?", "C'est le nom affiché avant de commencer.", name),
     question("Comment le reconnaître ?", "Une courte description sous le nom. Facultatif.", description),
     question("Que doit savoir Jargonoth ?", "Votre rôle, ce qu'il doit expliquer en priorité, ce qu'il peut laisser de côté. Facultatif.", instructions),
     ends, privacy,
     el("div", { className: "row" }, saveButton,
-      el("button", { className: "btn", type: "button", textContent: "Annuler", onclick: () => show("demarrer") })));
+      el("button", { className: "btn", type: "button", textContent: "Annuler", onclick: () => show(back) })));
   if (id) {
     $(".row", form).append(categoryRemoval(before));
   }
@@ -199,8 +361,12 @@ async function showCategory(id) {
       return;
     }
     try {
+      const old = id ? [] : (await invoke("categories")).list.map((c) => c.id);
       await invoke("save_category", { category: read() });
-      await show("demarrer");
+      // Un type tout juste ajouté est celui qu'on veut utiliser.
+      const added = id ? null : (await invoke("categories")).list.find((c) => !old.includes(c.id));
+      if (added && back !== "demarrer") remember(back, { type: added.id });
+      await show(back);
       say(t(id ? "« {} » est enregistré." : "« {} » est ajouté.", name.value.trim()), true);
     } catch (error) { say(String(error)); }
   };

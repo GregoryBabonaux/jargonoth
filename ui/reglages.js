@@ -24,7 +24,7 @@ const block = (title, help, ...content) => el("section", { className: "block" },
   el("h3", { textContent: title }), el("p", { textContent: help }), ...content);
 
 /** Ce que la personne connaît ou non : enregistré au fil de la frappe. */
-function knowledgeBlock(known) {
+function knownArea(known) {
   const area = el("textarea", { className: "known", value: known, placeholder: "Je maîtrise la gestion de projet et Excel. Je connais mal la finance et le vocabulaire des développeurs.", ariaLabel: "Ce que vous connaissez ou non" });
   let timer = null;
   const save = () => {
@@ -34,10 +34,7 @@ function knowledgeBlock(known) {
   };
   area.oninput = () => { clearTimeout(timer); timer = setTimeout(save, 400); };
   area.onblur = () => { if (timer) save(); };
-  return el("section", { className: "block" },
-    el("h3", { textContent: "Ce que vous connaissez déjà" }),
-    el("p", { textContent: "En réunion et devant une vidéo, Jargonoth n'expliquera pas ce que vous maîtrisez. Dites aussi ce que vous connaissez mal. Enregistré au fil de la frappe." }),
-    area);
+  return area;
 }
 
 async function showSettings() {
@@ -49,13 +46,15 @@ async function showSettings() {
   const privacy = el("div");
   $("#view").replaceChildren(
     ...pageTitle("Réglages", "Vos choix s'appliquent dès la prochaine écoute."),
-    knowledgeBlock(known),
+    block("Ce que vous connaissez déjà", "En réunion et devant une vidéo, Jargonoth n'expliquera pas ce que vous maîtrisez. Dites aussi ce que vous connaissez mal. Enregistré au fil de la frappe.", knownArea(known)),
     block("Dans quelles langues ?", "Écoutez une réunion ou une vidéo en anglais, et lisez les explications en français, ou l'inverse.", languages),
     block("Quelle IA vous explique les choses ?", "Pour les réunions et les vidéos. En entretien, la question et votre fiche partent chez Claude et, si vous avez une clé, chez OpenRouter en même temps.", ai),
     block("Où le son devient-il du texte ?", "Jargonoth transcrit ce qu'il entend avant de l'expliquer.", transcription),
     block("Qui voit la fenêtre d'explications ?", "Quand vous partagez ou capturez votre écran pendant une écoute.", privacy),
     block("Où sont vos données ?", "Votre parcours, vos entretiens et l'historique de vos écoutes restent sur cet ordinateur, dans ce dossier.",
-      el("p", { className: "stored", textContent: state.dataDir })));
+      el("p", { className: "stored", textContent: state.dataDir })),
+    block("Mise en route", "Les trois étapes du premier lancement : des oreilles, un cerveau, un premier mot. Vos réglages sont gardés.",
+      el("button", { className: "btn", type: "button", textContent: "Revoir la mise en route", onclick: () => resumeSetup() })));
   await Promise.all([drawAi(ai), drawTranscription(transcription, () => redrawLanguages(languages)), drawPrivacy(privacy), drawLanguages(languages)]);
 }
 
@@ -166,6 +165,9 @@ async function drawAi(place) {
   });
 
   const extra = [];
+  if (missing[provider] && provider !== "openrouter") {
+    extra.push(el("div", { className: "row" }, el("button", { className: "btn primary", type: "button", textContent: "Installer et me connecter", onclick: () => resumeSetup(provider) })));
+  }
   if (provider === "codex") {
     const agree = el("input", { type: "checkbox", checked: settings.codex_in_codir, onchange: () => save({ codexInCodir: agree.checked }) });
     extra.push(el("div", { className: "row" }, el("label", { className: "check" }, agree,
@@ -265,7 +267,7 @@ async function drawTranscription(place, changed) {
 }
 
 /** Page affichée, redessinée quand un téléchargement commence ou finit. */
-const redrawPage = () => (isOpen("reglages") ? showSettings() : isOpen("demarrer") ? showStart() : undefined);
+const redrawPage = () => (isOpen("reglages") ? showSettings() : isOpen("demarrer") ? showStart() : ["moi", "salle"].includes(state.view) ? showPreparation(state.view) : undefined);
 
 async function fetchFile(name, start) {
   if (fetching) return;
@@ -289,27 +291,4 @@ async function fetchFile(name, start) {
   unlisten();
   fetching = null;
   await redrawPage();
-}
-
-// ---------------------------------------------------------------- premier lancement
-/** Ce qui manque pour écouter, avec de quoi l'installer. Vide si tout est prêt. */
-function setupBlock(ready) {
-  if (!ready.ai_missing.length && !ready.transcription_missing) return [];
-  const steps = el("ul", { className: "sources" });
-  const settings = () => el("button", { className: "btn small", type: "button", textContent: "Réglages", onclick: () => show("reglages") });
-  if (ready.transcription_missing) {
-    let help = tr(ready.transcription_missing);
-    let action = settings();
-    if (fetching) {
-      help = t("Installation : {}", t(fetching.name));
-      action = fetching.box;
-    } else if (ready.setup_bytes) {
-      help = t("De quoi transformer le son en texte : {} à télécharger, une seule fois", size(ready.setup_bytes));
-      if (!ready.nvidia && navigator.userAgent.includes("Windows")) help += t(". Sans carte NVIDIA, elle sera lente : OpenRouter est l'autre choix, dans Réglages");
-      action = el("button", { className: "btn primary small", type: "button", textContent: "Installer", onclick: () => fetchFile("transcription", () => invoke("setup_transcription")) });
-    }
-    steps.append(el("li", {}, el("span", { className: "text", textContent: help }), action));
-  }
-  for (const [, gap] of ready.ai_missing) steps.append(el("li", {}, el("span", { className: "text", textContent: tr(gap) }), settings()));
-  return [block("Encore une étape avant de commencer", "Ceci manque sur cet ordinateur.", steps)];
 }

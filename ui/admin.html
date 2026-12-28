@@ -7,7 +7,7 @@
 </head>
 <body>
 <nav id="rail" aria-label="Rubriques">
-  <h1><img src="logo.svg" alt="" width="46" height="46">Jargonoth</h1>
+  <h1><img src="monstre.svg" alt="Jargonoth"></h1>
   <ul id="menu"></ul>
 </nav>
 
@@ -19,10 +19,14 @@
 </main>
 
 <script src="langue.js"></script>
+<script src="monstre.js"></script>
+<script src="scenes.js"></script>
 <script src="reglages.js"></script>
+<script src="depart.js"></script>
 <script src="categories.js"></script>
 <script src="historique.js"></script>
 <script src="mcp.js"></script>
+<script src="apropos.js"></script>
 <script>
 const invoke = (command, args) => window.__TAURI__.core.invoke(command, args);
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -34,7 +38,7 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
-const VIEWS = { demarrer: "Démarrer", historique: "Historique", entretiens: "Entretiens", mcp: "MCP", reglages: "Réglages" };
+const VIEWS = { demarrer: "Démarrer", historique: "Historique", entretiens: "Entretiens", mcp: "MCP", reglages: "Réglages", apropos: "À propos" };
 /** Dessins du menu, tracés sur une grille de 24. */
 const ICONS = {
   demarrer: "M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4",
@@ -42,9 +46,10 @@ const ICONS = {
   entretiens: "M4 5h16v11h-9l-5 4v-4H4z",
   mcp: "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4",
   reglages: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
+  apropos: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.5v.1",
 };
 /** Pages ouvertes depuis une autre, qui reste marquée dans le menu. */
-const PARENT = { categorie: "demarrer", parcours: "entretiens" };
+const PARENT = { moi: "demarrer", salle: "demarrer", bilan: "demarrer", categorie: "demarrer", parcours: "entretiens" };
 const state = { profiles: [], sessions: [], view: "demarrer", slug: null };
 
 /** Une confirmation s'efface seule ; une erreur reste jusqu'à ce qu'on la ferme. */
@@ -99,11 +104,13 @@ async function show(view, slug = null) {
   drawMenu();
   try {
     if (view === "demarrer") await showStart();
+    else if (view === "moi" || view === "salle") await showPreparation(view);
     else if (view === "categorie") await showCategory(slug);
     else if (view === "historique") await (slug ? showListening(slug) : showHistory());
     else if (view === "parcours") await showProfile(slug);
     else if (view === "entretiens") await (slug ? showSession(slug) : showSessions());
     else if (view === "mcp") await showMcp();
+    else if (view === "apropos") await showAbout();
     else await showSettings();
   } catch (error) { say(String(error)); }
 }
@@ -415,6 +422,7 @@ async function showSession(slug) {
   launch.onclick = () => during(launch, "Lancement…", async () => {
     const style = styles.find((s) => s.input.checked).input.value;
     await noteLastListening();
+    state.listening = null;
     await invoke("launch", { slug, screen: screen.checked, style });
   });
   const step3 = el("section", { className: "step" },
@@ -443,10 +451,12 @@ async function startLanguage() {
 }
 // Fin d'une écoute : la fenêtre revient, avec ce qui l'a interrompue le cas échéant.
 window.__TAURI__.event.listen("retour", async ({ payload }) => {
-  if (payload) say(payload);
-  else if (await openFinished()) return;
-  // « Je connais déjà » a pu compléter ce que la page affiche.
-  else if (state.view === "demarrer") show("demarrer");
+  if (payload) {
+    state.listening = null;
+    // Redessinée, pour rendre le bouton « Commencer » et le micro.
+    if (state.view === "moi" || state.view === "salle") await show(state.view);
+    say(payload);
+  } else if (!await openFinished() && (state.view === "moi" || state.view === "salle")) show("demarrer");
 });
 startLanguage()
   .then(refresh)

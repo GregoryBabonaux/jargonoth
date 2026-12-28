@@ -85,6 +85,11 @@ pub fn open(id: &str, at_s: Option<u64>) -> Result<()> {
     if let Some(s) = at_s {
         url += &format!("&t={s}s");
     }
+    browse(&url)
+}
+
+/// Ouvre une adresse de l'app dans le navigateur.
+pub fn browse(url: &str) -> Result<()> {
     let mut command = if cfg!(windows) {
         let mut command = Command::new("rundll32");
         command.arg("url.dll,FileProtocolHandler");
