@@ -30,7 +30,7 @@ function drawHall(t, scene, tab) {
   for (const button of $("#halls").children) button.setAttribute("aria-pressed", button === tab);
   const words = scene.said.split(/(\[[^\]]+\])/).flatMap((part) => part[0] === "[" ? [`<mark>${part.slice(1, -1)}</mark>`] : part.split(/(?<=[ ，。])/)).filter(Boolean);
   const monster = $(".scene svg").outerHTML.replace(/ id="/g, ' class="');
-  const box = Object.assign(document.createElement("div"), { className: "stage", innerHTML: `<div class="set${scene.call ? " call" : ""}"><div class="screen">${scene.slide ? `<b>${scene.slide}</b><i></i><i></i>` : FACES}</div><div class="talker">${TALKER}</div><div class="crowd">${CROWD}</div><div class="beast">${monster}</div><div class="band"><strong>${scene.term}</strong><span>${scene.text}</span></div><div class="say">${words.map((word) => `<span>${word}</span>`).join("")}</div></div>` });
+  const box = Object.assign(document.createElement("div"), { className: "stage", innerHTML: `<div class="set${scene.call ? " call" : scene.recap ? " lesson" : ""}"><div class="screen">${scene.slide ? `<b>${scene.slide}</b><i></i><i></i>` : FACES}</div><div class="talker">${TALKER}</div><div class="crowd">${CROWD}</div><div class="beast">${monster}</div><div class="band"><strong>${scene.term}</strong><span>${scene.text}</span></div>${scene.recap ? `<div class="recall">${scene.recap.map(([word, brief]) => `<span><b>${word}</b> ${brief}</span>`).join("")}</div>` : ""}<div class="say">${words.map((word) => `<span>${word}</span>`).join("")}</div></div>` });
   box.dataset.phase = "explain";
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", t.roomSays.replace("{}", scene.said.replace(/[[\]]/g, "")).replace("{}", `${scene.term}, ${scene.text}`));

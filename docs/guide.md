@@ -1,11 +1,12 @@
 # Guide de Jargonoth
 
-Jargonoth écoute le son de votre ordinateur et affiche une petite fenêtre par-dessus le reste. Il sert à quatre choses :
+Jargonoth écoute le son de votre ordinateur et affiche une petite fenêtre par-dessus le reste. Il sert à cinq choses :
 
 | Vous êtes | Ce qu'il affiche | Pour commencer |
 |---|---|---|
 | en réunion | l'explication d'un mot ou d'un raisonnement, et une question à poser | page Démarrer, « Juste moi », puis le type de réunion |
 | devant un public, ou en réunion pour tout le monde | un bandeau visible de tous, qui explique les mots difficiles | page Démarrer, « Toute la salle » |
+| devant votre classe | le même bandeau, adapté à ce que le groupe connaît, et les trois derniers mots | page Démarrer, « Toute la salle », puis « Ajouter un groupe » |
 | devant une vidéo YouTube, un podcast, un cours en ligne | l'explication, et un exemple concret | page Démarrer, « Juste moi », « Vidéo ou conférence », puis lancez la vidéo |
 | en entretien d'embauche | une réponse à dire ou une anti-sèche, tirée de votre parcours | page Entretiens, avec votre CV et l'annonce |
 
@@ -182,7 +183,28 @@ Sur la page Démarrer, choisissez « Toute la salle », puis où est votre publi
 
 À la fin, un bilan liste les mots expliqués, prêts à copier pour votre public.
 
-Pas essayé : une grande salle, un vrai public, Teams, Zoom, Meet, PowerPoint. Sur Mac, le bandeau s'affiche, le micro est entendu et votre diaporama garde le clavier (essayé sur un Mac Intel, avec un micro virtuel).
+### Donner un cours
+
+À « Qui vous écoute ? », ajoutez un groupe (ou `--groupe` avec son identifiant, et `--aujourdhui "la TVA"`) :
+
+- **Qui sont-ils ?** Un niveau suffit : « BTS compta, 1re année ». N'écrivez aucun nom d'élève.
+- **Ils connaissent déjà** : ces mots ne sont pas expliqués. La liste est gardée pour le prochain cours.
+- **Vos questions à la classe** : l'app est réglée pour ne pas souffler la réponse. Elle explique seulement des mots déjà prononcés, et peut encore se tromper.
+- **Aujourd'hui, j'explique moi-même** : la notion du jour, que l'app vous laisse. À remplir à chaque cours, ou à laisser vide. `Ctrl+Alt+X` l'explique quand même, si vous le demandez.
+
+Pendant le cours, les trois derniers mots expliqués restent sous la carte pendant 10 minutes, avec une définition courte, pour ceux qui ont décroché. Passez la souris dessus pour en retirer un.
+
+Au bilan, cochez ce qui est acquis : ces mots rejoignent la liste du groupe. Rien n'est ajouté sans vous.
+
+Les groupes sont dans `data/groupes.json`. Leur niveau, leurs mots connus et la notion du jour partent chez l'IA avec chaque demande.
+
+Avant de commencer, dites à la classe que l'app écoute. Si des élèves peuvent être entendus, voyez d'abord les règles de votre établissement.
+
+**Votre abonnement** : dans nos essais, entre 750 et 960 appels à l'IA pour une heure de cours, sur de vrais enregistrements. Nous ne savons pas quelle part d'un abonnement cela représente : faites un essai avant un long cours.
+
+Le mode cours a été essayé sur des enregistrements de vrais cours : deux passages d'économie au MIT, où les étudiants répondent, et un séminaire en français. Les élèves loin du micro sont mal entendus.
+
+Pas essayé : une grande salle, un vrai public, une classe en direct, Teams, Zoom, Meet, PowerPoint. Sur Mac, le bandeau s'affiche, le micro est entendu et votre diaporama garde le clavier (essayé sur un Mac Intel, avec un micro virtuel).
 
 ## MCP : faire relire vos écoutes à Claude, Codex ou Relais
 

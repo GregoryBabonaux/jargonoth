@@ -1,0 +1,144 @@
+{
+ "name": "Cours, réseaux, réglage",
+ "kind": "technique",
+ "description": "Cours inventé, écrit avant la consigne. groupe : ce que l'enseignant saisit. expliquer : sujets à signaler. connu : mots déjà vus, ou notion du jour, à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.",
+ "groupe": {
+  "name": "Adultes en reconversion, débutants en informatique",
+  "known": "adresse IP, routeur, navigateur, serveur, wifi",
+  "today": "le DNS"
+ },
+ "segments": [
+  {
+   "text": "Bonjour, j'espère que tout le monde a trouvé la salle."
+  },
+  {
+   "text": "On a une grosse matinée, alors je démarre tout de suite."
+  },
+  {
+   "text": "Hier, on a vu l'adresse IP, et le rôle du routeur.",
+   "connu": [
+    "adresse IP",
+    "routeur"
+   ]
+  },
+  {
+   "text": "Ce matin, on s'occupe du DNS.",
+   "connu": [
+    "DNS"
+   ]
+  },
+  {
+   "text": "Imaginez un annuaire, vous cherchez un nom et vous trouvez un numéro."
+  },
+  {
+   "text": "DNS, c'est pour domain name system, le système de noms de domaine.",
+   "connu": [
+    "DNS|domain name|noms de domaine"
+   ]
+  },
+  {
+   "text": "Quand vous tapez une adresse dans le navigateur, il doit trouver le bon serveur.",
+   "connu": [
+    "navigateur",
+    "serveur"
+   ]
+  },
+  {
+   "text": "Il interroge d'abord un résolveur, en général celui de votre fournisseur d'accès.",
+   "expliquer": [
+    "résolveur"
+   ]
+  },
+  {
+   "text": "Si lui ne sait pas, il demande plus haut, et ainsi de suite."
+  },
+  {
+   "text": "La réponse est gardée un moment, selon son TTL.",
+   "expliquer": [
+    "TTL|durée de vie|time to live"
+   ]
+  },
+  {
+   "text": "C'est pour ça qu'un changement met parfois du temps à se voir."
+  },
+  {
+   "text": "Vous l'avez peut-être déjà vécu avec un site qui ne se mettait pas à jour."
+  },
+  {
+   "text": "On fait une pause de cinq minutes, le café est au bout du couloir."
+  },
+  {
+   "text": "On reprend. Avant tout ça, votre machine a reçu son adresse grâce au DHCP.",
+   "expliquer": [
+    "DHCP"
+   ]
+  },
+  {
+   "text": "Et derrière le wifi de la maison, il y a du NAT.",
+   "expliquer": [
+    "NAT|traduction d'adresse"
+   ]
+  },
+  {
+   "text": "Ne vous inquiétez pas, personne ne retient tout du premier coup."
+  },
+  {
+   "text": "Si quelqu'un trafique ces réponses, on appelle ça de l'empoisonnement de cache.",
+   "expliquer": [
+    "empoisonnement|cache"
+   ]
+  },
+  {
+   "text": "Vous croyez être sur votre banque, et vous êtes ailleurs."
+  },
+  {
+   "text": "Pour vérifier que le site est le bon, il y a un certificat.",
+   "expliquer": [
+    "certificat"
+   ]
+  },
+  {
+   "text": "C'est le petit cadenas que vous voyez à côté de l'adresse."
+  },
+  {
+   "text": "Donc ce système de noms, retenez que c'est un annuaire réparti dans le monde entier.",
+   "connu": [
+    "DNS|système de noms|noms de domaine"
+   ]
+  },
+  {
+   "text": "Prenez la feuille d'exercices, on va le faire à la main."
+  },
+  {
+   "text": "Ouvrez une fenêtre de commande, et lancez un ping.",
+   "expliquer": [
+    "ping"
+   ],
+   "libre": [
+    "commande"
+   ]
+  },
+  {
+   "text": "Notez le nombre qui s'affiche au bout de la ligne."
+  },
+  {
+   "text": "Si ça ne répond pas, c'est peut-être le pare-feu.",
+   "expliquer": [
+    "pare-feu"
+   ]
+  },
+  {
+   "text": "Appelez-moi si vous êtes bloqués, je passe entre les tables."
+  },
+  {
+   "text": "Dernière chose, un site peut avoir un alias, on parle d'enregistrement CNAME.",
+   "expliquer": [
+    "CNAME|alias|enregistrement"
+   ]
+  },
+  {
+   "text": "Très bien, on se retrouve à quatorze heures."
+  }
+ ]
+}

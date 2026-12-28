@@ -80,7 +80,7 @@ async function showStart() {
     ...reminder(ready),
     el("div", { className: "duo" },
       side("moi", "me", "Juste moi", "Une petite fenêtre vous explique ce qui vous échappe en réunion ou en vidéo.", "M'expliquer à moi", solo),
-      side("salle", "room", "Toute la salle", "Vous parlez, et les mots difficiles s'expliquent à l'écran, sous les yeux de tous.", "Expliquer à toute la salle", stage("conf"))),
+      side("salle", "room", "Toute la salle", "Vous parlez, en conférence, en réunion ou en cours, et les mots difficiles s'expliquent à l'écran, sous les yeux de tous.", "Expliquer à toute la salle", stage("conf"))),
     el("div", { className: "row" },
       el("button", { className: "btn quiet", type: "button", textContent: "Voir comment ça marche", onclick: openTour }),
       el("button", { className: "btn quiet", type: "button", textContent: "Préparer un entretien d'embauche", onclick: () => show("entretiens") }))));
@@ -151,14 +151,68 @@ function microphoneTest({ microphones, microphone }, onChoice) {
   return { box, listen };
 }
 
+/** « Qui vous écoute ? » : un public inconnu, ou un groupe à qui l'on donne cours. `chosen` : son identifiant. */
+function askGroup(groups, chosen, onchange) {
+  const box = el("fieldset", { className: "question" });
+  let current = groups.find((g) => g.id === chosen) ?? null;
+  // Une seule écriture à la fois : un groupe tout neuf n'est pas ajouté deux fois.
+  let writing = Promise.resolve();
+  const save = () => (writing = writing.catch(() => {}).then(async () => { if (current) Object.assign(current, await invoke("save_group", { group: { id: current.id, name: current.name, known: current.known } })); }));
+  const today = el("input", { className: "line", maxLength: 200, placeholder: "la TVA" });
+  const field = (title, help, input) => el("label", { className: "field" }, el("span", { textContent: title }), input, el("small", { className: "note", textContent: help }));
+  const draw = () => {
+    const card = (g, title, help) => {
+      const label = radioCard("group", g?.id ?? "", g === current, title, help);
+      if (g) $("strong", label).textContent = g.name || t("Nouveau groupe");
+      $("input", label).onchange = () => { current = g; draw(); onchange(); };
+      return label;
+    };
+    const parts = [el("legend", { textContent: "Qui vous écoute ?" }), el("div", { className: "choices" },
+      card(null, "Un public que je ne connais pas", "Il explique tout ce qui sort du langage courant"),
+      ...groups.map((g) => card(g, "", "Il s'adapte à ce groupe et garde les derniers mots à l'écran")))];
+    const add = el("button", { className: "btn quiet", type: "button", textContent: "Ajouter un groupe", hidden: groups.some((g) => !g.id) });
+    add.onclick = () => {
+      groups.push(current = { id: "", name: "", known: "" });
+      draw();
+      onchange();
+      $("input.line", box).focus();
+    };
+    const row = el("div", { className: "row" }, add);
+    if (current) {
+      const g = current;
+      const name = el("input", { className: "line", maxLength: 60, value: g.name, placeholder: "BTS compta, 1re année" });
+      const known = el("textarea", { className: "known", maxLength: 2000, rows: 2, value: g.known, placeholder: "bilan, amortissement, chiffre d'affaires" });
+      name.oninput = () => { g.name = name.value; $("input[name=group]:checked + span strong", box).textContent = g.name || t("Nouveau groupe"); };
+      known.oninput = () => { g.known = known.value; };
+      name.onchange = known.onchange = () => { if (g.name.trim()) save().then(() => { add.hidden = false; }).catch((error) => say(String(error))); };
+      parts.push(el("div", { className: "group" }, field("Qui sont-ils ?", "Un niveau suffit. Aucun nom d'élève.", name),
+        field("Ils connaissent déjà", "Gardé pour le prochain cours.", known),
+        field("Aujourd'hui, j'explique moi-même", "Il n'expliquera pas cette notion. À remplir à chaque cours, ou à laisser vide.", today)));
+      row.append(removal("Supprimer ce groupe", async () => {
+        try {
+          await writing.catch(() => {});
+          if (g.id) await invoke("delete_group", { id: g.id });
+          groups.splice(groups.indexOf(g), 1);
+          current = null;
+          draw();
+          onchange();
+        } catch (error) { say(String(error)); }
+      }));
+    }
+    box.replaceChildren(...parts, row);
+  };
+  draw();
+  return { box, group: () => current, save, today: () => today.value.trim() };
+}
+
 /** Ce que chaque place du public change : sources écoutées et scène montrée. */
 const PLACES = { salle: ["micro", "conf"], visio: ["les-deux", "call"], ecoute: ["ordinateur", "call"] };
 
 /** Dernière page avant l'écoute. `view` : « moi » ou « salle ». */
 async function showPreparation(view) {
   const all = view === "salle";
-  const [known, ready, categories, hidden, audience] = await Promise.all([
-    invoke("knowledge"), invoke("readiness"), invoke("categories"), invoke("overlay_hidden"), all ? invoke("audience") : null]);
+  const [known, ready, categories, hidden, audience, groups] = await Promise.all([
+    invoke("knowledge"), invoke("readiness"), invoke("categories"), invoke("overlay_hidden"), all ? invoke("audience") : null, all ? invoke("groups").catch((error) => { say(String(error)); return []; }) : null]);
   if (!isOpen(view)) return;
   state.from = view;
   const last = recall(view);
@@ -174,6 +228,8 @@ async function showPreparation(view) {
     : askOne("Quand doit-il expliquer ?", "when", last.when, [
       ["clic", "Quand je clique", "Vous demandez, il répond"],
       ["seul", "De lui-même", "Il repère ce que vous ne connaissez sans doute pas"]], () => draw());
+
+  const who = all && askGroup(groups, last.group, () => draw());
 
   const types = el("div", { className: "row" },
     el("button", { className: "btn quiet", type: "button", textContent: "Modifier ce type", onclick: () => show("categorie", picked(type)) }),
@@ -204,13 +260,17 @@ async function showPreparation(view) {
   drawOpacity();
   const go = el("button", { className: "btn", type: "button", textContent: "Commencer" });
 
-  const read = () => ({ type: picked(type), [all ? "place" : "when"]: picked(how) });
+  const consent = note("");
+  const read = () => ({ type: picked(type), [all ? "place" : "when"]: picked(how), ...(all && { group: who.group()?.id ?? "" }) });
   const draw = () => {
     const now = read(), category = categories.list.find((c) => c.id === now.type);
     remember(view, now);
     delete go.dataset.armed;
     go.textContent = t("Commencer");
-    const scene = stage(all ? PLACES[now.place][1] : "solo");
+    const lesson = all && who.group();
+    consent.textContent = t(lesson ? "À dire avant de commencer : « Jargonoth m'écoute pour expliquer les mots difficiles. » Si des élèves peuvent être entendus, voyez d'abord les règles de votre établissement."
+      : "À dire avant de commencer : « Jargonoth nous écoute pour expliquer les mots difficiles. Tout le monde est d'accord ? »");
+    const scene = stage(lesson ? "cours" : all ? PLACES[now.place][1] : "solo");
     preview.replaceChildren(scene);
     play(scene);
     if (all) {
@@ -252,10 +312,16 @@ async function showPreparation(view) {
     go.disabled = true;
     say("");
     try {
+      const group = all && who.group();
+      if (group) {
+        await who.save();
+        remember(view, { group: group.id });
+      }
       if (all) await microphone.listen(false);
       await noteLastListening();
-      state.listening = { view, confidential: category.confidential };
-      await invoke("start", { id: now.type, title: category.confidential ? "" : title.value, shared: all ? PLACES[now.place][0] : null, auto: now.when === "seul" });
+      const lesson = group && { group: group.id, today: who.today() };
+      state.listening = { view, confidential: category.confidential, lesson };
+      await invoke("start", { id: now.type, title: category.confidential ? "" : title.value, shared: all ? PLACES[now.place][0] : null, lesson, auto: now.when === "seul" });
     } catch (error) {
       say(String(error));
       draw();
@@ -266,7 +332,7 @@ async function showPreparation(view) {
   const panel = el("aside", { className: "check" },
     el("h3", { textContent: all ? "Ce que votre public verra" : "Ce que vous verrez" }), preview,
     ...(all ? [microphone.box, computer, sharing, muting,
-      note("À dire avant de commencer : « Jargonoth nous écoute pour expliquer les mots difficiles. Tout le monde est d'accord ? »"),
+      consent,
       el("label", { className: "range" }, el("span", {}, "Fond de la carte : ", percent), opacity)]
     : [el("p", { textContent: "J'écoute le son de l'ordinateur, pas votre micro." }),
       note(!hidden ? "Vos réglages laissent voir cette fenêtre dans un partage d'écran."
@@ -281,7 +347,7 @@ async function showPreparation(view) {
       el("button", { className: "btn quiet", type: "button", textContent: "‹ Accueil", onclick: () => show("demarrer") }),
       el("h2", { textContent: all ? "Pour toute la salle" : "Juste pour moi" })),
     ...reminder(ready),
-    el("div", { className: "prep" }, el("div", {}, ...(all ? [how, type] : [type, how]), naming), panel));
+    el("div", { className: "prep" }, el("div", {}, ...(all ? [how, who.box, type] : [type, how]), naming), panel));
   draw();
 }
 

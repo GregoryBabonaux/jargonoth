@@ -1,0 +1,173 @@
+{
+ "name": "Cours, comptabilité, réglage",
+ "kind": "technique",
+ "description": "Cours inventé, écrit avant la consigne. groupe : ce que l'enseignant saisit. expliquer : sujets à signaler. connu : mots déjà vus, ou notion du jour, à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.",
+ "groupe": {
+  "name": "BTS comptabilité, 1re année",
+  "known": "bilan, compte de résultat, amortissement, chiffre d'affaires, facture",
+  "today": "la TVA"
+ },
+ "segments": [
+  {
+   "text": "Bonjour à tous, installez-vous, on va commencer."
+  },
+  {
+   "text": "Sortez vos cahiers, et rangez les téléphones, s'il vous plaît."
+  },
+  {
+   "text": "La semaine dernière, on a terminé l'amortissement.",
+   "connu": [
+    "amortissement"
+   ]
+  },
+  {
+   "text": "Aujourd'hui, on attaque un gros morceau, la TVA.",
+   "connu": [
+    "TVA"
+   ]
+  },
+  {
+   "text": "TVA, ça veut dire taxe sur la valeur ajoutée.",
+   "connu": [
+    "TVA|valeur ajoutée"
+   ]
+  },
+  {
+   "text": "C'est une taxe que le client paie, et que l'entreprise reverse à l'État."
+  },
+  {
+   "text": "Quand vous achetez un croissant, vous en payez un petit bout."
+  },
+  {
+   "text": "Pour la calculer, on part d'abord de l'assiette.",
+   "expliquer": [
+    "assiette"
+   ]
+  },
+  {
+   "text": "Prenons une boulangerie qui vend pour mille euros dans la journée."
+  },
+  {
+   "text": "Sur la facture, vous voyez deux prix, hors taxe et toutes taxes comprises.",
+   "connu": [
+    "facture"
+   ],
+   "libre": [
+    "hors taxe|toutes taxes"
+   ]
+  },
+  {
+   "text": "La différence entre les deux, c'est ce qu'on cherche."
+  },
+  {
+   "text": "Certaines activités sont exonérées, les médecins par exemple.",
+   "libre": [
+    "exonér"
+   ]
+  },
+  {
+   "text": "Si l'entreprise fait un peu des deux, elle applique un prorata de déduction.",
+   "expliquer": [
+    "prorata"
+   ]
+  },
+  {
+   "text": "On fera un exercice là-dessus tout à l'heure."
+  },
+  {
+   "text": "Est-ce que tout le monde suit, au fond ?"
+  },
+  {
+   "text": "Il y a une autre question, celle du fait générateur.",
+   "expliquer": [
+    "fait générateur"
+   ]
+  },
+  {
+   "text": "Pour un meuble, c'est le jour où on le livre au client."
+  },
+  {
+   "text": "Attention à ne pas confondre avec l'exigibilité.",
+   "expliquer": [
+    "exigib"
+   ]
+  },
+  {
+   "text": "Cette taxe apparaît au bilan, mais pas au compte de résultat.",
+   "connu": [
+    "bilan",
+    "compte de résultat"
+   ],
+   "libre": [
+    "taxe"
+   ]
+  },
+  {
+   "text": "C'est une erreur que je vois tous les ans dans les copies."
+  },
+  {
+   "text": "Une très petite entreprise peut choisir la franchise en base.",
+   "expliquer": [
+    "franchise"
+   ]
+  },
+  {
+   "text": "Dans ce cas, son chiffre d'affaires doit rester sous un certain seuil.",
+   "connu": [
+    "chiffre d'affaires"
+   ],
+   "libre": [
+    "seuil"
+   ]
+  },
+  {
+   "text": "Vous n'avez pas à retenir le montant, il change."
+  },
+  {
+   "text": "Maintenant, entre deux pays européens, on parle d'autoliquidation.",
+   "expliquer": [
+    "autoliquidation"
+   ]
+  },
+  {
+   "text": "Je sais, le mot fait peur, on va le voir ensemble."
+  },
+  {
+   "text": "Et pour les biens qui viennent de plus loin, il y a le dédouanement.",
+   "expliquer": [
+    "dédouanement|douane"
+   ]
+  },
+  {
+   "text": "Revenons à notre taxe sur la valeur ajoutée, et à la boulangerie.",
+   "connu": [
+    "TVA|valeur ajoutée"
+   ]
+  },
+  {
+   "text": "Elle achète sa farine, et là aussi elle paie quelque chose à son fournisseur."
+  },
+  {
+   "text": "Ce qu'elle a payé, elle le récupère, c'est cet impôt sur la consommation qui passe de main en main.",
+   "connu": [
+    "TVA|valeur ajoutée|impôt sur la consommation"
+   ]
+  },
+  {
+   "text": "Tous les mois, elle remplit sa déclaration, et parfois elle se retrouve avec un crédit de taxe.",
+   "libre": [
+    "crédit"
+   ]
+  },
+  {
+   "text": "Bon, il reste dix minutes, prenez l'exercice numéro trois."
+  },
+  {
+   "text": "Vous pouvez travailler à deux, mais sans crier."
+  },
+  {
+   "text": "On corrige ensemble jeudi, bonne fin de journée."
+  }
+ ]
+}

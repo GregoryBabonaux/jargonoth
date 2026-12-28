@@ -12,6 +12,7 @@ use tauri::Emitter;
 use crate::admin::{AdminState, CommandResult, text};
 use crate::categories::{self, Category};
 use crate::config::{Config, ModelPair, Provider, SttBackend, save_values};
+use crate::groups::{self, Group};
 use crate::live;
 use crate::llm::ai::Ai;
 use crate::llm::{codex, in_path, openrouter};
@@ -337,6 +338,28 @@ pub fn categories(state: State) -> CommandResult<Categories> {
 #[tauri::command]
 pub fn save_category(state: State, category: Category) -> CommandResult<()> {
     text(load(&state).and_then(|cfg| categories::save(&categories::path(&cfg), category)))
+}
+
+/// Les groupes à qui l'on donne cours.
+#[tauri::command]
+pub fn groups(state: State) -> CommandResult<Vec<Group>> {
+    text(load(&state).and_then(|cfg| groups::load(&groups::path(&cfg))))
+}
+
+#[tauri::command]
+pub fn save_group(state: State, group: Group) -> CommandResult<Group> {
+    text(load(&state).and_then(|cfg| groups::save(&groups::path(&cfg), group)))
+}
+
+#[tauri::command]
+pub fn delete_group(state: State, id: String) -> CommandResult<()> {
+    text(load(&state).and_then(|cfg| groups::delete(&groups::path(&cfg), &id)))
+}
+
+/// Ce que l'enseignant a coché à la fin d'un cours.
+#[tauri::command]
+pub fn learn(state: State, id: String, words: Vec<String>) -> CommandResult<()> {
+    text(load(&state).and_then(|cfg| groups::learn(&groups::path(&cfg), &id, &words)))
 }
 
 #[tauri::command]

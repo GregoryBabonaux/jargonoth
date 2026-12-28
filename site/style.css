@@ -93,8 +93,9 @@ table { width: 100%; margin-top: 30px; border-collapse: collapse; }
 th, td { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; border-top: 1.5px solid var(--rule); }
 th { width: 27%; font-size: 20px; }
 td { color: var(--slate); }
-ul.uses { margin: 26px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
-ul.uses li { padding-top: 14px; border-top: 4px solid var(--subtitle); }
+ul.uses { margin: 26px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 36px; }
+ul.uses li { grid-column: span 2; padding-top: 14px; border-top: 4px solid var(--subtitle); }
+ul.uses li:nth-child(n + 4) { grid-column: span 3; }
 ul.uses b { display: block; font-size: 20px; }
 ul.uses span { color: var(--slate); }
 ol.steps { margin: 30px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
@@ -156,6 +157,10 @@ footer { margin-top: 96px; padding: 26px 0 40px; border-top: 1.5px solid var(--r
 @keyframes chomp { to { transform: scaleY(.18); } }
 .pupilles { transition: transform .4s; }
 [data-phase=say] .pupilles, [data-phase=eat] .pupilles { transform: translateX(-9px); }
+.recall { left: 36cqw; top: 38.4cqw; width: 58cqw; display: flex; justify-content: center; gap: 2.4cqw; padding: .7cqw 1.6cqw; border-radius: 1.2cqw; background: rgb(19 32 31 / .85); color: #fff; font-size: 1.75cqw; white-space: nowrap; }
+.recall b { color: var(--yellow); }
+.lesson .band { top: 26.6cqw; height: 11cqw; grid-template-columns: 17cqw 1fr; } .lesson .band strong { font-size: 4.4cqw; }
+.lesson .beast { top: 13.8cqw; }
 .call .screen { left: 4cqw; width: 92cqw; height: 48cqw; top: 3cqw; }
 .call .faces { height: 100%; }
 .call .band { left: 7cqw; width: 86cqw; top: 35cqw; height: 13.4cqw; }
@@ -171,6 +176,9 @@ footer { margin-top: 96px; padding: 26px 0 40px; border-top: 1.5px solid var(--r
   .band { left: 6cqw; width: 88cqw; top: 46cqw; height: 21cqw; grid-template-columns: 24cqw 1fr; padding: 2cqw 3cqw; border-radius: 3cqw; }
   .band strong { font-size: 7.6cqw; } .band span { font-size: 4cqw; }
   .beast { width: 20cqw; left: 72cqw; top: 28cqw; --down: 22cqw; }
+  .lesson .band { top: 39cqw; height: 20cqw; grid-template-columns: 28cqw 1fr; } .lesson .band strong { font-size: 7cqw; }
+  .lesson .beast { top: 21cqw; }
+  .recall { left: 6cqw; top: 60cqw; width: 88cqw; padding: 1.2cqw 2cqw; border-radius: 2cqw; font-size: 2.9cqw; }
   .call .screen { left: 3cqw; width: 94cqw; top: 3cqw; height: 74cqw; } .call .say { left: 6cqw; top: 6cqw; }
   .call .band { left: 6cqw; width: 88cqw; top: 52cqw; height: 22cqw; } .call .beast { left: 72cqw; top: 34cqw; --down: 23cqw; }
 }
@@ -190,6 +198,7 @@ img.page { display: block; width: 100%; height: auto; margin-top: 40px; border: 
   .tools dd { padding-top: 2px; border: 0; }
   .rules dd { margin-bottom: 20px; }
   .hero, .memory, .pair, .pair.flip, ol.steps, ul.uses { grid-template-columns: minmax(0, 1fr); }
+  ul.uses li:nth-child(n) { grid-column: auto; }
   .pair.flip > img { order: 0; }
   section { padding-top: 64px; }
   .hint { margin-left: 0; }

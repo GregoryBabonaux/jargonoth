@@ -21,8 +21,9 @@ use crate::ui::{self, Sink, UiEvent};
 
 /// Le nom de la petite fenêtre : les droits de `capabilities/` s'y appliquent.
 const WINDOW: &str = "overlay";
-/// Hauteur du bandeau, en part de sa largeur.
+/// Hauteur du bandeau, en part de sa largeur. En cours, une ligne de plus.
 const HEIGHT: f64 = 0.135;
+const LESSON_HEIGHT: f64 = 0.165;
 
 /// Zone utilisable d'un écran, en pixels physiques.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -34,9 +35,9 @@ struct Area {
 }
 
 /// La fenêtre agrandie ou réduite, sans bouger le milieu de son bord bas.
-fn scaled(area: Area, factor: f64, widest: u32) -> Area {
+fn scaled(area: Area, factor: f64, widest: u32, ratio: f64) -> Area {
     let width = ((area.width as f64 * factor) as u32).clamp((widest / 3).max(1), widest.max(1));
-    let height = (width as f64 * HEIGHT) as u32;
+    let height = (width as f64 * ratio) as u32;
     Area {
         x: area.x + (area.width as i32 - width as i32) / 2,
         y: area.y + area.height as i32 - height as i32,
@@ -62,12 +63,12 @@ fn touches(
 }
 
 /// En bas du premier écran secondaire, en général le projecteur, sinon de l'écran principal.
-fn place(screens: &[(Area, bool)]) -> Option<Area> {
+fn place(screens: &[(Area, bool)], ratio: f64) -> Option<Area> {
     let (screen, _) = screens
         .iter()
         .find(|(_, primary)| !primary)
         .or(screens.first())?;
-    let height = ((screen.width as f64 * HEIGHT) as u32).min(screen.height);
+    let height = ((screen.width as f64 * ratio) as u32).min(screen.height);
     Some(Area {
         y: screen.y + (screen.height - height) as i32,
         height,
@@ -98,9 +99,12 @@ fn raise(_: &tauri::WebviewWindow) {}
 struct Look {
     language: String,
     opacity: f64,
+    /// Un cours : les derniers mots restent à l'écran.
+    lesson: bool,
 }
 
 struct Banner {
+    ratio: f64,
     stage: Mutex<Stage>,
     live: Arc<Live>,
     card: Arc<AtomicBool>,
@@ -122,7 +126,10 @@ impl Banner {
     fn forget(&self, gone: Option<Gone>) {
         if let Some(gone) = gone {
             if gone.withdrawn {
-                ui::log(&UiEvent::Withdrawn { id: gone.id });
+                ui::log(&UiEvent::Withdrawn {
+                    id: gone.id,
+                    term: gone.names.first().cloned().unwrap_or_default(),
+                });
             }
             self.live.push(live::Event::Gone(gone));
         }
@@ -130,8 +137,8 @@ impl Banner {
 }
 
 #[tauri::command]
-fn withdraw(banner: tauri::State<Arc<Banner>>) {
-    let gone = lock(&banner.stage).withdraw(Instant::now());
+fn withdraw(banner: tauri::State<Arc<Banner>>, term: Option<String>) {
+    let gone = lock(&banner.stage).withdraw(term.as_deref(), Instant::now());
     banner.forget(gone);
 }
 
@@ -141,7 +148,11 @@ fn show_zones(banner: tauri::State<Arc<Banner>>, zones: Vec<Zone>) {
 }
 
 #[tauri::command]
-fn resize(window: tauri::WebviewWindow, factor: f64) -> tauri::Result<()> {
+fn resize(
+    window: tauri::WebviewWindow,
+    banner: tauri::State<Arc<Banner>>,
+    factor: f64,
+) -> tauri::Result<()> {
     let (at, size) = (window.outer_position()?, window.inner_size()?);
     let widest = window
         .current_monitor()?
@@ -152,7 +163,7 @@ fn resize(window: tauri::WebviewWindow, factor: f64) -> tauri::Result<()> {
         width: size.width,
         height: size.height,
     };
-    let area = scaled(area, factor, widest);
+    let area = scaled(area, factor, widest, banner.ratio);
     window.set_size(PhysicalSize::new(area.width, area.height))?;
     window.set_position(PhysicalPosition::new(area.x, area.y))
 }
@@ -178,8 +189,11 @@ pub fn run(
     // Tauri utilise le même runtime que le pipeline.
     tauri::async_runtime::set(runtime.handle().clone());
     let shortcuts = Shortcuts::parse(&cfg.overlay)?;
+    let lesson = options.live.group().is_some();
+    let ratio = if lesson { LESSON_HEIGHT } else { HEIGHT };
     let banner = Arc::new(Banner {
-        stage: Mutex::default(),
+        ratio,
+        stage: Mutex::new(Stage::new(lesson)),
         live: Arc::clone(&options.live),
         card: Arc::clone(&options.card_request),
         zones: Mutex::default(),
@@ -188,6 +202,7 @@ pub fn run(
     let look = Look {
         language: cfg.admin.interface.clone(),
         opacity: cfg.audience.readable_opacity(),
+        lesson,
     };
     let (tx, mut rx) = unbounded_channel::<UiEvent>();
 
@@ -206,7 +221,7 @@ pub fn run(
                     } else if shortcut == &shortcuts.toggle {
                         overlay::toggle(app, WINDOW);
                     } else if shortcut == &shortcuts.clear {
-                        withdraw(banner);
+                        withdraw(banner, None);
                     } else if shortcut == &shortcuts.card {
                         banner.card.store(true, Ordering::Relaxed);
                     } else if shortcut == &shortcuts.quit {
@@ -258,7 +273,7 @@ pub fn run(
                     (area, Some(*m.position()) == primary)
                 })
                 .collect();
-            if let Some(area) = place(&screens) {
+            if let Some(area) = place(&screens, ratio) {
                 // D'abord l'écran, pour que la taille soit comptée à son échelle.
                 window.set_position(PhysicalPosition::new(area.x, area.y))?;
                 window.set_size(PhysicalSize::new(area.width, area.height))?;
@@ -393,17 +408,24 @@ mod tests {
     #[test]
     fn resizing_keeps_the_banner_at_the_bottom() {
         let full = area(0, 821, 1920, 259);
-        assert_eq!(scaled(full, 1.2, 1920), full);
-        let small = scaled(full, 0.5, 1920);
+        assert_eq!(scaled(full, 1.2, 1920, HEIGHT), full);
+        let small = scaled(full, 0.5, 1920, HEIGHT);
         assert_eq!(small, area(480, 951, 960, 129));
-        assert_eq!(scaled(small, 0.1, 1920).width, 640);
+        assert_eq!(scaled(small, 0.1, 1920, HEIGHT).width, 640);
+        let lesson = area(0, 764, 1920, 316);
+        assert_eq!(scaled(lesson, 1.0, 1920, LESSON_HEIGHT), lesson);
     }
 
     #[test]
     fn the_banner_goes_to_the_projector() {
         let main = (area(0, 0, 2560, 1400), true);
         let left = (area(-1920, -20, 1920, 1080), false);
+        let place = |screens: &[_]| place(screens, HEIGHT);
         assert_eq!(place(&[main]), Some(area(0, 1055, 2560, 345)));
+        assert_eq!(
+            super::place(&[left], LESSON_HEIGHT),
+            Some(area(-1920, 744, 1920, 316))
+        );
         assert_eq!(place(&[main, left]), Some(area(-1920, 801, 1920, 259)));
         assert_eq!(place(&[left, main]), place(&[main, left]));
         assert_eq!(place(&[]), None);

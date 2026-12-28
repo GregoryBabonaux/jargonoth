@@ -155,6 +155,7 @@ pub async fn run(cfg: Config, opts: ListenOptions, sink: Sink, mode: Arc<ModeCel
         &cfg,
         opts.meeting.as_ref(),
         opts.shared.is_some(),
+        opts.live.group(),
         Arc::clone(&mode),
     )?;
     if let Some(category) = &opts.meeting {

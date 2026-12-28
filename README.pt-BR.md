@@ -77,15 +77,16 @@ Alguém fala, passa uma palavra difícil e a explicação aparece na parte de ba
 <div align="center"><img src="site/media/salle-en.gif" alt="A sala inteira entende" width="825"></div>
 
 - **Por cima da sua tela.** A faixa é transparente, e seus cliques passam por ela.
-- **Um cartão por vez.** Ele some depois de 20 segundos. Uma explicação ruim sai com um clique.
+- **Um cartão por vez.** Ele some depois de 20 segundos. Em aula, as três últimas palavras continuam visíveis embaixo. Uma explicação ruim sai com um clique.
 - **Na sala ou em chamada.** Diga onde está seu público: ele escuta o microfone, o computador ou os dois. Em chamada, compartilhe a tela inteira.
 - **Um glossário no final.** Todas as palavras explicadas, prontas para copiar e enviar ao seu público.
 
-## Seus quatro territórios de caça
+## Seus cinco territórios de caça
 
 - **Suas reuniões.** Reunião técnica, diretoria, chamada com cliente: ele explica o termo e sugere uma pergunta.
 - **Seus vídeos e podcasts.** YouTube, cursos on-line, palestras: tudo o que o computador toca. A explicação termina com um exemplo concreto.
 - **Suas apresentações.** Palestra, treinamento, reunião de equipe: o público lê a explicação enquanto você continua.
+- **Suas aulas.** Diga o que sua turma já conhece e o conceito que você mesmo vai explicar. Ele cuida das outras palavras. Quando você faz uma pergunta à turma, ele evita entregar a resposta.
 - **Suas entrevistas de emprego.** Dê a ele seu currículo e a vaga. Quando a pergunta vem, ele mostra uma resposta para dizer ou só uma cola.
 
 <img src="site/media/accueil-en.png" alt="O início do Jargonoth, em inglês, pergunta quem precisa entender: só você ou a sala inteira." width="825">
@@ -131,7 +132,7 @@ Cada sessão fica no histórico: cada explicação no seu horário, a frase que 
 
 ## Suas fraquezas
 
-- O modo “Sala inteira” é novíssimo: medido com vozes gravadas, ainda não diante de um público real, nem no Teams, Zoom ou Meet.
+- O modo “Sala inteira” é novíssimo: medido com gravações, inclusive de aulas reais, ainda não ao vivo diante de um público ou de uma turma, nem no Teams, Zoom ou Meet.
 - Quando explica só para você, ele ouve o computador, não o seu microfone: suas próprias frases escapam a ele. Para a sala inteira, ele pode ouvir os dois.
 - Sem placa NVIDIA, a transcrição no computador é lenta. Você pode passá-la ao OpenRouter, on-line.
 - No Mac, ele abre e os testes passam em uma máquina de teste, mas ninguém o usou de verdade ainda. É preciso compilar você mesmo.

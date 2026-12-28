@@ -16,6 +16,9 @@ const SCENES = {
     how: ["Vous écoutez", "Une réunion, une vidéo, un cours.", "Un mot vous échappe", "Cliquez sur « Expliquer », ou laissez-le faire.", "La réponse est pour vous", "Dans une petite fenêtre, par-dessus la visio."] },
   conf: { tab: "Conférence", cls: "", slide: "Un assistant qui connaît nos dossiers", said: "Grâce au [RAG], il répond avec nos propres documents.", term: "RAG", text: "L'IA cherche d'abord dans vos documents, puis répond à partir de ce qu'elle a trouvé.",
     how: ["Vous parlez normalement", "Au micro, devant votre public.", "Il repère le mot difficile", "Vous n'avez rien à cliquer.", "Toute la salle comprend", "L'explication s'affiche sous vos diapositives."] },
+  cours: { tab: "Cours", cls: "lesson", slide: "La TVA, pas à pas", said: "Pour la calculer, on part de l'[assiette].", term: "Assiette", text: "Le montant sur lequel on calcule la taxe.",
+    recap: [["Exigible", "à payer maintenant"], ["Prorata", "part proportionnelle"]],
+    how: ["Vous donnez votre cours", "Il vous laisse expliquer la notion du jour.", "Il repère les autres mots", "Ceux que ce groupe ne connaît pas encore.", "Personne ne reste sur le carreau", "Les derniers mots restent à l'écran, pour qui a décroché."] },
   meet: { tab: "Réunion", cls: "", slide: "Planning de livraison", said: "On signe l'avenant, puis on lance la [recette].", term: "Recette", text: "Le client vérifie que le produit livré correspond à sa commande, avant de l'accepter.",
     how: ["La réunion se déroule", "Chacun parle, l'ordinateur écoute.", "Il repère le mot difficile", "Celui que personne n'ose demander.", "Tout le monde suit", "L'explication s'affiche sur l'écran de la salle."] },
   call: { tab: "Visio", cls: "call", said: "Notre [churn] a doublé depuis mars.", term: "Churn", text: "La part des clients qui s'en vont sur une période donnée.",
@@ -26,7 +29,7 @@ const SCENES = {
 function stage(key, phase = "explain") {
   const s = SCENES[key], said = t(s.said);
   const words = said.split(/(\[[^\]]+\])/).flatMap((part) => part[0] === "[" ? [`<mark>${part.slice(1, -1)}</mark>`] : part.split(/(?<= )/)).filter(Boolean);
-  const box = el("div", { className: "stage", innerHTML: `<div class="set ${s.cls}"><div class="screen">${s.slide ? `<b>${t(s.slide)}</b><i></i><i></i>` : FACES}</div><div class="talker">${TALKER}</div><div class="crowd">${CROWD}</div><div class="beast">${MONSTER}</div><div class="band"><strong>${t(s.term)}</strong><span>${t(s.text)}</span></div><div class="say">${words.map((word) => `<span>${word}</span>`).join("")}</div></div>` });
+  const box = el("div", { className: "stage", innerHTML: `<div class="set ${s.cls}"><div class="screen">${s.slide ? `<b>${t(s.slide)}</b><i></i><i></i>` : FACES}</div><div class="talker">${TALKER}</div><div class="crowd">${CROWD}</div><div class="beast">${MONSTER}</div><div class="band"><strong>${t(s.term)}</strong><span>${t(s.text)}</span></div>${s.recap ? `<div class="recall">${s.recap.map(([word, brief]) => `<span><b>${t(word)}</b> : ${t(brief)}</span>`).join("")}</div>` : ""}<div class="say">${words.map((word) => `<span>${word}</span>`).join("")}</div></div>` });
   box.dataset.phase = phase;
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", `${t("Quelqu'un dit : ")}${said.replace(/[[\]]/g, "")} ${t("Jargonoth affiche : {}", `${t(s.term)}, ${t(s.text)}`)}`);

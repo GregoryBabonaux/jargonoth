@@ -315,7 +315,10 @@ pub(crate) fn parse(id: &str, journal: &str) -> Listening {
                 let shown = |m: &&mut Moment| {
                     m.key == key && m.done && m.fields.as_array().is_some_and(|f| !f.is_empty())
                 };
-                if let Some(moment) = out.moments.iter_mut().rev().find(shown) {
+                let mut found: Vec<_> = out.moments.iter_mut().rev().filter(shown).collect();
+                // À défaut du terme (journal plus ancien) : la dernière affichée.
+                let place = found.iter().position(|m| m.title.trim() == text("term"));
+                if let Some(moment) = found.get_mut(place.unwrap_or(0)) {
                     moment.withdrawn = true;
                 }
             }
@@ -483,6 +486,11 @@ mod tests {
             seen,
             [("Avenant", false), ("Recette", true), ("SLA", false)]
         );
+        // En cours, la croix d'un ancien mot : le terme départage les cartes demandées.
+        let older = r#"{"kind":"withdrawn","id":0,"term":"Avenant","t_ms":2}"#.to_string();
+        let l = parse("x", &[&journal[..4], &[older]].concat().join("\n"));
+        let seen: Vec<_> = l.moments.iter().map(|m| m.withdrawn).collect();
+        assert_eq!(seen, [true, false, false]);
     }
 
     #[test]

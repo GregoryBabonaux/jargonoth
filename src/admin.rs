@@ -79,12 +79,14 @@ fn start(
     id: String,
     title: String,
     shared: Option<crate::listen::Shared>,
+    lesson: Option<home::Lesson>,
     auto: bool,
 ) -> CommandResult<()> {
     let what = Listening::Meeting {
         id,
         title,
         shared,
+        lesson,
         auto,
     };
     let args = home::arguments(&what, &state.config_path);
@@ -563,6 +565,10 @@ pub fn run(config_path: PathBuf) -> Result<()> {
             settings::delete_category,
             settings::restore_categories,
             settings::try_category,
+            settings::groups,
+            settings::save_group,
+            settings::delete_group,
+            settings::learn,
             settings::whisper_models,
             settings::hf_files,
             settings::get_model,

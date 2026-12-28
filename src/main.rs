@@ -10,6 +10,7 @@ mod detect;
 mod eval;
 mod extract;
 mod generate;
+mod groups;
 mod history;
 mod home;
 mod listen;
@@ -128,6 +129,15 @@ struct Args {
     /// le son de l'ordinateur, ou les deux.
     #[arg(long, requires = "reunion", value_enum)]
     partage: Option<listen::Shared>,
+
+    /// Avec --partage : le groupe à qui l'on donne cours, créé dans l'app. Les explications
+    /// s'adaptent à lui et les derniers mots restent à l'écran.
+    #[arg(long, requires = "partage")]
+    groupe: Option<String>,
+
+    /// Avec --groupe : la notion que l'enseignant explique lui-même. Elle n'est jamais expliquée.
+    #[arg(long, requires = "groupe")]
+    aujourdhui: Option<String>,
 
     /// Demande une carte à ces instants, en secondes séparées par des virgules (test sans clavier).
     #[arg(long, value_delimiter = ',')]
@@ -310,6 +320,13 @@ fn main() -> Result<()> {
         None => None,
     };
     let confidential = category.as_ref().is_some_and(|c| c.confidential);
+    let group = match &args.groupe {
+        Some(id) => Some(groups::Audience::new(
+            groups::find(&groups::path(&cfg), id)?,
+            args.aujourdhui.as_deref().unwrap_or_default(),
+        )?),
+        None => None,
+    };
     if let Some(path) = &args.log_events {
         ui::open_event_log(path).with_context(|| format!("création de {}", path.display()))?;
     } else if auto_journal(&cfg, &args, confidential) {
@@ -350,7 +367,7 @@ fn main() -> Result<()> {
         card_request: Arc::default(),
         cards_at: args.cartes_a.clone(),
         live: match args.partage {
-            Some(_) => live::Live::for_audience(),
+            Some(_) => live::Live::for_audience(group),
             None => live::Live::new(&cfg, args.direct, confidential)?,
         },
         shared: args.partage,
@@ -755,6 +772,7 @@ mod tests {
                 id: id.into(),
                 title: String::new(),
                 shared: None,
+                lesson: None,
                 auto: true,
             });
             assert!(args.direct && args.partage.is_none());
@@ -762,10 +780,16 @@ mod tests {
                 id: id.into(),
                 title: "- Point « Q3 » --direct".into(),
                 shared: Some(listen::Shared::LesDeux),
+                lesson: Some(home::Lesson {
+                    group: "6e".into(),
+                    today: " -- la TVA ".into(),
+                }),
                 auto: false,
             });
             assert_eq!(args.partage, Some(listen::Shared::LesDeux));
             assert_eq!(args.reunion.as_deref(), Some(id));
+            assert_eq!(args.groupe.as_deref(), Some("6e"));
+            assert_eq!(args.aujourdhui.as_deref(), Some("-- la TVA"));
             assert_eq!(args.titre.as_deref(), Some("- Point « Q3 » --direct"));
             assert!(!args.direct);
             assert!(matches!(args.command, Some(Cmd::Overlay)));
@@ -785,6 +809,7 @@ mod tests {
     fn a_meeting_does_not_mix_with_an_interview() {
         assert!(Args::try_parse_from(["app", "--reunion", "codir", "--session", "x"]).is_err());
         assert!(Args::try_parse_from(["app", "--partage", "micro"]).is_err());
+        assert!(Args::try_parse_from(["app", "--reunion", "video", "--groupe", "6e"]).is_err());
         let shared = ["app", "--reunion", "codir", "--partage", "les-deux"];
         assert_eq!(
             Args::try_parse_from(shared).unwrap().partage,

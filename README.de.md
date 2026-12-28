@@ -77,15 +77,16 @@ Jemand redet, ein schwieriges Wort fällt, unten auf dem Bildschirm erscheint di
 <div align="center"><img src="site/media/salle-en.gif" alt="Der ganze Raum versteht" width="825"></div>
 
 - **Über deinem Bildschirm.** Das Banner ist durchscheinend, und deine Klicks gehen hindurch.
-- **Eine Karte nach der anderen.** Sie verschwindet nach 20 Sekunden. Eine misslungene Erklärung entfernst du mit einem Klick.
+- **Eine Karte nach der anderen.** Sie verschwindet nach 20 Sekunden. Im Unterricht bleiben die letzten drei Wörter darunter stehen. Eine misslungene Erklärung entfernst du mit einem Klick.
 - **Im Raum oder im Videocall.** Sag, wo dein Publikum ist: Es hört das Mikrofon, den Computer oder beides. Teile im Videocall den ganzen Bildschirm.
 - **Am Ende ein Glossar.** Alle erklärten Wörter, bereit zum Kopieren für dein Publikum.
 
-## Seine vier Jagdreviere
+## Seine fünf Jagdreviere
 
 - **Deine Meetings.** Technikrunde, Geschäftsleitung, Kundengespräch: Es erklärt den Begriff und schlägt dir eine Frage vor.
 - **Deine Videos und Podcasts.** YouTube, Onlinekurse, Vorträge: alles, was der Computer abspielt. Die Erklärung endet mit einem konkreten Beispiel.
 - **Deine Vorträge.** Konferenz, Schulung, Teammeeting: Das Publikum liest die Erklärung, während du weiterredest.
+- **Dein Unterricht.** Sag, was deine Gruppe schon kennt und welches Thema du selbst erklärst. Um die anderen Wörter kümmert es sich. Fragst du die Klasse etwas, verrät es die Antwort möglichst nicht.
 - **Deine Vorstellungsgespräche.** Gib ihm deinen Lebenslauf und die Anzeige. Kommt die Frage, zeigt es eine fertige Antwort oder nur einen Spickzettel.
 
 <img src="site/media/accueil-en.png" alt="Die Startseite von Jargonoth, auf Englisch, fragt, wer verstehen soll: nur du oder der ganze Raum." width="825">
@@ -131,7 +132,7 @@ Jede Sitzung bleibt im Verlauf: jede Erklärung mit ihrer Uhrzeit, der auslösen
 
 ## Seine Schwächen
 
-- Der Modus „Ganzer Raum“ ist brandneu: mit aufgenommenen Stimmen gemessen, noch nicht vor echtem Publikum und nicht in Teams, Zoom oder Meet.
+- Der Modus „Ganzer Raum“ ist brandneu: mit Aufnahmen gemessen, darunter echter Unterricht, noch nicht live vor Publikum oder einer Klasse und nicht in Teams, Zoom oder Meet.
 - Erklärt es nur dir, hört es den Computer, nicht dein Mikrofon: Deine eigenen Sätze entgehen ihm. Für den ganzen Raum kann es beides hören.
 - Ohne NVIDIA-Karte ist die Transkription auf dem Computer langsam. Du kannst sie OpenRouter überlassen, online.
 - Auf dem Mac startet es und die Tests laufen auf einem Testrechner durch, aber richtig benutzt hat es noch niemand. Man muss es selbst kompilieren.

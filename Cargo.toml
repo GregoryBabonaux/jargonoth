@@ -1,6 +1,6 @@
 [package]
 name = "jargonoth"
-version = "0.1.5"
+version = "0.1.6"
 description = "Explique en direct le jargon des réunions et des vidéos"
 license = "MIT"
 repository = "https://github.com/GregoryBabonaux/jargonoth"

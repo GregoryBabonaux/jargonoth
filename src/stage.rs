@@ -1,20 +1,23 @@
 //! Ce que la salle voit en mode partagé : une explication à la fois, assez longtemps pour être lue.
 //! La transcription et le détail des pannes n'en sortent jamais.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::time::{Duration, Instant};
 
 use serde::Serialize;
 
 use crate::detect::normalize;
 use crate::listen::{ANSWERING, MUTED, NOT_ANSWERING};
-use crate::meeting::{FAILED, Field, UNDERSTAND};
+use crate::meeting::{BRIEF, FAILED, Field, UNDERSTAND};
 use crate::ui::UiEvent;
 
 /// Durée minimale d'une explication à l'écran.
 const HOLD: Duration = Duration::from_secs(8);
 /// Au-delà, elle s'efface et rend tout l'écran.
 const LIFE: Duration = Duration::from_secs(20);
+/// Mots déjà lus gardés à l'écran d'un cours, et pour combien de temps.
+const RECAP: usize = 3;
+const RECAP_LIFE: Duration = Duration::from_secs(600);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -32,6 +35,15 @@ pub struct View {
     pub term: String,
     pub text: String,
     pub state: State,
+    /// Le plus récent d'abord. Toujours vide sans groupe.
+    pub recap: Vec<Recap>,
+}
+
+/// Un mot expliqué plus tôt, pour qui a manqué sa carte.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Recap {
+    pub term: String,
+    pub brief: String,
 }
 
 /// Une explication qui ne sera pas montrée, ou qui vient d'être retirée.
@@ -49,6 +61,8 @@ struct Card {
     id: u32,
     term: String,
     text: String,
+    /// Le sens en quelques mots ; à défaut, l'explication entière.
+    brief: String,
     subject: Option<String>,
 }
 
@@ -74,6 +88,9 @@ impl Card {
 pub struct Stage {
     current: Option<(Card, Instant)>,
     waiting: Option<Card>,
+    /// Un cours : les cartes lues restent un moment, avec l'heure où elles ont quitté l'écran.
+    lesson: bool,
+    left: VecDeque<(Card, Instant)>,
     /// Déjà montrés, sans accents ni majuscules.
     seen: HashSet<String>,
     subjects: HashMap<u32, String>,
@@ -87,6 +104,14 @@ pub struct Stage {
 }
 
 impl Stage {
+    /// `lesson` : garder les derniers mots à l'écran.
+    pub fn new(lesson: bool) -> Self {
+        Self {
+            lesson,
+            ..Self::default()
+        }
+    }
+
     pub fn receive(&mut self, event: &UiEvent, now: Instant) -> Option<Gone> {
         match event {
             UiEvent::Status { text } if text == MUTED => self.muted = true,
@@ -131,10 +156,12 @@ impl Stage {
             (None, Some(subject)) => (subject.as_str(), line.text.as_str()),
             (None, None) => return None,
         };
+        let brief = fields.iter().find(|f| f.label == BRIEF);
         Some(Card {
             id,
             term: term.trim().to_string(),
             text: text.trim().to_string(),
+            brief: brief.map_or(text, |f| &f.text).trim().to_string(),
             subject,
         })
     }
@@ -159,8 +186,12 @@ impl Stage {
 
     /// Passe à l'explication en attente si celle à l'écran a été lue, sinon l'efface à son heure.
     pub fn tick(&mut self, now: Instant) {
-        self.current
-            .take_if(|(_, since)| now.duration_since(*since) >= LIFE);
+        let over = |(_, since): &mut (Card, Instant)| now.duration_since(*since) >= LIFE;
+        if let Some((card, _)) = self.current.take_if(over) {
+            self.leave(card, now);
+        }
+        self.left
+            .retain(|(_, since)| now.duration_since(*since) < RECAP_LIFE);
         let read = |(_, since): &(Card, Instant)| now.duration_since(*since) >= HOLD;
         if self.current.as_ref().is_none_or(read)
             && let Some(card) = self.waiting.take()
@@ -169,7 +200,25 @@ impl Stage {
         }
     }
 
+    /// La carte a été lue : en cours, elle rejoint les derniers mots.
+    fn leave(&mut self, card: Card, now: Instant) {
+        if self.lesson {
+            self.left.push_front((card, now));
+            self.left.truncate(RECAP);
+        }
+    }
+
     fn show(&mut self, card: Card, now: Instant) {
+        if let Some((old, _)) = self.current.take() {
+            self.leave(old, now);
+        }
+        // Redemandé, un mot n'est pas affiché deux fois.
+        let names = card.names();
+        self.left.retain(|(old, _)| {
+            !old.names()
+                .iter()
+                .any(|n| names.iter().any(|m| normalize(m) == normalize(n)))
+        });
         self.seen.extend(card.names().iter().map(|n| normalize(n)));
         // Le même mot attendait aussi : il reviendrait après avoir été lu, ou retiré.
         let seen = &self.seen;
@@ -178,9 +227,16 @@ impl Stage {
         self.current = Some((card, now));
     }
 
-    /// Retire l'explication à l'écran.
-    pub fn withdraw(&mut self, now: Instant) -> Option<Gone> {
-        let (card, _) = self.current.take()?;
+    /// Retire ce mot de l'écran. Sans précision : la carte, ou à défaut le mot le plus récent.
+    pub fn withdraw(&mut self, term: Option<&str>, now: Instant) -> Option<Gone> {
+        let wanted = |card: &Card| term.is_none_or(|t| t == card.term);
+        let card = match self.current.take_if(|(card, _)| wanted(card)) {
+            Some((card, _)) => card,
+            None => {
+                let place = self.left.iter().position(|(card, _)| wanted(card))?;
+                self.left.remove(place)?.0
+            }
+        };
         self.tick(now);
         Some(card.gone(true))
     }
@@ -199,7 +255,16 @@ impl Stage {
         } else {
             State::Starting
         };
-        View { term, text, state }
+        let recap = self.left.iter().map(|(card, _)| Recap {
+            term: card.term.clone(),
+            brief: card.brief.clone(),
+        });
+        View {
+            term,
+            text,
+            state,
+            recap: recap.collect(),
+        }
     }
 }
 
@@ -259,6 +324,92 @@ mod tests {
         assert_eq!(s.term(), "", "et ne revient pas d'elle-même");
     }
 
+    /// Un cours, et les mots gardés à l'écran.
+    fn lesson() -> Scene {
+        Scene(Stage::new(true), Instant::now())
+    }
+
+    fn recap(s: &Scene) -> Vec<String> {
+        s.0.view().recap.into_iter().map(|r| r.term).collect()
+    }
+
+    #[test]
+    fn a_word_joins_the_recap_when_its_card_leaves() {
+        let mut s = lesson();
+        s.send(card(
+            1,
+            "Assiette = le montant de départ\nEn bref : base du calcul",
+        ));
+        assert!(recap(&s).is_empty(), "sa carte est encore là");
+        s.wait(8);
+        s.send(card(2, "Prorata = une part"));
+        let shown = &s.0.view().recap;
+        assert_eq!(
+            (&*shown[0].term, &*shown[0].brief),
+            ("Assiette", "base du calcul")
+        );
+        s.wait(20);
+        assert_eq!(s.term(), "");
+        assert_eq!(recap(&s), ["Prorata", "Assiette"]);
+        // L'IA a oublié la version courte.
+        assert_eq!(s.0.view().recap[0].brief, "une part");
+    }
+
+    #[test]
+    fn the_recap_keeps_three_words_for_ten_minutes() {
+        let mut s = lesson();
+        for (id, line) in [(1, "A = a"), (2, "B = b"), (3, "C = c"), (4, "D = d")] {
+            s.send(card(id, line));
+            s.wait(20);
+        }
+        assert_eq!(recap(&s), ["D", "C", "B"]);
+        s.wait(565);
+        assert_eq!(recap(&s), ["D", "C"]);
+        s.wait(40);
+        assert!(recap(&s).is_empty());
+    }
+
+    #[test]
+    fn a_withdrawn_word_never_joins_the_recap() {
+        let mut s = lesson();
+        s.send(card(1, "A = faux"));
+        s.0.withdraw(None, s.1).unwrap();
+        s.wait(30);
+        assert!(recap(&s).is_empty());
+        for (id, line) in [(2, "B = b"), (3, "C = faux"), (4, "D = d")] {
+            s.send(card(id, line));
+            s.wait(20);
+        }
+        let gone = s.0.withdraw(Some("C"), s.1).unwrap();
+        assert!(gone.withdrawn && gone.id == 3 && gone.names == ["C"]);
+        assert_eq!(recap(&s), ["D", "B"]);
+        assert_eq!(s.0.withdraw(None, s.1).unwrap().names, ["D"]);
+        assert_eq!(s.0.withdraw(Some("Z"), s.1), None);
+        assert_eq!(recap(&s), ["B"]);
+    }
+
+    #[test]
+    fn a_word_asked_again_leaves_the_recap_while_shown() {
+        let mut s = lesson();
+        s.send(card(1, "Assiette = a"));
+        s.wait(20);
+        s.send(card(0, "assiette = a"));
+        assert_eq!((s.term().as_str(), recap(&s).len()), ("assiette", 0));
+        // Demandée deux fois de suite : une seule place ensuite.
+        s.send(card(0, "Assiette = a"));
+        assert!(recap(&s).is_empty());
+        s.wait(20);
+        assert_eq!(recap(&s), ["Assiette"]);
+    }
+
+    #[test]
+    fn without_a_group_there_is_no_recap() {
+        let mut s = Scene::new();
+        s.send(card(1, "Cache = a\nEn bref : b"));
+        s.wait(20);
+        assert!(s.term().is_empty() && recap(&s).is_empty());
+    }
+
     #[test]
     fn a_burst_skips_words_that_may_come_back() {
         let mut s = Scene::new();
@@ -310,15 +461,15 @@ mod tests {
         let mut s = Scene::new();
         s.send(card(1, "Cache = faux"));
         s.send(card(2, "SLA = b"));
-        let gone = s.0.withdraw(s.1).unwrap();
+        let gone = s.0.withdraw(None, s.1).unwrap();
         assert!(gone.withdrawn && gone.id == 1 && gone.names == ["Cache"]);
         assert_eq!(s.term(), "SLA", "la suivante apparaît tout de suite");
         s.wait(9);
         s.send(card(3, "cache = faux"));
         assert_eq!(s.term(), "SLA");
-        s.0.withdraw(s.1);
+        s.0.withdraw(None, s.1);
         assert_eq!(s.term(), "");
-        assert_eq!(s.0.withdraw(s.1), None);
+        assert_eq!(s.0.withdraw(None, s.1), None);
     }
 
     #[test]
@@ -328,7 +479,7 @@ mod tests {
         s.send(card(2, "SLA = faux"));
         s.send(card(0, "sla = faux"));
         assert_eq!(s.term(), "sla");
-        s.0.withdraw(s.1);
+        s.0.withdraw(None, s.1);
         assert_eq!(s.term(), "", "retirée, elle ne revient pas");
     }
 

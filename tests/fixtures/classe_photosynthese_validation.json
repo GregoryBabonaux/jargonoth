@@ -1,0 +1,152 @@
+{
+ "name": "Cours, sciences, validation",
+ "kind": "technique",
+ "description": "Cours inventé, écrit avant la consigne. groupe : ce que l'enseignant saisit. expliquer : sujets à signaler. connu : mots déjà vus, ou notion du jour, à ne pas signaler. libre : signalement toléré. Une ligne = une façon de nommer le sujet par « | ».",
+ "profil": "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.",
+ "groupe": {
+  "name": "Classe de 6e, collège",
+  "known": "cellule, racine, sève, oxygène, énergie",
+  "today": "la photosynthèse"
+ },
+ "segments": [
+  {
+   "text": "Bonjour les enfants, asseyez-vous dans le calme."
+  },
+  {
+   "text": "Qui a pensé à apporter une feuille d'arbre ?"
+  },
+  {
+   "text": "On se souvient de ce qu'est une cellule, on l'a vue au microscope.",
+   "connu": [
+    "cellule"
+   ],
+   "libre": [
+    "microscope"
+   ]
+  },
+  {
+   "text": "Aujourd'hui, on va comprendre la photosynthèse.",
+   "connu": [
+    "photosynthèse"
+   ]
+  },
+  {
+   "text": "C'est un mot long, mais l'idée est simple."
+  },
+  {
+   "text": "La plante fabrique sa propre nourriture avec la lumière, c'est ça, la photosynthèse.",
+   "connu": [
+    "photosynthèse"
+   ]
+  },
+  {
+   "text": "Dans la feuille, il y a un pigment vert, la chlorophylle.",
+   "expliquer": [
+    "chlorophylle"
+   ],
+   "libre": [
+    "pigment"
+   ]
+  },
+  {
+   "text": "Il est rangé dans de tout petits grains, les chloroplastes.",
+   "expliquer": [
+    "chloroplaste"
+   ]
+  },
+  {
+   "text": "Regardez bien le dessin que je projette au tableau."
+  },
+  {
+   "text": "L'eau arrive par les racines, puis elle monte avec la sève.",
+   "connu": [
+    "racine",
+    "sève"
+   ]
+  },
+  {
+   "text": "Et l'air, à votre avis, il entre par où ?"
+  },
+  {
+   "text": "Il entre par des trous minuscules, qu'on appelle des stomates.",
+   "expliquer": [
+    "stomate"
+   ]
+  },
+  {
+   "text": "Il y en a des centaines sur la feuille que vous tenez."
+  },
+  {
+   "text": "La plante prend le dioxyde de carbone qui est dans l'air.",
+   "expliquer": [
+    "dioxyde de carbone|CO2|gaz carbonique"
+   ]
+  },
+  {
+   "text": "Et elle rejette de l'oxygène, celui que nous respirons.",
+   "connu": [
+    "oxygène"
+   ]
+  },
+  {
+   "text": "On parle moins fort, s'il vous plaît, au deuxième rang."
+  },
+  {
+   "text": "Avec tout ça, elle fabrique du glucose.",
+   "expliquer": [
+    "glucose"
+   ]
+  },
+  {
+   "text": "Cette fabrication de nourriture grâce au soleil, on va la voir en vrai.",
+   "connu": [
+    "photosynthèse|fabrication de nourriture"
+   ]
+  },
+  {
+   "text": "Demain, on posera un cache sur une feuille et on attendra trois jours."
+  },
+  {
+   "text": "Ensuite, on cherchera l'amidon avec un liquide orange.",
+   "expliquer": [
+    "amidon"
+   ]
+  },
+  {
+   "text": "Le soir, la plante continue de respirer, comme nous.",
+   "libre": [
+    "respir"
+   ]
+  },
+  {
+   "text": "On dit que les plantes sont autotrophes.",
+   "expliquer": [
+    "autotrophe"
+   ]
+  },
+  {
+   "text": "Nous, on est obligés de manger, elles non."
+  },
+  {
+   "text": "C'est pour ça qu'elles sont au début de la chaîne alimentaire.",
+   "libre": [
+    "chaîne alimentaire"
+   ]
+  },
+  {
+   "text": "Collez le schéma dans votre cahier, et coloriez-le."
+  },
+  {
+   "text": "L'énergie du soleil finit donc dans votre assiette.",
+   "connu": [
+    "énergie"
+   ]
+  },
+  {
+   "text": "Pour demain, vous apprenez les trois mots soulignés en rouge."
+  },
+  {
+   "text": "Rangez vos affaires, ça va sonner."
+  }
+ ]
+}

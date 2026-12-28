@@ -12,6 +12,7 @@ use serde::Serialize;
 use crate::categories::Category;
 use crate::config::{Config, Provider, Written};
 use crate::detect::normalize;
+use crate::groups::Audience;
 use crate::llm::ai::Ai;
 use crate::llm::openrouter::OpenRouterBackend;
 use crate::llm::switch::{ModeCell, SwitchBackend};
@@ -94,12 +95,13 @@ La transcription peut être dans une autre langue que la carte. Garde le terme e
 langue où il a été prononcé, puis donne son sens dans la langue de la carte.";
 
 /// Titres montrés dans la carte. Ceux du français sont dans la page.
-const ENGLISH_LEADS: [&str; 5] = [
+const ENGLISH_LEADS: [&str; 6] = [
     "To understand",
     "What is at stake",
     "You could ask",
     "For example",
     "Decision made",
+    "In short",
 ];
 
 /// Consigne dans les langues choisies. En français des deux côtés, elle est inchangée.
@@ -156,12 +158,38 @@ conseil ;
 public connaît : explique le terme même si elle le maîtrise ;
 - une erreur s'afficherait devant tout le monde. Si tu n'es pas certain du sens, réponds RIEN.";
 
-pub fn public_prompt(cfg: &Config, category: &Category) -> String {
+const CURIOUS: &str = "Le public est curieux et étranger au métier.";
+const ONE_LINE: &str = "écris uniquement la ligne « À comprendre : <terme> = <explication> ». Aucune des autres lignes ;";
+const TWO_LINES: &str = "écris uniquement deux lignes : « À comprendre : <terme> = <explication> », \
+puis « En bref : <la même idée en 8 mots au plus, sans reprendre le terme ni finir par un point> ». \
+Aucune des autres lignes ;";
+
+pub fn public_prompt(cfg: &Config, category: &Category, group: Option<&Audience>) -> String {
     let category = Category {
         dig: false,
         ..category.clone()
     };
-    format!("{}\n\n{PUBLIC}", system_prompt(cfg, Some(&category)))
+    let base = system_prompt(cfg, Some(&category));
+    let Some(group) = group else {
+        return format!("{base}\n\n{PUBLIC}");
+    };
+    let public = PUBLIC.replace(ONE_LINE, TWO_LINES).replace(
+        CURIOUS,
+        &format!(
+            "Le public suit un cours : {} Choisis des mots à sa portée.",
+            group.profile()
+        ),
+    );
+    let mut out = format!("{base}\n\n{public}");
+    if !group.today.is_empty() {
+        out += &format!(
+            "\n- l'enseignant explique lui-même la notion du jour : {}. Tu peux la nommer, mais ne \
+             dis jamais ce qu'elle veut dire. Seule exception : sans ligne « SUJET DEMANDÉ », c'est \
+             lui qui réclame cette carte. S'il vient de parler de cette notion, explique-la.",
+            group.today
+        );
+    }
+    out
 }
 
 /// Une ligne de carte.
@@ -189,8 +217,17 @@ fn titled(mut card: Vec<Field>, language: Written) -> Vec<Field> {
 pub const FAILED: &str = "Carte impossible";
 pub const UNDERSTAND: &str = "À comprendre";
 pub const REMEMBER: &str = "À retenir";
+/// La même explication en quelques mots, pour un groupe : elle reste à l'écran après la carte.
+pub const BRIEF: &str = "En bref";
 /// Titres reconnus, dans l'ordre d'affichage.
-const LABELS: [&str; 5] = [UNDERSTAND, "L'enjeu", "À demander", "À creuser", REMEMBER];
+const LABELS: [&str; 6] = [
+    UNDERSTAND,
+    "L'enjeu",
+    "À demander",
+    "À creuser",
+    REMEMBER,
+    BRIEF,
+];
 
 /// Lignes de la carte. Vide si le modèle n'a rien trouvé à dire ou n'a pas suivi le format.
 pub fn parse_card(raw: &str) -> Vec<Field> {
@@ -436,15 +473,16 @@ pub struct Cards {
 }
 
 impl Cards {
-    /// `public` : les cartes sont montrées à tous.
+    /// `public` : les cartes sont montrées à tous. `group` : à qui, si la personne le sait.
     pub fn start(
         cfg: &Config,
         category: Option<&Category>,
         public: bool,
+        group: Option<&Audience>,
         mode: Arc<ModeCell>,
     ) -> Result<Self> {
         let system = match category {
-            Some(category) if public => public_prompt(cfg, category),
+            Some(category) if public => public_prompt(cfg, category, group),
             _ => system_prompt(cfg, category),
         };
         let provider = category.map_or(Provider::Claude, |c| {
@@ -818,10 +856,38 @@ mod tests {
         let cfg = Config::default();
         let mut video = originals().remove(2);
         video.instructions = "Je suis développeur.".into();
-        let prompt = public_prompt(&cfg, &video);
+        let prompt = public_prompt(&cfg, &video, None);
         assert!(!prompt.contains("À creuser"));
         // Après les consignes, pour l'emporter.
         assert!(prompt.contains("Je suis développeur.") && prompt.ends_with(PUBLIC));
+    }
+
+    #[test]
+    fn a_group_changes_who_the_card_speaks_to() {
+        let (cfg, category) = (Config::default(), &originals()[0]);
+        assert!(PUBLIC.contains(CURIOUS) && PUBLIC.contains(ONE_LINE));
+        let group = crate::groups::Group {
+            id: "6e".into(),
+            name: "Classe de 6e".into(),
+            known: "sève".into(),
+        };
+        let audience = |today| Audience::new(group.clone(), today).unwrap();
+        let prompt = public_prompt(&cfg, category, Some(&audience("la photosynthèse")));
+        assert!(prompt.contains("Classe de 6e. Ils connaissent déjà : sève."));
+        assert!(prompt.contains("notion du jour : la photosynthèse."));
+        // Le repère dont dépend l'exception est bien celui des demandes automatiques.
+        assert!(prompt.contains("SUJET DEMANDÉ"));
+        assert!(prompt.contains(TWO_LINES) && !prompt.contains(CURIOUS));
+        assert!(!public_prompt(&cfg, category, Some(&audience(""))).contains("notion du jour"));
+    }
+
+    #[test]
+    fn a_brief_line_is_read_and_optional() {
+        let card =
+            parse_card("À comprendre : Stomate = un trou.\nEn bref : porte d'entrée de l'air");
+        assert_eq!((card.len(), card[1].label), (2, BRIEF));
+        assert_eq!(card[1].text, "porte d'entrée de l'air");
+        assert_eq!(parse_card("À comprendre : Stomate = un trou.").len(), 1);
     }
 
     #[test]

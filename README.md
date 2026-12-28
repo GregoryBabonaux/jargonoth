@@ -74,15 +74,16 @@ Quelqu'un parle, un mot difficile passe, l'explication s'affiche en bas de l'éc
 <div align="center"><img src="site/media/salle-fr.gif" alt="Toute la salle comprend" width="825"></div>
 
 - **Par-dessus votre écran.** Le bandeau est transparent, et vos clics passent au travers.
-- **Une carte à la fois.** Elle s'efface au bout de 20 secondes. Une explication ratée se retire d'un clic.
+- **Une carte à la fois.** Elle s'efface au bout de 20 secondes. En cours, les trois derniers mots restent affichés dessous. Une explication ratée se retire d'un clic.
 - **Dans la pièce ou en visio.** Dites où est votre public : il écoute le micro, l'ordinateur ou les deux. En visio, partagez l'écran entier.
 - **Un glossaire à la fin.** Tous les mots expliqués, prêts à copier pour votre public.
 
-## Ses quatre terrains de chasse
+## Ses cinq terrains de chasse
 
 - **Vos réunions.** Point technique, codir, appel client : il explique le terme et vous propose une question à poser.
 - **Vos vidéos et podcasts.** YouTube, cours en ligne, conférence : tout ce que l'ordinateur joue. L'explication finit par un exemple concret.
 - **Vos prises de parole.** Conférence, formation, réunion d'équipe : le public lit l'explication pendant que vous continuez.
+- **Vos cours.** Dites ce que votre groupe connaît déjà et la notion que vous expliquez vous-même. Il se charge des autres mots. Quand vous interrogez la classe, il évite de souffler la réponse.
 - **Vos entretiens d'embauche.** Donnez-lui votre CV et l'annonce. Quand la question tombe, il affiche une réponse à dire ou une simple anti-sèche.
 
 <img src="site/media/accueil-fr.png" alt="L'accueil de Jargonoth demande qui doit comprendre : juste vous, ou toute la salle." width="825">
@@ -128,7 +129,7 @@ Chaque écoute reste dans l'historique : les explications à leur heure, la phra
 
 ## Ses faiblesses
 
-- Le mode « Toute la salle » est tout neuf : mesuré sur des voix enregistrées, pas encore devant un vrai public, ni dans Teams, Zoom ou Meet.
+- Le mode « Toute la salle » est tout neuf : mesuré sur des enregistrements, dont de vrais cours, pas encore devant un public ou une classe en direct, ni dans Teams, Zoom ou Meet.
 - Pour vous seul, il entend l'ordinateur, pas votre micro : vos propres phrases lui échappent. Pour toute la salle, il peut écouter les deux.
 - Sans carte NVIDIA, la transcription sur l'ordinateur est lente. Vous pouvez la confier à OpenRouter, en ligne.
 - Sur Mac, il se lance et ses tests passent sur une machine d'essai, mais personne ne s'en est encore servi. Il faut le compiler soi-même.

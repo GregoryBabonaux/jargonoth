@@ -16,6 +16,13 @@ use crate::listen::Shared;
 use crate::stt::API_KEY_VAR;
 use crate::style::Style;
 
+/// Un cours : l'identifiant du groupe, et la notion que l'enseignant explique lui-même.
+#[derive(serde::Deserialize)]
+pub struct Lesson {
+    pub group: String,
+    pub today: String,
+}
+
 /// Ce que la fenêtre principale peut lancer.
 pub enum Listening {
     Meeting {
@@ -25,6 +32,8 @@ pub enum Listening {
         title: String,
         /// Explications montrées à tous, sur ces sources.
         shared: Option<Shared>,
+        /// Ceux qui les lisent sont un groupe connu.
+        lesson: Option<Lesson>,
         /// Explique sans attendre qu'on le demande.
         auto: bool,
     },
@@ -44,11 +53,18 @@ pub fn arguments(what: &Listening, config: &Path) -> Vec<OsString> {
             id,
             title,
             shared,
+            lesson,
             auto,
         } => {
             args.extend(["--reunion".into(), id.into()]);
             if let Some(source) = shared.as_ref().and_then(ValueEnum::to_possible_value) {
                 args.extend(["--partage".into(), source.get_name().into()]);
+                if let Some(Lesson { group, today }) = lesson {
+                    args.extend(["--groupe".into(), group.into()]);
+                    if !today.trim().is_empty() {
+                        args.push(format!("--aujourdhui={}", today.trim()).into());
+                    }
+                }
             }
             if *auto {
                 args.push("--direct".into());
@@ -254,6 +270,10 @@ mod tests {
             id: "codir".into(),
             title: " ".into(),
             shared: None,
+            lesson: Some(Lesson {
+                group: "6e".into(),
+                today: String::new(),
+            }),
             auto: false,
         };
         let args = arguments(&what, Path::new("c.toml"));

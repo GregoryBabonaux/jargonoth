@@ -13,12 +13,17 @@ use tokio::sync::Notify;
 
 use crate::categories::Category;
 use crate::config::{Config, Written};
+use crate::groups::Audience;
 use crate::llm::ai::Ai;
 use crate::llm::{LlmBackend, LlmEvent, Prompt};
 use crate::stage::Gone;
 
 /// Partagé avec tools/eval_direct.py, qui le mesure.
 const SYSTEM: &str = include_str!("reperage.md");
+/// Ajouté quand l'enseignant se réserve une notion. Mesuré par le même outil.
+const LESSON: &str = include_str!("groupe.md");
+/// Ajout si l'enseignant garde une notion pour lui.
+const TOPIC: &str = include_str!("notion.md");
 /// En dessous, la phrase attend la suivante : « oui, c'est bon » ne mérite pas un appel.
 const MIN_WORDS: usize = 4;
 /// Phrases de contexte relues avec la nouvelle, comme dans tools/eval_direct.py.
@@ -27,7 +32,7 @@ const CONTEXT: usize = 8;
 const TIMEOUT: Duration = Duration::from_secs(12);
 /// Échecs de suite avant de prévenir.
 const FAILURES: u32 = 3;
-/// Profil du public en mode partagé. Le même que dans tests/fixtures/salle_*.json.
+/// Profil du public en mode partagé, sans groupe choisi. Le même que dans tests/fixtures/salle_*.json.
 const AUDIENCE: &str = "Une salle de personnes curieuses, étrangères au métier. Aucune ne connaît le vocabulaire de celui qui parle.";
 /// Après les consignes de la personne, qui parlent souvent de ce qu'elle maîtrise.
 const FOR_ALL: &str = "\
@@ -59,6 +64,8 @@ pub struct Live {
     file: Option<PathBuf>,
     /// Les explications sont montrées à tous.
     audience: bool,
+    /// Ceux qui les lisent, si la personne les connaît.
+    group: Option<Audience>,
     events: Mutex<VecDeque<Event>>,
     wake: Notify,
 }
@@ -103,13 +110,19 @@ impl Live {
     }
 
     /// Pour toute une salle : toujours actif, sans rien de ce que la personne connaît.
-    pub fn for_audience() -> Arc<Self> {
+    pub fn for_audience(group: Option<Audience>) -> Arc<Self> {
+        let profile = group.as_ref().map(Audience::profile);
         Arc::new(Self {
             enabled: AtomicBool::new(true),
-            known: Mutex::new(AUDIENCE.to_string()),
+            known: Mutex::new(profile.unwrap_or_else(|| AUDIENCE.to_string())),
             audience: true,
+            group,
             ..Self::default()
         })
+    }
+
+    pub fn group(&self) -> Option<&Audience> {
+        self.group.as_ref()
     }
 
     pub fn enabled(&self) -> bool {
@@ -152,7 +165,8 @@ fn parse_subject(raw: &str) -> Option<String> {
     raw.lines()
         .find_map(|line| line.trim().strip_prefix("SUJET"))
         .map(|rest| rest.trim_start_matches([' ', ':']).trim().to_string())
-        .filter(|s| !s.is_empty())
+        // Le modèle écrit parfois « SUJET : RIEN », ou « SUJET : <mot>, donc : RIEN ».
+        .filter(|s| !s.is_empty() && !s.ends_with("RIEN"))
 }
 
 /// Lit les phrases une par une ; celles qui arrivent pendant une lecture sont lues ensemble après.
@@ -172,6 +186,12 @@ impl Detector {
         let mut system = system_prompt(category, cfg.meeting.language);
         if live.audience && !category.instructions.is_empty() {
             system += &format!("\n\n{FOR_ALL}");
+        }
+        if let Some(group) = live.group() {
+            system += &format!("\n\n{}", LESSON.trim());
+            if !group.today.is_empty() {
+                system += &format!("\n\n{}", TOPIC.trim().replace("{today}", &group.today));
+            }
         }
         Ok(Self {
             backend: Ai::alone(cfg, provider, &cfg.meeting.models(provider).detection)?,
@@ -345,6 +365,11 @@ mod tests {
     fn only_a_subject_line_counts() {
         assert_eq!(parse_subject("RIEN"), None);
         assert_eq!(parse_subject("SUJET : "), None);
+        assert_eq!(parse_subject("SUJET : RIEN"), None);
+        assert_eq!(
+            parse_subject("SUJET : TVA est la notion du jour, donc : RIEN"),
+            None
+        );
         assert_eq!(
             parse_subject("Voici.\nSUJET : index partiel\n").as_deref(),
             Some("index partiel")
@@ -380,7 +405,7 @@ mod tests {
 
     #[test]
     fn a_room_ignores_what_the_person_knows() {
-        let live = Live::for_audience();
+        let live = Live::for_audience(None);
         assert!(live.enabled() && live.file.is_none());
         assert_eq!(*lock(&live.known), AUDIENCE);
         let mut category = categories::originals().remove(0);
@@ -388,6 +413,31 @@ mod tests {
         assert_eq!(detector(&category).unwrap().system, SYSTEM);
         category.instructions = "Je suis développeur.".into();
         assert!(detector(&category).unwrap().system.ends_with(FOR_ALL));
+    }
+
+    #[test]
+    fn a_group_is_described_and_the_lesson_is_left_to_the_teacher() {
+        let group = crate::groups::Group {
+            id: "6e".into(),
+            name: "Classe de 6e".into(),
+            known: "sève".into(),
+        };
+        let audience = |today| Some(Audience::new(group.clone(), today).unwrap());
+        let category = &categories::originals()[0];
+        let live = Live::for_audience(audience("la photosynthèse"));
+        assert_eq!(
+            *lock(&live.known),
+            "Classe de 6e. Ils connaissent déjà : sève."
+        );
+        let system = Detector::new(&Config::default(), category, live)
+            .unwrap()
+            .system;
+        assert!(system.starts_with(SYSTEM) && system.contains("DU JOUR : la photosynthèse."));
+        assert!(system.contains(LESSON.trim()));
+        let live = Live::for_audience(audience(""));
+        let detector = Detector::new(&Config::default(), category, live).unwrap();
+        // Sans notion du jour, la carte ne répond pas non plus à la place des élèves.
+        assert_eq!(detector.system, format!("{SYSTEM}\n\n{}", LESSON.trim()));
     }
 
     #[test]

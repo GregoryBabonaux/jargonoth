@@ -16,6 +16,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "src" / "reperage.md"
+LESSON = ROOT / "src" / "groupe.md"
+TOPIC = ROOT / "src" / "notion.md"
 # Phrases de contexte relues à chaque appel, et retard toléré pour un sujet étiqueté.
 CONTEXT, LATE = 8, 2
 
@@ -74,9 +76,17 @@ class Claude:
         self.next.kill()
 
 
-def follow(profile, texts, model):
+def audience(group):
+    """(profil, ajout à la consigne) d'un groupe, comme groups.rs et live.rs."""
+    known, today = group["known"], group["today"]
+    profile = f"{group['name']}." + (f" Ils connaissent déjà : {known}." if known else "")
+    read = lambda path: "\n\n" + path.read_text(encoding="utf-8").strip()
+    return profile, read(LESSON) + (read(TOPIC).replace("{today}", today) if today else "")
+
+
+def follow(profile, texts, model, lesson=""):
     """Signalements : [(numéro de phrase, sujet)], délais et consommation."""
-    claude = Claude(model, PROMPT.read_text(encoding="utf-8"))
+    claude = Claude(model, PROMPT.read_text(encoding="utf-8") + lesson)
     time.sleep(1.5)
     found, delays, usages, failures = [], [], [], 0
     for i, text in enumerate(texts):
@@ -94,7 +104,7 @@ def follow(profile, texts, model):
         usages.append(usage)
         # Le format peut être précédé d'un commentaire.
         subject = next((l.split(":", 1)[1].strip() for l in answer.splitlines() if l.startswith("SUJET")), None)
-        if subject:
+        if subject and not subject.endswith("RIEN"):
             found.append((i, subject))
     claude.close()
     return found, delays, usages, failures
@@ -115,7 +125,7 @@ def score(segments, found):
     return [n for w, n in wanted if (w, n) in hit], [n for w, n in wanted if (w, n) not in hit], extra
 
 
-def load(path, profile):
+def load(path, profile, grouped):
     if path.suffix == ".jsonl":
         events = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()]
         segments, asked = [], []
@@ -124,9 +134,10 @@ def load(path, profile):
                 segments.append({"text": e["text"]})
             elif e["kind"] == "card" and e["fields"]:
                 asked.append((len(segments) - 1, e["fields"][0]["text"].split("=")[0].strip()))
-        return path.stem, profile, segments, asked
+        return path.stem, profile, segments, asked, ""
     data = json.loads(path.read_text(encoding="utf-8"))
-    return data["name"], data["profil"], data["segments"], None
+    profile, lesson = audience(data["groupe"]) if grouped and "groupe" in data else (data["profil"], "")
+    return data["name"], profile, data["segments"], None, lesson
 
 
 def main():
@@ -134,14 +145,15 @@ def main():
     parser.add_argument("files", nargs="+", type=pathlib.Path)
     parser.add_argument("--modele", default="claude-sonnet-5-6")
     parser.add_argument("--profil", default="", help="pour un journal ; un dialogue a le sien")
+    parser.add_argument("--sans-groupe", action="store_true", help="un cours, comme si l'enseignant n'avait rien saisi")
     args = parser.parse_args()
 
-    sets = [load(p, args.profil) for p in args.files]
+    sets = [load(p, args.profil, not args.sans_groupe) for p in args.files]
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(lambda s: follow(s[1], [x["text"] for x in s[2]], args.modele), sets))
+        results = list(pool.map(lambda s: follow(s[1], [x["text"] for x in s[2]], args.modele, s[4]), sets))
 
     delays, usages, failures = [], [], 0
-    for (name, _, segments, asked), (found, d, u, f) in zip(sets, results):
+    for (name, _, segments, asked, _), (found, d, u, f) in zip(sets, results):
         delays, usages, failures = delays + d, usages + u, failures + f
         print(f"\n## {name} ({args.modele}), {len(segments)} phrases, {len(found)} signalements")
         if asked is None:

@@ -1,0 +1,2 @@
+NOTION DU JOUR : {today}. Celui qui parle est l'enseignant, et il explique lui-même cette notion à la classe. Ne la signale jamais : ni son nom, ni son sigle, ni sa forme développée, ni une façon détournée de la nommer, ni son nom complété d'un autre mot, ni ce qui la fait varier. Si CE QUI VIENT D'ÊTRE DIT ne contient qu'elle, réponds RIEN.
+Les autres mots difficiles restent à signaler, même s'ils se rapportent à cette notion. Écris alors le mot seul, sans y ajouter la notion du jour.

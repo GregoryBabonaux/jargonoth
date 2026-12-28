@@ -151,8 +151,28 @@ function wordsOf(moments) {
   }
   return [...words];
 }
+/** Après un cours : ce que le groupe connaît maintenant. Seule la notion du jour est cochée d'avance. */
+function acquired({ group, today }, words) {
+  const box = el("fieldset", { className: "question acquired" }, el("legend", { textContent: "Qu'est-ce qui est acquis ?" }),
+    el("small", { className: "why", textContent: "Ce que vous cochez ne sera plus expliqué à ce groupe." }));
+  const list = el("div", { className: "row" });
+  for (const word of new Set([today, ...words].filter(Boolean))) {
+    const label = el("label", { className: "check" }, el("input", { type: "checkbox", value: word, checked: word === today }));
+    label.append(word);
+    list.append(label);
+  }
+  const keep = el("button", { className: "btn", type: "button", textContent: "Retenir pour ce groupe" });
+  keep.onclick = async () => {
+    try {
+      await invoke("learn", { id: group, words: [...box.querySelectorAll(":checked")].map((c) => c.value) });
+      say("Retenu pour le prochain cours.", true);
+    } catch (error) { say(String(error)); }
+  };
+  box.append(list, el("div", { className: "row" }, keep));
+  return box;
+}
 /** Bilan de l'écoute qui vient de finir. */
-function showEnd(last, { view, confidential }) {
+function showEnd(last, { view, confidential, lesson }) {
   const words = wordsOf(last?.moments ?? []);
   Object.assign(state, { view: "bilan", slug: null });
   drawMenu();
@@ -176,7 +196,7 @@ function showEnd(last, { view, confidential }) {
     };
     page(words.length > 1 ? t("{} mots croqués", words.length) : "1 mot croqué",
       view === "salle" ? "Les mots expliqués pendant cette écoute, à envoyer à votre public." : "Les mots expliqués pendant cette écoute. Ils sont aussi dans l'historique.",
-      el("dl", {}, ...words.map(line)),
+      el("dl", {}, ...words.map(line)), ...(lesson ? [acquired(lesson, words.map(([word]) => word))] : []),
       el("div", { className: "row" }, copy, el("button", { className: "btn", type: "button", textContent: "Tout revoir", onclick: () => show("historique", last.id) }), home));
   }
   $("main").scrollTop = 0;

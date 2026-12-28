@@ -113,6 +113,8 @@ pub enum UiEvent {
     /// Journal seulement : la personne a retiré cette explication en mode partagé.
     Withdrawn {
         id: u32,
+        /// Départage les cartes demandées à la main, qui ont toutes le même `id`.
+        term: String,
     },
     /// Journal seulement : titre donné à l'écoute par la personne. Le dernier compte.
     Title {

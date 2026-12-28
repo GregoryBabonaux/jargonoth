@@ -1,0 +1,169 @@
+{
+ "name": "Cours dialogué, économie, réglage",
+ "kind": "technique",
+ "description": "Cours inventé où l'enseignant interroge la classe et où des élèves répondent. expliquer : mots prononcés à signaler. connu : notion du jour, mots connus et réponses attendues des élèves, à ne pas signaler. libre : signalement toléré.",
+ "profil": "Une salle de personnes curieuses, étrangères au métier.",
+ "groupe": {
+  "name": "Classe de seconde, sciences économiques",
+  "known": "prix, salaire, entreprise, consommateur, moyenne",
+  "today": "l'inflation"
+ },
+ "segments": [
+  {
+   "text": "Allez, on s'assoit, on reprend là où on s'était arrêtés."
+  },
+  {
+   "text": "Hier, le pain coûtait un euro, aujourd'hui il coûte un euro dix. Qu'est-ce qui s'est passé ?",
+   "connu": [
+    "hausse des prix|inflation"
+   ]
+  },
+  {
+   "text": "Ça a augmenté, monsieur.",
+   "connu": [
+    "hausse des prix|inflation"
+   ]
+  },
+  {
+   "text": "Oui, et si tous les prix montent en même temps, on appelle ça l'inflation.",
+   "connu": [
+    "inflation"
+   ]
+  },
+  {
+   "text": "Pour la mesurer, l'Insee suit un panier de biens.",
+   "expliquer": [
+    "panier de biens|panier"
+   ],
+   "libre": [
+    "Insee"
+   ]
+  },
+  {
+   "text": "À votre avis, qu'est-ce qu'on met dans ce panier ?",
+   "connu": [
+    "contenu du panier|composition du panier|produits du panier"
+   ]
+  },
+  {
+   "text": "Du pain, de l'essence, le loyer ?",
+   "connu": [
+    "loyer"
+   ]
+  },
+  {
+   "text": "Très bien. Et est-ce que tout compte pareil ? Pourquoi non ?",
+   "connu": [
+    "pondération|poids"
+   ]
+  },
+  {
+   "text": "Parce qu'on dépense plus pour le loyer que pour le pain.",
+   "connu": [
+    "pondération|poids"
+   ]
+  },
+  {
+   "text": "Exactement, chaque produit a une pondération.",
+   "expliquer": [
+    "pondération"
+   ]
+  },
+  {
+   "text": "Maintenant, qui est perdant quand les prix montent ?",
+   "connu": [
+    "perdants de l'inflation|épargnants|pouvoir d'achat"
+   ]
+  },
+  {
+   "text": "Ceux qui ont mis de l'argent de côté ?",
+   "connu": [
+    "épargnants|épargne"
+   ]
+  },
+  {
+   "text": "Oui. Et qui est gagnant ? Réfléchissez bien.",
+   "connu": [
+    "gagnants|emprunteurs|débiteurs|endettés"
+   ]
+  },
+  {
+   "text": "Personne ne trouve ? Pensez à quelqu'un qui a un crédit.",
+   "connu": [
+    "emprunteurs|débiteurs|dette|crédit"
+   ]
+  },
+  {
+   "text": "Celui qui a emprunté, il rembourse avec de l'argent qui vaut moins.",
+   "connu": [
+    "emprunteurs|débiteurs|dette"
+   ]
+  },
+  {
+   "text": "Bravo. On dit que le taux d'intérêt réel baisse.",
+   "expliquer": [
+    "taux d'intérêt réel|taux réel"
+   ]
+  },
+  {
+   "text": "L'inflation de l'année dernière était de deux pour cent.",
+   "connu": [
+    "inflation"
+   ]
+  },
+  {
+   "text": "L'inflation des produits alimentaires, elle, a été plus forte.",
+   "connu": [
+    "inflation"
+   ]
+  },
+  {
+   "text": "Qu'est-ce que la banque centrale peut faire contre ça ?",
+   "expliquer": [
+    "banque centrale"
+   ],
+   "connu": [
+    "hausse des taux|politique monétaire|taux directeur"
+   ]
+  },
+  {
+   "text": "Elle peut imprimer des billets ?",
+   "connu": [
+    "création monétaire|planche à billets"
+   ]
+  },
+  {
+   "text": "Ce serait le contraire. Elle relève son taux directeur.",
+   "expliquer": [
+    "taux directeur"
+   ]
+  },
+  {
+   "text": "Et si les prix baissent pendant longtemps, est-ce que c'est une bonne nouvelle ?",
+   "connu": [
+    "déflation|baisse des prix"
+   ]
+  },
+  {
+   "text": "Ben oui, on paie moins cher.",
+   "connu": [
+    "déflation|baisse des prix"
+   ]
+  },
+  {
+   "text": "Pas sûr. Cherchez deux minutes avec votre voisin.",
+   "connu": [
+    "déflation|baisse des prix|report des achats"
+   ]
+  },
+  {
+   "text": "Certains salaires sont protégés par une indexation.",
+   "expliquer": [
+    "indexation"
+   ]
+  },
+  {
+   "text": "Pour demain, vous ferez l'exercice trois."
+  }
+ ]
+}

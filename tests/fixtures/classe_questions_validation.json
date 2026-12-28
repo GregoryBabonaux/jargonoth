@@ -1,0 +1,145 @@
+{
+ "name": "Cours dialogué, chimie, validation",
+ "kind": "technique",
+ "description": "Cours inventé où l'enseignant interroge la classe et où des élèves répondent. expliquer : mots prononcés à signaler. connu : notion du jour, mots connus et réponses attendues des élèves, à ne pas signaler. libre : signalement toléré.",
+ "profil": "Une salle de personnes curieuses, étrangères au métier.",
+ "groupe": {
+  "name": "Classe de première, spécialité physique-chimie",
+  "known": "atome, molécule, ion, masse, réaction chimique",
+  "today": "l'oxydoréduction"
+ },
+ "segments": [
+  {
+   "text": "Bonjour, sortez la feuille d'hier."
+  },
+  {
+   "text": "On plonge un clou en fer dans une solution bleue. Qu'est-ce que vous voyez ?",
+   "connu": [
+    "dépôt|cuivre|couleur"
+   ]
+  },
+  {
+   "text": "Il devient rouge, madame.",
+   "connu": [
+    "dépôt|cuivre"
+   ]
+  },
+  {
+   "text": "Oui, et la solution, qu'est-ce qu'elle fait ?",
+   "connu": [
+    "décoloration|solution"
+   ]
+  },
+  {
+   "text": "Elle se décolore.",
+   "connu": [
+    "décoloration"
+   ]
+  },
+  {
+   "text": "Pourquoi, d'après vous ?",
+   "connu": [
+    "ions cuivre|transfert d'électrons|réduction"
+   ]
+  },
+  {
+   "text": "C'est ça, l'oxydoréduction, un échange d'électrons.",
+   "connu": [
+    "oxydoréduction|échange d'électrons|transfert d'électrons"
+   ]
+  },
+  {
+   "text": "Le fer donne ses électrons. Comment on appelle celui qui donne ?",
+   "connu": [
+    "réducteur|donneur"
+   ]
+  },
+  {
+   "text": "Le réducteur ?",
+   "connu": [
+    "réducteur"
+   ],
+   "libre": [
+    "réducteur"
+   ]
+  },
+  {
+   "text": "Très bien. On écrit alors une demi-équation pour chacun.",
+   "expliquer": [
+    "demi-équation"
+   ]
+  },
+  {
+   "text": "Il ne faut pas oublier les ions spectateurs.",
+   "expliquer": [
+    "ions spectateurs|ion spectateur"
+   ]
+  },
+  {
+   "text": "À quoi ils servent, à votre avis ?",
+   "connu": [
+    "neutralité|ions spectateurs"
+   ]
+  },
+  {
+   "text": "À rien, ils regardent."
+  },
+  {
+   "text": "Presque. L'oxydoréduction des métaux se voit aussi sur les bateaux.",
+   "connu": [
+    "oxydoréduction|corrosion|rouille"
+   ]
+  },
+  {
+   "text": "Qu'est-ce qui arrive à une coque en fer dans la mer ?",
+   "connu": [
+    "corrosion|rouille"
+   ]
+  },
+  {
+   "text": "Elle rouille.",
+   "connu": [
+    "rouille|corrosion"
+   ]
+  },
+  {
+   "text": "Pour l'éviter, on fixe dessus une anode sacrificielle.",
+   "expliquer": [
+    "anode sacrificielle|anode"
+   ]
+  },
+  {
+   "text": "Pourquoi sacrificielle, vous croyez ?",
+   "connu": [
+    "anode"
+   ]
+  },
+  {
+   "text": "Parce que c'est elle qui s'abîme à la place du bateau ?",
+   "connu": [
+    "anode"
+   ]
+  },
+  {
+   "text": "Exactement. Une autre solution, c'est la galvanisation.",
+   "expliquer": [
+    "galvanisation"
+   ]
+  },
+  {
+   "text": "La semaine prochaine, on fera un titrage.",
+   "expliquer": [
+    "titrage"
+   ]
+  },
+  {
+   "text": "On aura besoin d'une burette.",
+   "expliquer": [
+    "burette"
+   ]
+  },
+  {
+   "text": "Rangez vos affaires, et n'oubliez pas vos lunettes jeudi."
+  }
+ ]
+}

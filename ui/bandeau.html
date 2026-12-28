@@ -20,6 +20,19 @@
   #card, #note, nav { background: rgb(19 32 31 / var(--opacity)); border-radius: calc(1.4 * var(--u)); }
   #card { display: flex; align-items: center; gap: calc(2.6 * var(--u)); max-width: 88vw; margin: 0 auto; padding: calc(1.1 * var(--u)) calc(2.2 * var(--u)); animation: rise 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
   @keyframes rise { from { transform: translateY(30%); opacity: 0; } }
+  /* En cours, la fenêtre a une ligne de plus : la carte garde sa taille. */
+  body.lesson { --u: min(1vw, 6.06vh); }
+  body:not(.lesson) #stack { display: contents; }
+  .lesson #stack { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: calc(0.5 * var(--u)); }
+  #recap { display: flex; max-width: 100%; gap: calc(2.2 * var(--u)); padding: calc(0.35 * var(--u)) calc(1.6 * var(--u)); border-radius: calc(1 * var(--u)); background: rgb(19 32 31 / var(--opacity)); font-size: calc(1.7 * var(--u)); line-height: 1.3; cursor: grab; }
+  /* Un mot très long n'écrase pas ses voisins. */
+  #recap > div { pointer-events: none; display: flex; min-width: 0; max-width: calc(27 * var(--u)); }
+  #recap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #recap b { color: #ffd95a; }
+  #recap b::first-letter { text-transform: uppercase; }
+  /* La place de la croix est toujours prise : la ligne ne bouge pas sous la souris. */
+  #recap button { pointer-events: auto; flex: none; visibility: hidden; padding: 0 0.35em; background: none; color: inherit; font-size: inherit; }
+  body.mouse #recap button { visibility: visible; }
   h1 { flex: none; max-width: 24vw; color: #ffd95a; font: 700 calc(3.5 * var(--u) * var(--fit)) / 1.02 "Grenze Gotisch", serif; overflow-wrap: break-word; text-wrap: balance; }
   #card p { font-size: calc(2.35 * var(--u) * var(--fit)); line-height: 1.26; overflow-wrap: anywhere; text-wrap: pretty; }
   /* Une carte commence parfois par une minuscule. */
@@ -41,7 +54,7 @@
 </style>
 </head>
 <body>
-<main id="card" aria-live="polite" data-tauri-drag-region hidden><h1></h1><p></p></main>
+<div id="stack"><main id="card" aria-live="polite" data-tauri-drag-region hidden><h1></h1><p></p></main><div id="recap" data-tauri-drag-region hidden></div></div>
 <div id="note" class="off" role="status" data-tauri-drag-region>Jargonoth se prépare…</div>
 <div id="pip" data-tauri-drag-region></div>
 <nav><button id="smaller" aria-label="Réduire">A−</button><button id="bigger" aria-label="Agrandir">A+</button><button id="withdraw" hidden>Retirer cette explication</button><button id="stop">Terminer</button></nav>
@@ -61,7 +74,7 @@ $("pip").innerHTML = MONSTER;
 
 /** Dit à l'application ce qui est visible : ailleurs, les clics vont au diaporama. */
 function report() {
-  const zones = [$("card"), $("note"), $("pip"), document.querySelector("nav")]
+  const zones = [$("card"), $("recap"), $("note"), $("pip"), document.querySelector("nav")]
     .filter((part) => part.offsetWidth)
     // Sans l'animation d'arrivée, qui décale le cadre un instant.
     .map((part) => [part.offsetLeft, part.offsetTop, part.offsetWidth, part.offsetHeight]);
@@ -70,7 +83,8 @@ function report() {
 
 /** Réduit le texte jusqu'à ce que l'explication tienne. */
 function fit() {
-  const room = document.body.clientHeight * 0.92;
+  const line = $("recap").offsetHeight;
+  const room = document.body.clientHeight * 0.92 - (line && line + $("card").parentNode.offsetWidth * 0.005);
   for (let size = 1; size >= 0.5; size -= 0.05) {
     document.body.style.setProperty("--fit", size);
     if ($("card").offsetHeight <= room) break;
@@ -78,8 +92,27 @@ function fit() {
   report();
 }
 
+/** Les derniers mots d'un cours, chacun avec sa croix. */
+function drawRecap(words) {
+  const line = $("recap");
+  if (line.dataset.shown === JSON.stringify(words)) return;
+  line.dataset.shown = JSON.stringify(words);
+  line.hidden = !words.length;
+  line.replaceChildren(...words.map(({ term, brief }) => {
+    const box = document.createElement("div"), span = document.createElement("span"), name = document.createElement("b"), cross = document.createElement("button");
+    name.textContent = term;
+    span.append(name, ` : ${brief}`);
+    cross.textContent = "✕";
+    cross.ariaLabel = cross.title = t("Retirer {}", term);
+    cross.onclick = () => tauri?.core.invoke("withdraw", { term });
+    box.append(span, cross);
+    return box;
+  }));
+}
+
 let welcome, leaving;
-function show({ term, text, state }) {
+function show({ term, text, state, recap = [] }) {
+  drawRecap(recap);
   const card = $("card");
   if (term && term !== last.term) {
     // Rejoue l'arrivée de la carte et le coup de dents.
@@ -124,6 +157,7 @@ if (tauri) {
   tauri.event.listen("apparence", ({ payload }) => {
     speak(payload.language);
     document.body.style.setProperty("--opacity", payload.opacity);
+    document.body.classList.toggle("lesson", payload.lesson);
   }).then(() => tauri.event.emit("ui-ready"));
 }
 </script>

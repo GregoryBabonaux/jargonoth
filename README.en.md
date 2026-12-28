@@ -74,15 +74,16 @@ Someone talks, a difficult word goes by, the explanation appears at the bottom o
 <div align="center"><img src="site/media/salle-en.gif" alt="The whole room gets it" width="825"></div>
 
 - **On top of your screen.** The banner is see-through, and your clicks go right through it.
-- **One card at a time.** It fades after 20 seconds. A bad explanation goes away in one click.
+- **One card at a time.** It fades after 20 seconds. In a lesson, the last three words stay on screen below it. A bad explanation goes away in one click.
 - **In the room or on a call.** Say where your audience is: it listens to the microphone, the computer or both. On a call, share your entire screen.
 - **A glossary at the end.** Every word it explained, ready to copy for your audience.
 
-## Its four hunting grounds
+## Its five hunting grounds
 
 - **Your meetings.** Technical review, board meeting, client call: it explains the term and offers a question to ask.
 - **Your videos and podcasts.** YouTube, online courses, talks: anything the computer plays. The explanation ends with a concrete example.
 - **Your talks.** Conference, training, team meeting: the audience reads the explanation while you carry on.
+- **Your lessons.** Say what your group already knows and which topic you'll explain yourself. It handles the other words. When you quiz the class, it avoids giving the answer away.
 - **Your job interviews.** Give it your CV and the job ad. When the question lands, it shows an answer to say, or just a crib sheet.
 
 <img src="site/media/accueil-en.png" alt="Jargonoth's home page asks who needs to understand: just you, or the whole room." width="825">
@@ -128,7 +129,7 @@ Every session stays in the history: each explanation at its time, the sentence t
 
 ## Its weaknesses
 
-- The “Whole room” mode is brand new: measured on recorded voices, not yet in front of a real audience, nor in Teams, Zoom or Meet.
+- The “Whole room” mode is brand new: measured on recordings, including real lessons, not yet in front of a live audience or class, nor in Teams, Zoom or Meet.
 - When it explains just to you, it hears the computer, not your microphone: your own sentences escape it. For the whole room, it can listen to both.
 - Without an NVIDIA card, transcription on the computer is slow. You can hand it to OpenRouter, online.
 - On Mac it starts and its tests pass on a test machine, but nobody has really used it yet. You have to compile it yourself.
