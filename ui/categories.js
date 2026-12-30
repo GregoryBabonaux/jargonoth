@@ -312,7 +312,7 @@ async function showPreparation(view) {
     go.disabled = true;
     say("");
     try {
-      const group = all && who.group();
+      const group = all ? who.group() : null;
       if (group) {
         await who.save();
         remember(view, { group: group.id });
