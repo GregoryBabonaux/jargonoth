@@ -23,7 +23,7 @@ use crate::ui::{self, Sink, UiEvent};
 const WINDOW: &str = "overlay";
 /// Hauteur du bandeau, en part de sa largeur. En cours, une ligne de plus.
 const HEIGHT: f64 = 0.135;
-const LESSON_HEIGHT: f64 = 0.165;
+const LESSON_HEIGHT: f64 = 0.186;
 
 /// Zone utilisable d'un écran, en pixels physiques.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -412,7 +412,7 @@ mod tests {
         let small = scaled(full, 0.5, 1920, HEIGHT);
         assert_eq!(small, area(480, 951, 960, 129));
         assert_eq!(scaled(small, 0.1, 1920, HEIGHT).width, 640);
-        let lesson = area(0, 764, 1920, 316);
+        let lesson = area(0, 723, 1920, 357);
         assert_eq!(scaled(lesson, 1.0, 1920, LESSON_HEIGHT), lesson);
     }
 
@@ -424,7 +424,7 @@ mod tests {
         assert_eq!(place(&[main]), Some(area(0, 1055, 2560, 345)));
         assert_eq!(
             super::place(&[left], LESSON_HEIGHT),
-            Some(area(-1920, 744, 1920, 316))
+            Some(area(-1920, 703, 1920, 357))
         );
         assert_eq!(place(&[main, left]), Some(area(-1920, 801, 1920, 259)));
         assert_eq!(place(&[left, main]), place(&[main, left]));
